@@ -145,7 +145,6 @@
       flex-direction: column;
     }
     .app-card:hover {
-      transform: translateY(-5px);
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
     .app-card img {
@@ -197,7 +196,6 @@
       display: block;
     }
     .card:hover {
-      transform: translateY(-4px);
     }
     .card img {
       width: 100%;
@@ -219,6 +217,31 @@
       font-size: 13px !important;
     }
 
+    /* 学習ステップ */
+    .steps { width: fit-content; max-width: 100%; margin: 14px auto 30px; display: flex; flex-direction: column; gap: 10px; }
+    .step { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 8px 12px; }
+    .step-head { font-size: 15px; font-weight: bold; color: #00796b; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .step-no { background: #00796b; color: #fff; font-size: 13px; padding: 2px 10px; border-radius: 12px; }
+    .step-badge { background: #fff3e0; color: #e65100; font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid #ffcc80; }
+    .app { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-top: 1px solid #eee; text-decoration: none; color: inherit; }
+    .step-head + .app { border-top: 0; }
+    .app:hover .app-name { text-decoration: underline; }
+    .app-card { min-height: 340px; box-sizing: border-box; }
+    .app-tile { flex: none; width: 150px; height: 34px; border-radius: 6px; background: #e0f2f1; color: #00796b; font-family: Menlo, monospace; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .app-body { flex: 1; min-width: 0; padding-right: 8px; }
+    .app-name { font-weight: bold; color: #00796b; font-size: 14px; }
+    .app-desc { font-size: 13px; color: #555; line-height: 1.5; }
+    .app-go { flex: none; background: #00796b; color: #fff; font-weight: bold; font-size: 13px; padding: 5px 14px; border-radius: 20px; }
+    @media (max-width: 560px) { .app-tile { width: 110px; font-size: 12px; } }
+    /* STEPを横ならび */
+    .steps { width: auto !important; flex-direction: row !important; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+    .step { width: 200px; box-sizing: border-box; }
+    .step-head { justify-content: center; flex-direction: column; gap: 4px; }
+    .app { flex-direction: column; align-items: stretch; gap: 3px; padding: 6px 0; }
+    .app-tile { width: 100% !important; }
+    .app-body { padding-right: 0 !important; text-align: center; }
+    .app-name { font-size: 12px; white-space: nowrap; }
+    .step-head > span { white-space: nowrap; }
     /* 言語切り替え非表示ルール */
     body.lang-en .lang-jp-text { display: none !important; }
     body.lang-jp .lang-en-text { display: none !important; }
@@ -273,80 +296,80 @@
   </div>
 
   <div class="container">
-    <!-- Quick Access Grid -->
-    <div class="row">
-      <a href="https://ipa-name-quiz.pages.dev" target="_blank" class="card">
-        <img src="img/1_symbol_name.png">
-        <div class="title">①<br>
-          <span class="lang-jp-text">名称 ⇄ 記号<br><span>最も基本のクイズ</span></span>
-          <span class="lang-en-text">Name ⇄ Symbol<br><span>Basic Quiz</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-sound-name-quiz.pages.dev" target="_blank" class="card">
-        <img src="img/2_sound_symbol_name.png">
-        <div class="title">②<br>
-          <span class="lang-jp-text">音と記号 → 名称<br><span>音を聞くクイズ</span></span>
-          <span class="lang-en-text">Sound & Symbol<br><span>Listening Quiz</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-name-training.pages.dev" target="_blank" class="card">
-        <img src="img/3_review_mode.png">
-        <div class="title">③<br>
-          <span class="lang-jp-text">名称 ⇄ 記号<br><span>苦手母音のみ練習</span></span>
-          <span class="lang-en-text">Name ⇄ Symbol<br><span>Review Vowels</span></span>
-        </div>
-      </a>
-    </div>
-    
-    <div class="row">
-      <a href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-ipa.html" target="_blank" class="card">
-        <img src="img/4_name_symbol.png">
-        <div class="title">④<br>
-          <span class="lang-jp-text">一覧表<br><span>名称 → 記号</span></span>
-          <span class="lang-en-text">Chart<br><span>Name → Symbol</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-name.html" target="_blank" class="card">
-        <img src="img/5_symbol_name.png">
-        <div class="title">⑤<br>
-          <span class="lang-jp-text">一覧表<br><span>記号 → 名称</span></span>
-          <span class="lang-en-text">Chart<br><span>Symbol → Name</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-name-training-karuta.pages.dev/cards_word-vs-ipa.html" target="_blank" class="card">
-        <img src="img/6_word_symbol.png">
-        <div class="title">⑥<br>
-          <span class="lang-jp-text">一覧表<br><span>例単語 → 名称＋記号</span></span>
-          <span class="lang-en-text">Chart<br><span>Word → Name+Symbol</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-word.html" target="_blank" class="card">
-        <img src="img/7_name_word.png">
-        <div class="title">⑦<br>
-          <span class="lang-jp-text">一覧表<br><span>名称 → 例単語</span></span>
-          <span class="lang-en-text">Chart<br><span>Name → Word</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-word.html" target="_blank" class="card">
-        <img src="img/8_symbol_word.png">
-        <div class="title">⑧<br>
-          <span class="lang-jp-text">一覧表<br><span>記号 → 例単語</span></span>
-          <span class="lang-en-text">Chart<br><span>Symbol → Word</span></span>
-        </div>
-      </a>
-      <a href="https://ipa-name-training-karuta.pages.dev/cards_examples-vs-ipa.html" target="_blank" class="card">
-        <img src="img/9_word_symbol2.png">
-        <div class="title">⑨<br>
-          <span class="lang-jp-text">一覧表<br><span>例単語 → 記号</span></span>
-          <span class="lang-en-text">Chart<br><span>Word → Symbol</span></span>
-        </div>
-      </a>
+    <!-- 学習ステップ（9つのアプリ） -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-head"><span class="step-no">STEP 1</span><span class="lang-jp-text">記号と名前を覚える</span><span class="lang-en-text">Symbols &amp; Names</span></div>
+        <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-name.html" target="_blank">
+          <div class="app-tile">/æ/→short a</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">⑤ 記号 → 呼び名</span><span class="lang-en-text">⑤ Symbol → Name</span></div>
+          </div>
+        </a>
+        <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-ipa.html" target="_blank">
+          <div class="app-tile">short a→/æ/</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">④ 呼び名 → 記号</span><span class="lang-en-text">④ Name → Symbol</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-no">STEP 2</span><span class="lang-jp-text">音を覚える</span><span class="lang-en-text">Learn the Sounds</span></div>
+        <a class="app" href="https://ipa-sound-name-quiz.pages.dev" target="_blank">
+          <div class="app-tile">🔊→short a</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">② 音を聞くクイズ</span><span class="lang-en-text">② Listening Quiz</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">クイズで確かめる</span><span class="lang-en-text">Check with Quizzes</span></div>
+        <a class="app" href="https://ipa-name-quiz.pages.dev" target="_blank">
+          <div class="app-tile">/æ/⇄short a</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">① 基本のクイズ</span><span class="lang-en-text">① Basic Quiz</span></div>
+          </div>
+        </a>
+        <a class="app" href="https://ipa-name-training.pages.dev" target="_blank">
+          <div class="app-tile">苦手だけ</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">③ 苦手な母音だけクイズ</span><span class="lang-en-text">③ Weak-Vowel Quiz</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-no">STEP 4</span><span class="lang-jp-text">単語とつなげる（一覧表）</span><span class="lang-en-text">Connect to Words</span></div>
+        <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_word-vs-ipa.html" target="_blank">
+          <div class="app-tile">cat→/æ/ short a</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">⑥ 例単語 → 呼び名＋記号</span><span class="lang-en-text">⑥ Word → Name + Symbol</span></div>
+          </div>
+        </a>
+        <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-word.html" target="_blank">
+          <div class="app-tile">short a→cat</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">⑦ 呼び名 → 例単語</span><span class="lang-en-text">⑦ Name → Word</span></div>
+          </div>
+        </a>
+        <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-word.html" target="_blank">
+          <div class="app-tile">/æ/→cat</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">⑧ 記号 → 例単語</span><span class="lang-en-text">⑧ Symbol → Word</span></div>
+          </div>
+        </a>
+        <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_examples-vs-ipa.html" target="_blank">
+          <div class="app-tile">cat→/æ/</div>
+          <div class="app-body">
+            <div class="app-name"><span class="lang-jp-text">⑨ 例単語 → 記号</span><span class="lang-en-text">⑨ Word → Symbol</span></div>
+          </div>
+        </a>
+      </div>
     </div>
 
     <div class="hero-section">
       <h2 class="hero-title">
         <span class="lang-jp-text">英語の発音を「見える化」して完全マスター</span>
-        <span class="lang-en-text">Master English Pronunciation with Visual Phonics & IPA</span>
+        <span class="lang-en-text">See and Master English Sounds</span>
       </h2>
       <p class="hero-text">
         <span class="lang-jp-text">「英語が聞き取れない」「通じない」の壁を突破する。<br>発音記号(IPA)をゲーム感覚で楽しく学べる、9つの無料アプリ集。</span>
@@ -564,8 +587,18 @@
       }
     }
 
+    // 英語のときは「苦手な母音だけクイズ」も英語で開く
+    function syncAppLang() {
+      var en = document.body.classList.contains('lang-en');
+      document.querySelectorAll('a[href^="https://ipa-name-training.pages.dev"]').forEach(function (a) {
+        a.href = en ? 'https://ipa-name-training.pages.dev/?lang=en' : 'https://ipa-name-training.pages.dev/?lang=ja';
+      });
+    }
+    document.querySelector('.lang-switch-btn').addEventListener('click', syncAppLang);
+
     // 読み込み時に自動適用
     checkLanguageParam();
+    syncAppLang();
   </script>
 </body>
 </html>
