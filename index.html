@@ -133,56 +133,86 @@
     .nav-links a { color:#fff !important; text-decoration:none !important; margin:0 10px !important; font-weight:bold !important; }
     .nav-links a.active { border-bottom:2px solid #fff !important; padding-bottom:2px !important; }
     .lang-switch-btn { position:absolute !important; right:20px !important; top:50% !important; transform:translateY(-50%) !important; }
-  </style>
+      h1 { position: relative !important; }
+    .lang-switch-btn { background:#fff; color:#00796b; border:1px solid #fff; padding:5px 12px; border-radius:20px; font-weight:bold; cursor:pointer; font-size:14px; }
+    .lang-switch-btn:hover { background:#e0f2f1; }
+    @media (max-width: 520px) { .lang-switch-btn { right:8px !important; padding:4px 8px; font-size:12px; } }
+</style>
 </head>
 <body>
 
   <!-- 共通ヘッダー -->
-  <h1>55 English Tools</h1>
+  <h1>55 English Tools<button class="lang-switch-btn" type="button" onclick="toggleLanguage()">English</button></h1>
   <div class="nav-links">
-    <a href="index.html" class="active">TOPへ戻る</a>
-    <a href="home.html">発音アプリについて</a>
-    <a href="grammar-guide.html">文法アプリについて</a>
-    <a href="about.html">このサイトについて</a>
-    <a href="contact.html">お問い合わせ</a>
-    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="index.html" class="active" data-en="Home">TOPへ戻る</a>
+    <a href="home.html" data-en="About Pronunciation App">発音アプリについて</a>
+    <a href="grammar-guide.html" data-en="About Grammar App">文法アプリについて</a>
+    <a href="about.html" data-en="About">このサイトについて</a>
+    <a href="contact.html" data-en="Contact">お問い合わせ</a>
+    <a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
   </div>
 
   <main class="container">
     <section class="hero">
-      <h2>英語の「わからない」を、ツールで練習</h2>
-      <p>発音記号も、文法のまぎらわしいところも、クイズ形式でくり返し練習できます。<br>登録不要・無料・スマホ対応。</p>
+      <h2 data-en="Practice the English you find confusing, with free tools">英語の「わからない」を、ツールで練習</h2>
+      <p data-en="Practice IPA symbols and tricky grammar points again and again in quiz form.&lt;br&gt;No sign-up. Free. Works on phones.">発音記号も、文法のまぎらわしいところも、クイズ形式でくり返し練習できます。<br>登録不要・無料・スマホ対応。</p>
     </section>
 
-    <h2 class="section-title">発音</h2>
+    <h2 class="section-title" data-en="Pronunciation">発音</h2>
     <div class="tool">
-      <img src="img/1_symbol_name.png" alt="発音記号クイズの画面">
+      <img src="img/1_symbol_name.png" alt="発音記号クイズの画面" data-en-alt="Screenshot of the IPA quiz">
       <div>
-        <h3>発音記号（IPA）クイズ・カルタ</h3>
-        <p>発音記号の形・名前・音を、クイズ3種とカルタ6種で覚えます。発音記号の一覧表と覚え方の記事もあります。</p>
-        <a class="go" href="phonics.html">クイズ・カルタへ進む →</a>
-        <a class="go sub" href="hatsuon-kigo-ichiran.html">覚え方の記事へ進む →</a>
+        <h3 data-en="IPA Symbol Quizzes &amp; Karuta">発音記号（IPA）クイズ・カルタ</h3>
+        <p data-en="Learn the shapes, names, and sounds of IPA symbols with 3 quizzes and 6 karuta games. An IPA chart and a study guide are included.">発音記号の形・名前・音を、クイズ3種とカルタ6種で覚えます。発音記号の一覧表と覚え方の記事もあります。</p>
+        <a class="go" href="phonics.html" data-en="Quizzes &amp; Karuta →">クイズ・カルタへ進む →</a>
+        <a class="go sub" href="hatsuon-kigo-ichiran.html" data-en="Study Guide (JP) →">覚え方の記事へ進む →</a>
       </div>
     </div>
 
-    <h2 class="section-title">文法</h2>
+    <h2 class="section-title" data-en="Grammar">文法</h2>
     <div class="tool">
       <div class="icon">ing / to</div>
       <div>
-        <h3>ingだけ・toだけドリル（動名詞と不定詞）</h3>
-        <p>enjoy ing・want to のように、後ろに ing だけ・to だけが来る動詞を4択で練習します。両方OKの動詞、意味が変わる動詞も。覚え方とヒントつき。</p>
-        <a class="go" href="ing-to-drill.html">ドリルへ進む →</a>
-        <a class="go sub" href="grammar-guide.html">見分け方の記事へ進む →</a>
+        <h3 data-en="-ing or to? Drill (Gerunds &amp; Infinitives)">ingだけ・toだけドリル（動名詞と不定詞）</h3>
+        <p data-en="Practice verbs that take only -ing (enjoy) or only to (want) with 4-choice questions. Also covers verbs that take both, and verbs whose meaning changes. Memory tips and hints included.">enjoy ing・want to のように、後ろに ing だけ・to だけが来る動詞を4択で練習します。両方OKの動詞、意味が変わる動詞も。覚え方とヒントつき。</p>
+        <a class="go" href="ing-to-drill.html" data-en="Start the Drill →">ドリルへ進む →</a>
+        <a class="go sub" href="grammar-guide.html" data-en="Grammar Tips (JP) →">見分け方の記事へ進む →</a>
       </div>
     </div>
   </main>
 
   <footer>
-    <a href="about.html">このサイトについて</a>
-    <a href="contact.html">お問い合わせ</a>
-    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="about.html" data-en="About">このサイトについて</a>
+    <a href="contact.html" data-en="Contact">お問い合わせ</a>
+    <a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
     <p>© 55 English Tools</p>
   </footer>
 
+  <script>
+    // 日本語 ⇔ English の切り替え（英語は ?lang=en）
+    var TITLE_EN = "55 English Tools | Free English Learning Tools (IPA & Grammar Drills)";
+    function setLang(en) {
+      document.documentElement.lang = en ? "en" : "ja";
+      document.querySelectorAll("[data-en]").forEach(function (el) {
+        if (el.dataset.ja === undefined) el.dataset.ja = el.innerHTML;
+        el.innerHTML = en ? el.dataset.en : el.dataset.ja;
+      });
+      document.querySelectorAll("[data-en-alt]").forEach(function (el) {
+        if (el.dataset.jaAlt === undefined) el.dataset.jaAlt = el.alt;
+        el.alt = en ? el.dataset.enAlt : el.dataset.jaAlt;
+      });
+      if (window.TITLE_JA === undefined) window.TITLE_JA = document.title;
+      document.title = en ? TITLE_EN : window.TITLE_JA;
+      document.querySelector(".lang-switch-btn").textContent = en ? "日本語" : "English";
+      var q = document.querySelector('a[href^="phonics.html"]');
+      if (q) q.setAttribute("href", en ? "phonics.html?lang=en" : "phonics.html");
+    }
+    function toggleLanguage() {
+      var en = document.documentElement.lang !== "en";
+      setLang(en);
+      history.replaceState(null, "", en ? "?lang=en" : window.location.pathname);
+    }
+    if (new URLSearchParams(window.location.search).get("lang") === "en") setLang(true);
+  </script>
 </body>
 </html>
