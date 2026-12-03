@@ -22,6 +22,7 @@
         crossorigin="anonymous"></script>
 
     <style>
+    html { overflow-y: scroll; } /* スクロールバーの有無で左右にずれないように */
         body {
             font-family: -apple-system, "Hiragino Sans", Arial, sans-serif;
             background: #f4f7f6;
@@ -185,15 +186,32 @@
             text-align: center;
             margin: 30px 0;
         }
-    </style>
+        /* おりたたみ（押すとひらく） */
+        details.fold { margin: 24px 0; border: 1px solid #b2dfdb; border-radius: 10px; background: #fff; }
+        details.fold > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 20px; font-weight: bold; color: #00796b; }
+        details.fold > summary::-webkit-details-marker { display: none; }
+        details.fold > summary::before { content: "▶"; display: inline-block; font-size: 14px; margin-right: 10px; transition: transform .15s; }
+        details.fold[open] > summary::before { transform: rotate(90deg); }
+        details.fold[open] > summary { border-bottom: 1px solid #b2dfdb; }
+        details.fold > :not(summary) { margin-left: 16px; margin-right: 16px; }
+    
+    /* ===== 共通ヘッダー（全ページで同じ高さ・同じ見た目にそろえる） ===== */
+    h1 { background:#00796b !important; color:#fff !important; font-family:-apple-system,"Hiragino Sans",Arial,sans-serif !important; font-size:20px !important; font-weight:bold !important; line-height:1.2 !important; margin:0 !important; padding:10px 0 0 0 !important; height:60px !important; box-sizing:content-box !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; border:0 !important; }
+    .header-bar { display:block !important; position:relative !important; padding:0 !important; margin:0 !important; background:#00796b !important; }
+    .nav-links { font-family:-apple-system,"Hiragino Sans",Arial,sans-serif !important; font-size:16px !important; line-height:1.5 !important; padding:10px 0 !important; margin:0 !important; background:#00796b !important; text-align:center !important; }
+    .nav-links a { color:#fff !important; text-decoration:none !important; margin:0 10px !important; font-weight:bold !important; }
+    .nav-links a.active { border-bottom:2px solid #fff !important; padding-bottom:2px !important; }
+    .lang-switch-btn { position:absolute !important; right:20px !important; top:50% !important; transform:translateY(-50%) !important; }
+  </style>
 </head>
 
 <body>
 
-    <h1>Phonics-IPA 発音記号クイズアプリ</h1>
+    <h1>55 English Tools</h1>
     <div class="nav-links">
         <a href="index.html">TOPへ戻る</a>
-        <a href="home.html">学習ガイド</a>
+        <a href="home.html">発音アプリについて</a>
+        <a href="grammar-guide.html">文法アプリについて</a>
         <a href="about.html">このサイトについて</a>
         <a href="contact.html">お問い合わせ</a>
         <a href="privacy.html">プライバシーポリシー</a>
@@ -206,6 +224,8 @@
 
         <div class="article-card">
             <h2>英語の発音記号(IPA)一覧表と覚え方【例単語・読み方つき】</h2>
+            <details class="fold">
+                <summary>はじめに（このページでわかること）</summary>
             <p>
                 「辞書に書いてある <strong>/æ/</strong> や <strong>/ə/</strong> って、どう読むの？」<br>
                 英語の発音記号（IPA：国際音声記号）は、一度覚えてしまえば<strong>初めて見る単語でも正しく発音できるようになる「音の地図」</strong>です。
@@ -223,8 +243,10 @@
                     <li>効率のよい覚え方 3ステップ</li>
                 </ul>
             </div>
+            </details>
 
-            <h2>発音記号（IPA）とは？</h2>
+            <details class="fold">
+                <summary>発音記号（IPA）とは？</summary>            
             <p>
                 発音記号（IPA: International Phonetic Alphabet）は、<strong>「1つの記号＝1つの音」</strong>で音を正確に書き表すための世界共通の記号です。
             </p>
@@ -232,8 +254,10 @@
                 英語のスペルは「read（リード／レッド）」のように同じ綴りでも読み方が変わる例外だらけですが、発音記号に例外はありません。
                 辞書の発音記号が読めれば、<strong>知らない単語でも100%正しい発音がわかります</strong>。カタカナ英語から卒業するための、いちばんの近道です。
             </p>
+            </details>
 
-            <h2>母音の発音記号一覧</h2>
+            <details class="fold">
+                <summary>母音の発音記号一覧</summary>
 
             <h3>短母音</h3>
             <div class="table-wrap">
@@ -376,8 +400,10 @@
             <div class="cta-center">
                 <a href="karuta2.html" class="app-link-button">📖 カルタ一覧表で母音をチェックする</a>
             </div>
+            </details>
 
-            <h2>子音の発音記号一覧</h2>
+            <details class="fold">
+                <summary>子音の発音記号一覧</summary>
             <p>
                 子音は<strong>「無声音（声帯をふるわせない）」と「有声音（ふるわせる）」のペア</strong>で覚えると効率的です。口の形は同じで、声を出すかどうかだけが違います。
             </p>
@@ -514,8 +540,10 @@
             <div class="cta-center">
                 <a href="quiz1.html" class="app-link-button">🎮 クイズで記号を覚える（無料）</a>
             </div>
+            </details>
 
-            <h2>発音記号の覚え方：3ステップ</h2>
+            <details class="fold">
+                <summary>発音記号の覚え方：3ステップ</summary>            
             <p>
                 一覧表を眺めるだけでは、残念ながらすぐに忘れてしまいます。おすすめは、<strong>クイズやカルタで「思い出す練習」を繰り返す</strong>ことです。当サイトの無料アプリを使った3ステップを紹介します。
             </p>
@@ -542,8 +570,10 @@
                 <strong>💡 続けるコツ</strong><br>
                 1日5分で十分です。「全部覚えよう」ではなく「昨日より1つ多く分かればOK」のペースで、ゲーム感覚で続けるのが一番の近道です。苦手が残ったら<a href="quiz3.html">クイズ③（苦手特訓モード）</a>で仕上げましょう。
             </div>
+            </details>
 
-            <h2>よくある質問</h2>
+            <details class="fold">
+                <summary>よくある質問</summary>
 
             <h3>Q. 発音記号は全部覚えないとダメ？</h3>
             <p>
@@ -559,6 +589,7 @@
             <p>
                 A. 1日5〜10分のクイズ練習なら、主要な記号は2〜4週間ほどで「見て音がわかる」状態になる方が多いです。丸暗記より「思い出すトレーニング」の回数がカギです。
             </p>
+            </details>
 
             <h2>まとめ：一覧表×クイズで「音の地図」を手に入れよう</h2>
             <p>
@@ -568,7 +599,7 @@
 
             <div class="cta-center">
                 <a href="quiz1.html" class="app-link-button">🎮 基本クイズから始める</a>
-                <a href="index.html" class="app-link-button">📚 アプリ一覧を見る</a>
+                <a href="phonics.html" class="app-link-button">📚 アプリ一覧を見る</a>
             </div>
         </div>
     </div>

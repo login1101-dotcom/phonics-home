@@ -13,13 +13,14 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>このサイトについて - Phonics-IPA 発音記号クイズアプリ</title>
+  <title>このサイトについて - 55 English Tools</title>
 
   <!-- Google AdSense 認証コード -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
     crossorigin="anonymous"></script>
 
   <style>
+    html { overflow-y: scroll; } /* スクロールバーの有無で左右にずれないように */
     body {
       font-family: -apple-system, "Hiragino Sans", Arial, sans-serif;
       background: #f4f7f6;
@@ -110,16 +111,33 @@
       text-decoration: none;
       font-size: 18px;
     }
+          /* おりたたみ（押すとひらく） */
+        details.fold { margin: 14px 0; border: 1px solid #b2dfdb; border-radius: 10px; background: #fff; }
+        details.fold > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 20px; font-weight: bold; color: #00796b; }
+        details.fold > summary::-webkit-details-marker { display: none; }
+        details.fold > summary::before { content: "▶"; display: inline-block; font-size: 14px; margin-right: 10px; transition: transform .15s; }
+        details.fold[open] > summary::before { transform: rotate(90deg); }
+        details.fold[open] > summary { border-bottom: 1px solid #b2dfdb; }
+        details.fold > :not(summary) { margin-left: 16px; margin-right: 16px; }
+    
+    /* ===== 共通ヘッダー（全ページで同じ高さ・同じ見た目にそろえる） ===== */
+    h1 { background:#00796b !important; color:#fff !important; font-family:-apple-system,"Hiragino Sans",Arial,sans-serif !important; font-size:20px !important; font-weight:bold !important; line-height:1.2 !important; margin:0 !important; padding:10px 0 0 0 !important; height:60px !important; box-sizing:content-box !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; border:0 !important; }
+    .header-bar { display:block !important; position:relative !important; padding:0 !important; margin:0 !important; background:#00796b !important; }
+    .nav-links { font-family:-apple-system,"Hiragino Sans",Arial,sans-serif !important; font-size:16px !important; line-height:1.5 !important; padding:10px 0 !important; margin:0 !important; background:#00796b !important; text-align:center !important; }
+    .nav-links a { color:#fff !important; text-decoration:none !important; margin:0 10px !important; font-weight:bold !important; }
+    .nav-links a.active { border-bottom:2px solid #fff !important; padding-bottom:2px !important; }
+    .lang-switch-btn { position:absolute !important; right:20px !important; top:50% !important; transform:translateY(-50%) !important; }
   </style>
 </head>
 
 <body>
 
   <!-- 共通ヘッダー -->
-  <h1>Phonics-IPA 発音記号クイズアプリ</h1>
+  <h1>55 English Tools</h1>
   <div class="nav-links">
     <a href="index.html">TOPへ戻る</a>
-    <a href="home.html">学習ガイド</a>
+    <a href="home.html">発音アプリについて</a>
+    <a href="grammar-guide.html">文法アプリについて</a>
     <a href="about.html" class="active">このサイトについて</a>
     <a href="contact.html">お問い合わせ</a>
     <a href="privacy.html">プライバシーポリシー</a>
@@ -130,27 +148,35 @@
     <h2 style="margin-top: 0; text-align: center; border: none;">このサイトについて</h2>
     
     <p>
-      本サイト「Phonics-IPA 発音記号クイズアプリ」は、英語学習における「発音記号（IPA）」の習得をサポートするために開発されました。<br>
-      初心者から上級者まで、ゲーム感覚で楽しく、かつ効率的に発音記号を理解し、実践的な英語力を身につけることを目指しています。
+      本サイト「55 English Tools」は、英語の「発音」と「文法」を、無料のクイズ形式のツールでくり返し練習できるサイトです。<br>
+      初心者から上級者まで、ゲーム感覚で楽しく、かつ効率的に学び、実践的な英語力を身につけることを目指しています。
     </p>
 
-    <h2>学習方法</h2>
-    <p>当サイトでは、以下のステップで段階的に学習を進めることができます。</p>
+    <details class="fold">
+        <summary>学習できること</summary>
+    <h3>発音：発音記号（IPA）</h3>
     <ul>
       <li><strong>形と名称の理解：</strong> クイズ形式で、独特な記号の形と名前（アッシュ、シュワーなど）を覚えます。</li>
       <li><strong>音声確認：</strong> ネイティブの音声を聞きながら、記号と実際の音を結びつけます。</li>
       <li><strong>苦手克服：</strong> 自分の苦手な記号だけをピックアップして、集中的にトレーニングできます。</li>
       <li><strong>一覧確認：</strong> 記号一覧表を使って、似ている記号の違いを視覚的に比較・整理します。</li>
-      <li><strong>反復学習：</strong> 何度も繰り返すことで、反射的に音がイメージできるまで定着させます。</li>
-      <li><strong>段階別学習：</strong> 基礎から応用まで、自分のレベルに合わせた無理のないペースで進められます。</li>
     </ul>
+    <h3>文法：動名詞と不定詞（ingだけ・toだけ）</h3>
+    <ul>
+      <li><strong>4択ドリル：</strong> enjoy ing・want to のように、後ろに ing だけ・to だけが来る動詞を問題で練習します。</li>
+      <li><strong>理由がわかるヒント：</strong> 「to ＝ これからすること」「ing ＝ している・したこと」のイメージで、なぜその形になるのかを説明します。</li>
+      <li><strong>覚え方つき：</strong> 動詞のグループごとに、短い文で覚えられる覚え方をのせています。</li>
+    </ul>
+    </details>
 
-    <h2>サイトの特徴</h2>
+    <details class="fold">
+        <summary>サイトの特徴</summary>
     <ul>
       <li><strong>完全無料：</strong> すべての機能を無料でご利用いただけます。</li>
       <li><strong>マルチデバイス対応：</strong> PCはもちろん、スマートフォンやタブレットでも快適に学習できます。</li>
       <li><strong>効率的な設計：</strong> 隙間時間でも学習できるよう、シンプルで使いやすい操作性を追求しました。</li>
     </ul>
+    </details>
 
     <div class="footer-link">
       <a href="index.html">TOPへ戻る</a>

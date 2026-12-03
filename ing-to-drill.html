@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XX9Y5EDZ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3XX9Y5EDZ5');
+</script>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://55englishtools.com/ing-to-drill.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>動名詞と不定詞の問題：ingだけ・toだけドリル | 55 English Tools</title>
+<meta name="description" content="enjoy ing・want to など、後ろに ing だけ・to だけが来る動詞、意味が変わる動詞、両方OKの動詞を4択で練習できる無料の問題です。語呂合わせとヒント付き。">
+<!-- ホーム画面に追加したときにアプリのように開く -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ing・toドリル">
+<meta name="theme-color" content="#eef2f7">
+<!-- Google AdSense 認証コード -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
+    crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one centered card column; question on top, four answer buttons, feedback and hint below */
+:root{
+  --bg:#eef2f7; --card:#ffffff; --fg:#1c2433; --muted:#5d6878; --line:#d5dce6;
+  --accent:#2f5fd0; --accent-soft:#e3ebfb; --ok:#1f8a4c; --ok-soft:#e2f4e9; --ng:#c8372d; --ng-soft:#fbe6e4;
+  --f-display:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --f-en:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121722; --card:#1b2230; --fg:#e8edf5; --muted:#9aa5b6; --line:#2d3747;
+  --accent:#7ea2ff; --accent-soft:#24314d; --ok:#5fd08f; --ok-soft:#183427; --ng:#ff7b70; --ng-soft:#3a1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121722; --card:#1b2230; --fg:#e8edf5; --muted:#9aa5b6; --line:#2d3747;
+  --accent:#7ea2ff; --accent-soft:#24314d; --ok:#5fd08f; --ok-soft:#183427; --ng:#ff7b70; --ng-soft:#3a1f1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
+.wrap{max-width:620px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
+.mleft{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%}
+.line1{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.line1 .verbs{white-space:normal;display:flex;flex-wrap:wrap;gap:2px 4px}
+.line1 .n{display:inline-block;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.verbs{color:var(--fg);font-family:var(--f-body);font-size:min(.85rem,3.2vw);white-space:nowrap;overflow-x:auto;max-width:100%}
+.verbs button{font:inherit;background:transparent;border:0;padding:1px 4px;margin:0;color:var(--fg);cursor:pointer;border-radius:999px;transition:background-color .15s,color .15s}
+.verbs button:hover{background:var(--accent-soft)}
+.verbs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.verbs button.pick{color:var(--accent);font-weight:700}
+/* 太字になっても幅が変わらないよう、太字の幅を先に確保する */
+.verbs button{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline}
+.verbs button::after{content:attr(data-t);font-weight:700;height:0;visibility:hidden;overflow:hidden;user-select:none;pointer-events:none}
+.verbs button.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.verbs button{transition:none}}
+.vgrid{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:baseline;margin-top:2px}
+.vlabel{color:var(--muted);font-size:min(.8rem,3vw);white-space:nowrap}
+.vexc{grid-column:2/-1;contain:inline-size;min-width:0;font-size:min(.8rem,3vw);line-height:1.45;color:var(--fg)}
+.vexc{align-self:end}
+.exc2{margin-top:6px}
+.vexc.exc2{align-self:start}
+.vsep{grid-column:1/-1;height:1px;background:var(--line);margin:5px 0}
+#top{display:flex;flex-direction:column}
+.mgrid{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;column-gap:18px;margin-top:2px}
+#top .hint{color:var(--fg);margin-top:4px}
+.lgoro{display:block;color:var(--accent);font-size:min(.75rem,2.9vw);line-height:1.4;white-space:normal;padding-right:8px}
+.lgoro .seg{white-space:nowrap}
+/* 例外の動詞：赤い点線の下線（今の問題の実線と区別） */
+.verbs button.exc,.excw{text-decoration:underline dotted var(--ng);text-decoration-thickness:2px;text-underline-offset:4px}
+.verbs button.exc.on{text-decoration:underline solid;text-decoration-thickness:2px}
+.vhead{grid-column:1/-1 !important;grid-row:auto !important}
+.vhead .lgoro{display:inline;margin-left:8px}
+.pline{grid-column:1 !important;padding-left:.8em;align-self:baseline}
+.pgrid{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;margin-top:2px}
+.vlabel{white-space:normal !important}
+/* 英単語を全グループ共通の列にそろえる（6列、せまい画面は4列） */
+.vgrid{grid-template-columns:1fr repeat(4,auto) !important;justify-content:start;column-gap:18px !important}
+.vrow{display:contents !important}
+.mleft{flex:1 1 auto}
+.vrow button{justify-self:start}
+.vlabel{grid-column:1;grid-row:span var(--r4)}
+@media (max-width:520px){.vgrid{column-gap:10px !important}}
+.vgoro{grid-column:1/-1;color:var(--accent);font-size:min(.8rem,3vw);line-height:1.35;padding-left:.6em;margin:-1px 0 3px}
+.vrow{display:flex;flex-wrap:wrap;gap:0 6px;white-space:normal;overflow:visible}
+.hi{display:flex;flex-direction:column;padding-left:2px}
+.hi span{padding-left:1.4em}
+.hg{color:var(--muted);font-size:.85em;margin-left:4px}
+.hx{color:var(--muted)}
+[hidden]{display:none!important}
+.memo{border-top:1px dashed var(--line);padding-top:6px;margin:2px 0 0;font-size:.94em}
+.memo .cur{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.mark{display:inline-block;width:1.6em;font-size:1.1rem;vertical-align:.05em}
+.btn{border:2px solid var(--accent)}
+.row .btn{min-height:50px}
+html{scrollbar-gutter:stable}
+.thisq{border-top:1px dashed var(--accent);padding-top:6px;margin-top:2px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 12px;font-weight:700;font-family:var(--f-en);font-size:.8rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.q{font-family:var(--f-en);font-size:1.2rem;line-height:1.45;margin:0;word-break:break-word}
+.blank{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--accent);text-align:center;color:var(--accent)}
+.ja{margin:0;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{font:inherit;font-family:var(--f-en);font-size:1rem;padding:12px 6px;border-radius:12px;border:2px solid var(--line);
+  background:var(--card);color:var(--fg);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;min-width:0;word-break:break-word}
+.opt b{font-family:var(--f-display);color:var(--muted);font-size:.95rem}
+.opt.both{font-family:var(--f-body);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.fb{border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.fb.ok{background:var(--ok-soft)} .fb.ng{background:var(--ng-soft)}
+.fb h2{margin:0;font-family:var(--f-display);font-size:1rem}
+#fb{display:flex;flex-direction:column;gap:8px}
+#fb:empty{display:none}
+.fb.ok h2{color:var(--ok)} .fb.ng h2{color:var(--ng)}
+.fb p{margin:0}
+.ex{font-family:var(--f-en);font-size:.95rem;word-break:break-word}
+.ex .o{color:var(--ok);font-weight:700}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 16px;background:var(--accent);color:var(--card);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row .btn{flex:1 1 160px}
+.score{font-family:var(--f-display);font-size:2.2rem;font-weight:800;margin:0;color:var(--accent);font-variant-numeric:tabular-nums}
+.miss{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.miss li{border-left:3px solid var(--ng);padding:4px 12px}
+.miss .ja{font-size:.85rem}
+.hint{background:var(--accent-soft);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:.9rem;line-height:1.5}
+.hint h3{margin:0;font-family:var(--f-display);font-size:1.1em;color:var(--accent)}
+.hint p{margin:0}
+.hint .f{font-family:var(--f-en);font-size:.85rem}
+.forms{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.5em;row-gap:2px;align-items:baseline}
+.forms > *{min-width:0}
+@media (max-width:520px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.q{font-size:1.05rem}.opt{font-size:.9rem}.card{padding:12px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* おりたたみのグループ（問題の下） */
+.glist{display:flex;flex-direction:column}
+.gsec{border-top:1px solid var(--line)}
+.gsec:last-child{border-bottom:1px solid var(--line)}
+.gh{font:inherit;width:100%;text-align:left;background:transparent;border:0;color:var(--fg);cursor:pointer;padding:9px 4px;display:flex;align-items:baseline;gap:8px;font-weight:700}
+.gh:hover{background:var(--accent-soft)}
+.gh:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tri{display:inline-block;color:var(--accent);font-size:.75em;transition:transform .15s}
+.gh[aria-expanded="true"] .tri{transform:rotate(90deg)}
+.gsub{color:var(--accent);font-size:.85em}
+.gbody{padding:0 4px 10px}
+.gbody.vgrid{margin-top:0}
+.excgrid{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;font-size:min(.85rem,3.3vw);line-height:1.5}
+.excgrid .lgoro{padding-left:.8em}
+@media (prefers-reduced-motion:reduce){.tri{transition:none}}
+/* ヒント｜覚え方 の切りかえ */
+#panel{display:flex;flex-direction:column}
+.tabs{display:flex;gap:6px}
+.tab{font:inherit;font-weight:700;flex:1 1 0;padding:8px;border:2px solid var(--accent);border-bottom:0;border-radius:12px 12px 0 0;background:transparent;color:var(--accent);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent-soft)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.pane{border-radius:0 0 12px 12px}
+.mh{font-weight:700;display:flex;gap:8px;align-items:baseline}
+#memo .vgrid{margin-top:0}
+#memo .vrow>span{padding:1px 4px}
+#memo .vrow>span.on{color:var(--accent);font-weight:700;text-decoration:underline solid;text-decoration-thickness:2px;text-underline-offset:3px}
+#memo .vrow>span.exc:not(.on){text-decoration:underline dotted var(--ng);text-decoration-thickness:2px;text-underline-offset:4px}
+/* せまい画面：ポエムの列をつぶさないよう、英単語は1列にまとめて折り返す */
+@media (max-width:600px){#memo .vgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) !important;column-gap:10px !important}
+  #memo .vrow{display:flex !important;flex-wrap:wrap;gap:0 10px}#memo .vrow>span:empty{display:none}
+  #memo .vlabel{grid-row:auto}#memo .pline{padding-left:.3em}}
+.homelink{display:inline-block;font-size:.85rem;color:var(--accent);text-decoration:none;padding:2px 0}
+.homelink:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="homelink" href="index.html">← 55 English Tools（トップ）</a>
+  <main class="card" id="app"></main>
+</div>
+
+<script>
+// [動詞, 空欄の前, 空欄の後, 原形, ing形, 正解(base/to/ing/both), 日本語訳]
+const RAW = [
+ // ing だけ
+ ["enjoy","I enjoy","","swim","swimming","ing","泳ぐのを楽しみます。"],
+ ["enjoy","She enjoys","books.","read","reading","ing","彼女は読書を楽しみます。"],
+ ["enjoy","We enjoyed","with him.","talk","talking","ing","彼と話すのを楽しみました。"],
+ ["finish","I finished","the report.","write","writing","ing","レポートを書き終えました。"],
+ ["finish","He finished","his room.","clean","cleaning","ing","彼は部屋の掃除を終えました。"],
+ ["finish","Have you finished","?","eat","eating","ing","食べ終わりましたか？"],
+ ["mind","I don't mind","","wait","waiting","ing","待つのはかまいません。"],
+ ["mind","Do you mind","the window?","open","opening","ing","窓を開けてもらえますか？"],
+ ["mind","Would you mind","the door?","close","closing","ing","ドアを閉めていただけますか？"],
+ ["avoid","I avoid","sweets.","eat","eating","ing","甘い物を食べるのを避けています。"],
+ ["avoid","He avoided","the question.","answer","answering","ing","彼は質問に答えるのを避けました。"],
+ ["avoid","Try to avoid","mistakes.","make","making","ing","まちがえないようにしなさい。"],
+ ["give up","I gave up","","smoke","smoking","ing","タバコをやめました。"],
+ ["give up","Don't give up","","try","trying","ing","挑戦するのをあきらめないで。"],
+ ["give up","She gave up","meat.","eat","eating","ing","彼女は肉を食べるのをやめました。"],
+ ["escape","We escaped","wet.","get","getting","ing","私たちはぬれずにすみました。"],
+ ["escape","He escaped","hit by a car.","be","being","ing","彼は車にひかれずにすみました。"],
+ ["escape","She escaped","punished.","be","being","ing","彼女は罰を受けずにすみました。"],
+ ["practice","I practice","the piano every day.","play","playing","ing","毎日ピアノの練習をしています。"],
+ ["practice","She practiced","English.","speak","speaking","ing","彼女は英語を話す練習をしました。"],
+ ["practice","We practiced","the ball.","kick","kicking","ing","私たちはボールをける練習をしました。"],
+ ["deny","He denied","the money.","take","taking","ing","彼はお金を取ったことを否定しました。"],
+ ["deny","She denied","the window.","break","breaking","ing","彼女は窓を割ったことを否定しました。"],
+ ["deny","They denied","a lie.","tell","telling","ing","彼らはうそをついたことを否定しました。"],
+ ["admit","He admitted","the cake.","eat","eating","ing","彼はケーキを食べたことを認めました。"],
+ ["admit","She admitted","a mistake.","make","making","ing","彼女はまちがえたことを認めました。"],
+ ["admit","I admit","wrong.","be","being","ing","自分がまちがっていたことを認めます。"],
+ ["imagine","Imagine","a million dollars.","win","winning","ing","100万ドル当たるのを想像してみて。"],
+ ["imagine","I can't imagine","without you.","live","living","ing","あなたなしで暮らすなんて想像できません。"],
+ ["imagine","Can you imagine","in space?","walk","walking","ing","宇宙を歩くことを想像できますか？"],
+ ["consider","I'm considering","abroad.","study","studying","ing","留学しようかと考えています。"],
+ ["consider","He considered","his job.","change","changing","ing","彼は転職しようかと考えました。"],
+ ["consider","We are considering","a new car.","buy","buying","ing","新しい車を買おうかと考えています。"],
+ ["advise","The doctor advised","more water.","drink","drinking","ing","医者は水をもっと飲むことをすすめました。"],
+ ["advise","I advise","early.","leave","leaving","ing","早めに出発することをおすすめします。"],
+ ["advise","They advised","the bridge.","avoid","avoiding","ing","彼らはその橋を避けることをすすめました。"],
+ ["postpone","We postponed","the meeting.","have","having","ing","会議を開くのを延期しました。"],
+ ["postpone","Don't postpone","the dentist.","see","seeing","ing","歯医者に行くのを先のばしにしないで。"],
+ ["postpone","He postponed","his homework.","do","doing","ing","彼は宿題をするのを先のばしにしました。"],
+ ["suggest","He suggested","to the beach.","go","going","ing","彼はビーチに行こうと提案しました。"],
+ ["suggest","I suggest","a taxi.","take","taking","ing","タクシーに乗ることを提案します。"],
+ ["suggest","She suggested","a party.","have","having","ing","彼女はパーティーを開こうと提案しました。"],
+ ["miss","I miss","with you.","talk","talking","ing","君と話していたのが恋しいです。"],
+ ["miss","I miss","in the countryside.","live","living","ing","田舎に住んでいたころが恋しいです。"],
+ ["miss","Do you miss","to school?","go","going","ing","学校に通っていたころが恋しいですか？"],
+ // to だけ
+ ["want","I want","home.","go","going","to","家に帰りたいです。"],
+ ["want","She wants","abroad.","study","studying","to","彼女は留学したがっています。"],
+ ["want","Do you want","lunch?","eat","eating","to","昼ご飯を食べたいですか？"],
+ ["hope","I hope","you soon.","see","seeing","to","すぐに会えるといいな。"],
+ ["hope","We hope","the game.","win","winning","to","試合に勝ちたいと思っています。"],
+ ["hope","He hopes","a doctor.","become","becoming","to","彼は医者になりたいと思っています。"],
+ ["decide","I decided","a new car.","buy","buying","to","新しい車を買うことにしました。"],
+ ["decide","She decided","her job.","quit","quitting","to","彼女は仕事を辞めることにしました。"],
+ ["decide","We decided","home.","stay","staying","to","家にいることにしました。"],
+ ["plan","I plan","Kyoto.","visit","visiting","to","京都を訪れる予定です。"],
+ ["plan","We plan","next year.","move","moving","to","来年引っ越す予定です。"],
+ ["plan","He plans","a business.","start","starting","to","彼は起業するつもりです。"],
+ ["promise","I promise","you.","call","calling","to","電話すると約束します。"],
+ ["promise","He promised","me.","help","helping","to","彼は手伝うと約束しました。"],
+ ["promise","She promised","early.","come","coming","to","彼女は早く来ると約束しました。"],
+ // 意味が変わる
+ ["remember","I remember","him before.","meet","meeting","ing","以前彼に会ったのを覚えています。"],
+ ["remember","Remember","the door.","lock","locking","to","忘れずにドアに鍵をかけてね。"],
+ ["remember","I remember","this song as a child.","sing","singing","ing","子どもの頃この歌を歌ったのを覚えています。"],
+ ["forget","Don't forget","me.","call","calling","to","忘れずに私に電話してね。"],
+ ["forget","I'll never forget","Mt. Fuji.","see","seeing","ing","富士山を見たことは決して忘れません。"],
+ ["forget","I forgot","the milk.","buy","buying","to","牛乳を買うのを忘れました。"],
+ ["stop","He stopped","","smoke","smoking","ing","彼はタバコをやめました。"],
+ ["stop","She stopped","a picture.","take","taking","to","彼女は写真を撮るために立ち止まりました。"],
+ ["stop","Stop","so loudly.","talk","talking","ing","そんなに大声で話すのはやめて。"],
+ ["try","I tried","the window, but it was stuck.","open","opening","to","窓を開けようとしたが、動きませんでした。"],
+ ["try","Try","this button.","press","pressing","ing","試しにこのボタンを押してみて。"],
+ ["try","I tried","the medicine, but it didn't help.","take","taking","ing","試しにその薬を飲んでみたが、効きませんでした。"],
+ ["regret","I regret","that.","say","saying","ing","そう言ったことを後悔しています。"],
+ ["regret","We regret","you that the flight is canceled.","tell","telling","to","残念ながら、フライトが欠航になったことをお知らせします。"],
+ ["regret","He regrets","school.","leave","leaving","ing","彼は学校を辞めたことを後悔しています。"],
+ // 両方OK
+ ["like","I like","in the sea.","swim","swimming","both","海で泳ぐのが好きです。"],
+ ["like","Do you like","movies?","watch","watching","both","映画を見るのは好きですか？"],
+ ["love","She loves","cakes.","bake","baking","both","彼女はケーキを焼くのが大好きです。"],
+ ["love","I love","to music.","listen","listening","both","音楽を聴くのが大好きです。"],
+ ["hate","I hate","up early.","get","getting","both","早起きが大嫌いです。"],
+ ["hate","He hates","alone.","eat","eating","both","彼は一人で食べるのが嫌いです。"],
+ ["start","It started","","rain","raining","both","雨が降り始めました。"],
+ ["start","She started","a song.","sing","singing","both","彼女は歌を歌い始めました。"],
+ ["begin","He began","English.","study","studying","both","彼は英語を勉強し始めました。"],
+ ["begin","The baby began","","cry","crying","both","赤ちゃんが泣き始めました。"],
+ ["continue","They continued","","talk","talking","both","彼らは話し続けました。"],
+ ["continue","Please continue","","write","writing","both","書き続けてください。"],
+];
+const BOTH = "両方OK";
+const sent = (pre,x,post) => !post ? `${pre} ${x}.` : /^[?.!]$/.test(post) ? `${pre} ${x}${post}` : `${pre} ${x} ${post}`;
+const QS = RAW.map(([verb,pre,post,base,ing,kind,ja],id)=>{
+  const ans = kind==="base"?base : kind==="to"?"to "+base : kind==="ing"?ing : BOTH;
+  return {id,verb,kind,pre,post,base,ing,ja,ans,
+    choices:[base,"to "+base,ing,BOTH],
+    full: kind==="both" ? `${sent(pre,ing,post)} ／ ${sent(pre,"to "+base,post)}` : sent(pre,ans,post)};
+});
+
+// ---- ヒント ----
+const MEAN = {enjoy:"楽しむ",finish:"終える",mind:"気にする・いやがる",avoid:"避ける","give up":"あきらめる・やめる",escape:"まぬがれる・〜せずにすむ",practice:"練習する",deny:"否定する",admit:"認める",imagine:"想像する",consider:"よく考える・検討する",advise:"すすめる・助言する",postpone:"延期する・先のばしにする（＝put off）",miss:"恋しく思う・しそこなう",suggest:"提案する",
+  want:"〜したい",hope:"〜したいと望む",decide:"〜することに決める",plan:"〜する予定だ",promise:"〜すると約束する",
+  remember:"覚えている",forget:"忘れる",stop:"やめる・止まる",try:"試す・努力する",regret:"後悔する・残念に思う",
+  like:"好き",love:"大好き",hate:"大嫌い",start:"始める",begin:"始める",continue:"続ける"};
+const CHANGE = { // [to do の意味, ing の意味]
+  remember:["（これから）忘れずに〜する","（前に）〜したのを覚えている"],
+  forget:["（これから）〜するのを忘れる","（前に）〜したのを忘れる"],
+  stop:["〜するために立ち止まる","〜するのをやめる"],
+  try:["〜しようと努力する","試しに〜してみる"],
+  regret:["残念ながら〜する（言う・伝える）","〜したことを後悔する"],
+};
+const FORMS = rows => `<div class="forms">${rows.map(([v,r,m])=>`<span>・<b class="f">${v} ＋</b></span><span><b class="f">${r}</b>${m?`（${m}）`:""}</span>`).join("")}</div>`;
+const GROUPS = [
+  ["両方OK",["love","like","hate","start","begin","continue"]],
+  ["ingだけ",["advise","deny","mind","practice","admit","imagine","enjoy","avoid","escape","postpone","finish","suggest","consider","give up","miss"]],
+  ["toだけ",["hope","want","plan","decide","promise"]],
+  ["意味が変わる",["remember","forget","regret","try","stop"]],
+];
+// グループごとの語呂（並びは GROUPS の順と同じ）
+const GORO = {"ingだけ":"君と僕のing","toだけ":"ワープロ・希望・プラン・決める","意味が変わる":"ストトリ・リメンバー・フォゲット・リグレット","両方OK":"ラブ・好き・嫌い・開始・始める・続ける"};
+// 「君と僕のing」のポエム（ingだけの覚え方）
+const POEM = ["アドバイスが欲しい","君は否定するの気にする？","それとも練習して認める？","想像して、楽しむのいいよね。","僕なら避けて、逃げて延期して、終わるよ。","だって提案を検討して諦めるのもありでしょ？","君と話してたのが恋しい"];
+// ポエムの行ごとの英単語
+const POEM_VERBS = [["advise"],["deny","mind"],["practice","admit"],["imagine","enjoy"],["avoid","escape","postpone","finish"],["suggest","consider","give up"],["miss"]];
+// グループごとのポエム（行と、その行の英単語）
+const POEMS = {
+  "ingだけ": {title:"君と僕のing", lines:POEM, verbs:POEM_VERBS},
+  "toだけ": {title:"to you 君へ", lines:["希望はある","求めるなら計画しろ","決めるんだ","約束だぜ"], verbs:[["hope"],["want","plan"],["decide"],["promise"]]},
+  "意味が変わる": {title:"どちらかを選べ", lines:["覚えても忘れたら","後悔するよ","挑戦を止めるな"], verbs:[["remember","forget"],["regret"],["try","stop"]]},
+  "両方OK": {title:"", lines:["好き嫌い","始めると続ける"], verbs:[["love","like","hate"],["start","begin","continue"]]},
+};
+const goroHTML = v => { const [g,vs] = groupOf(v);
+  const P=POEMS[g];
+  if(P) return `<div class="memo">📝 覚え方${P.title?`：<b>${P.title}</b>`:""}<div class="pgrid">${P.lines.map((line,i)=>
+    `<span>${line}</span><span>${P.verbs[i].map(x=>{ const s=EXC_VERBS.has(x)?`<span class="excw">${x}</span>`:x; return x===v?`<b class="cur">${s}</b>`:s; }).join("　")}</span>`).join("")}</div></div>`;
+  // 上の単語一覧と同じ、4つずつ・同じ場所で改行
+  let cells=[], n=0;
+  vs.forEach(x=>{ if(BREAK_BEFORE.has(x)) while(n%4){cells.push(`<span></span>`);n++;}
+    cells.push(x===v?`<b class="cur">${x}</b>`:`<span>${x}</span>`); n++; });
+  return `<div class="memo">📝 覚え方：<b>${GORO[g]}</b><div class="mgrid">${cells.join("")}</div></div>`; };
+// stop は ingだけの行にも出すが、ヒントは「意味が変わる」で出す
+const groupOf = v => GROUPS.find(g=>g[0]!=="ingだけ"&&g[1].includes(v)) || GROUPS.find(g=>g[1].includes(v));
+// to ＝ これからすること ／ ing ＝ している・したこと、のイメージで理由を書く
+const IMG = {
+  enjoy:"実際にしていることを、楽しむ", finish:"していたことを、終える", mind:"することを（実際に）いやがる",
+  avoid:"することを（実際に）避ける", "give up":"していたことを、あきらめる",
+  escape:"起きかけたことから、逃れる", practice:"実際にすることを、くり返す",
+  deny:"したことを、していないと言う", admit:"したことを、したと認める", imagine:"している場面を、思いうかべる",
+  consider:"する場面を思いうかべて、考える（これからの話なのに ing。例外として覚える）",
+  advise:"することを、すすめる（人がいないとき）",
+  postpone:"するはずのことを、先へのばす（これからの話なのに ing。例外として覚える）",
+  miss:"していたことを、恋しく思う",
+  suggest:"することを、提案する（これからの話なのに ing。例外として覚える。that ＋ 文 の形もある）",
+  want:"これからすることを、したいと思う", hope:"これからすることを、望む", decide:"これからすることを、決める",
+  plan:"これからすることを、予定する", promise:"これからすることを、約束する",
+};
+const IMG2 = { // [to の説明, ing の説明]
+  remember:["これからすることを覚えておく → 忘れずに〜する","前にしたことを覚えている → 〜したのを覚えている"],
+  forget:["これからすることを忘れる → 〜するのを忘れる（してない）","前にしたことを忘れる → 〜したのを忘れる"],
+  stop:["立ち止まって、それから〜する → 〜するために止まる","していたことを、やめる → 〜するのをやめる"],
+  try:["やること自体がむずかしい → 〜しようとがんばる","やるのは簡単。やって、どうなるか見る → 試しに〜してみる"],
+  regret:["これから言うことを残念に思う → 残念ながら〜します","してしまったことを後悔する → 〜したことを後悔する"],
+};
+const TO_L = "to ＝ これからすること", ING_L = "ing ＝ している・したこと";
+const item = (label,sub) => `<div class="hi"><b>・${label}</b>${sub?`<span>→ ${sub}</span>`:""}</div>`;
+// ing だけの覚え方（メガフェプス）。今の動詞を太字にする
+const MEGA_W = [["M","ind","mind"],["E","njoy","enjoy"],["G","ive up","give up"],["A","void","avoid"],["F","inish","finish"],["E","scape","escape"],["P","ractice","practice"],["S","top","stop"],["D","eny","deny"],["A","dmit","admit"],["I","magine","imagine"],["Con","sider","consider"]];
+const MEGA = v => `<p class="memo">📝 覚え方：<b>メガフェプスダ</b>（ing だけ）<br>${MEGA_W.map(([h,t,k])=>k===v?`<b class="cur">${h}${t}</b>`:`<b>${h}</b>${t}`).join(" ／ ")}<br>※ Stop は「やめる」の意味のとき ing だけ。stop to は「〜するために止まる」という別の意味なので、このアプリでは「意味が変わる」に入れています</p>`;
+// イメージに合わない例外
+// ingだけのヒントには ing の例外だけ、toだけのヒントには to の例外だけを出す
+const EXC_ING = `<p class="memo">⚠ 例外（イメージに合わないので覚える）<br>・consider ing（〜しようかと考える）／ postpone ing（〜を延期する）／ suggest ing（〜しようと提案する）… これからの話なのに ing</p>`;
+const EXC_TO = `<p class="memo">⚠ 例外（イメージに合わないので覚える）<br>・manage to（なんとか〜できた）／ fail to（〜できなかった）… 終わった話なのに to</p>`;
+// 両方OK：[to の見方, ing の見方, だから両方OKの理由]
+const LIKE_TO = "これからするとき、そうしたい気持ち";
+const BOTH_WHY = {
+  like:["これからするとき、そうするのが好き（選んでする）","実際にしているときが好き（していて楽しい）","「好き」は、これからのことにも、していることにも使える気持ち。だから両方OK（意味はほぼ同じ）"],
+  love:["これからするとき、そうするのが大好き","実際にしているときが大好き","「大好き」は、これからのことにも、していることにも使える気持ち。だから両方OK（意味はほぼ同じ）"],
+  hate:["これからするのがいや","実際にしているときがいや","「嫌い」は、これからのことにも、していることにも使える気持ち。だから両方OK（意味はほぼ同じ）"],
+  start:["これからすることに、取りかかる","している状態に、入る","「始める」は、これから（to）と、している（ing）のちょうど境目。どちらから見てもよいので両方OK"],
+  begin:["これからすることに、取りかかる","している状態に、入る","「始める」は、これから（to）と、している（ing）のちょうど境目。どちらから見てもよいので両方OK"],
+  continue:["これからも、する","していることを、そのままし続ける","「続ける」は、今している（ing）ことを、これからも（to）すること。両方の見方ができるので両方OK"],
+};
+const BOTH_NOTE = {
+  like:"would like は to だけ（I'd like to go. ✕ I'd like going.）",
+  love:"would love は to だけ（I'd love to come.）",
+  start:"後ろが know・understand など（動きではない動詞）なら to（I started to understand.）",
+  begin:"後ろが know・understand など（動きではない動詞）なら to（I began to understand.）",
+};
+// 「これから／したこと」では説明できない動詞の見出し
+const LBL = { try:["to ＝ がんばってみる（できるかわからない）","ing ＝ 試しにやってみる（どうなるか見る）"] };
+const SHORT = { try:["to（がんばってみる）","ing（試しにやってみる）"] };
+function hintHTML(v){
+  const [g] = groupOf(v);
+  const head = `<p><b>${v}</b> ＝ ${MEAN[v]}<span class="hg">（${g}）</span></p>`;
+  if(g==="ingだけ") return head + item(ING_L, IMG[v]) + (v==="advise" ? `<p class="hx">※ 人がいれば advise 人 to do でOK（advise him to wait）</p>` : "");
+  if(g==="toだけ") return head + item(TO_L, IMG[v]);
+  if(g==="意味が変わる") { const L = LBL[v] || [TO_L, ING_L];
+    return head + item(L[0], IMG2[v][0]) + item(L[1], IMG2[v][1]) + (v==="try" ? `<p class="hx">※ どちらも「これから」の話なので、これから／したことでは見分けられない</p>` : ""); }
+  const b = BOTH_WHY[v];
+  return head + item(TO_L, b[0]) + item(ING_L, b[1]) + `<p><b>→ ${b[2]}</b></p>` +
+    `<p class="memo">🔍 見分け方：両方OKになる動詞は、ほとんどがこの2種類<br>・<b>好き・嫌い</b>（like / love / hate）<br>・<b>始まる・続く</b>（start / begin / continue）</p>` +
+    (BOTH_NOTE[v] ? `<p class="memo">⚠ ${BOTH_NOTE[v]}</p>` : "");
+}
+// 答えたあとに出す「この問題」の1行
+function thisQ(q){
+  const g = groupOf(q.verb)[0];
+  if(g==="意味が変わる") return `この問題：${q.ja} → <b>${(SHORT[q.verb]||["to（これからすること）","ing（している・したこと）"])[q.kind==="to"?0:1]}</b>`;
+  if(g==="両方OK") return `この問題 → <b>両方OK</b>（${q.verb} は「${["start","begin","continue"].includes(q.verb)?"始まる・続く":"好き・嫌い"}」の動詞）`;
+  return `この問題 → <b>${q.kind}</b>（${q.verb} は ${q.kind} だけ）`;
+}
+
+// ---- 出題 ----
+let ROUND = 10;
+const app = document.getElementById("app");
+let deck=[], idx=0, score=0, misses=[];
+const sel = new Set(); // 空のときは全部から出題
+const pool = () => sel.size ? QS.filter(q=>sel.has(q.verb)) : QS;
+const ALL_VERBS = GROUPS.flatMap(g=>g[1]);
+const ALL_BTN = () => `<button data-all="1" data-t="全て選択" class="${ALL_VERBS.every(v=>sel.has(v))?"pick":""}">全て選択</button>` +
+  GROUPS.map(([g,vs])=>`<button data-g="${g}" data-t="${g}" class="${vs.every(v=>sel.has(v))?"pick":""}">${g}</button>`).join("");
+// この動詞の前で行を変える（メガフェプ／ダイコン の区切り）
+const BREAK_BEFORE = new Set(["remember","start","hope"]);
+// 例外（これからの話なのに ing）の動詞
+const EXC_VERBS = new Set(["consider","postpone","suggest"]);
+const btn = (v,q) => `<button data-v="${v}" data-t="${v}" class="${sel.has(v)?"pick":""} ${v===q.verb?"on":""} ${EXC_VERBS.has(v)?"exc":""}">${v}</button>`;
+// グループごとの中身（ポエムの行＋英単語、または語呂＋英単語）
+const GROUP_BODY = (g,vs,q) => { const P=POEMS[g];
+  if(P) return P.lines.map((line,i)=>{ const w=P.verbs[i];
+    return `<span class="lgoro pline">${line}</span><span class="verbs vrow">${w.map(v=>btn(v,q)).join("")}${"<span></span>".repeat(4-w.length)}</span>`; }).join("");
+  let cells=[], n=0;
+  vs.forEach(v=>{ if(BREAK_BEFORE.has(v)) while(n%4){ cells.push(`<span></span>`); n++; } cells.push(btn(v,q)); n++; });
+  return `<span class="vlabel" style="--r4:${Math.ceil(n/4)}"><span class="lgoro">${GORO[g].split("・").map(s=>`<span class="seg">${s}</span>`).join("・<wbr>")}</span></span><span class="verbs vrow">${cells.join("")}</span>`; };
+const EXC_BODY = `<div class="excgrid"><span class="lgoro">終わった話なのに to</span><span>manage to（なんとか〜できた）／ fail to（〜できなかった）</span><span class="lgoro">これからの話なのに ing</span><span>consider ing（〜しようかと考える）／ postpone ing（〜を延期する）／ suggest ing（〜しようと提案する）</span></div>`;
+// おりたたみの見出し。押すとひらく・とじる
+const SECT = (key,sub,body,grid) => `<div class="gsec" data-g="${key}"><button class="gh" aria-expanded="false"><span class="tri">▶</span>${key}${sub?`<span class="gsub">${sub}</span>`:""}</button><div class="gbody ${grid?"vgrid":""}" hidden>${body}</div></div>`;
+const GROUPS_HTML = q => `<div class="glist">${GROUPS.map(([g,vs])=>SECT(g,POEMS[g]?POEMS[g].title:"",GROUP_BODY(g,vs,q),true)).join("")}</div>`;
+const setOpen = (sec,on) => { if(!sec) return; sec.querySelector(".gbody").hidden=!on; sec.querySelector(".gh").setAttribute("aria-expanded",on); };
+document.addEventListener("click",e=>{ const h=e.target.closest(".gh"); if(!h) return;
+  const sec=h.closest(".gsec"); setOpen(sec, sec.querySelector(".gbody").hidden); });
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".verbs button"); if(!b) return;
+  const vs = b.dataset.all ? ALL_VERBS : b.dataset.g ? GROUPS.find(g=>g[0]===b.dataset.g)[1] : [b.dataset.v];
+  // 全部えらんである状態でグループを押したら、そのグループだけにする
+  if(b.dataset.g && ALL_VERBS.every(v=>sel.has(v))) sel.clear();
+  const allOn = vs.every(v=>sel.has(v));
+  vs.forEach(v=> allOn ? sel.delete(v) : sel.add(v));
+  start(pool());
+});
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function start(list){
+  deck = shuffle(list).slice(0,ROUND);
+  idx=0; score=0; misses=[]; show();
+}
+
+function show(){
+  const q=deck[idx];
+  const post = !q.post ? "." : /^[?.!]$/.test(q.post) ? esc(q.post) : " "+esc(q.post);
+  app.innerHTML = `
+    <div class="meta"><span class="line1"><span>第 <span class="n">${idx+1}</span> 問 ／ <span class="n">${deck.length}</span></span><span class="verbs">${ALL_BTN()}</span></span></div>
+    <div class="bar"><i style="width:${idx/deck.length*100}%"></i></div>
+    <p class="q"><span class="mark" id="mark"></span>${esc(q.pre)} <span class="blank" id="blank" style="min-width:${`${q.ing} ／ to ${q.base}`.length+1}ch">（　　）</span>${post}</p>
+    <p class="ja">${q.ja}</p>
+    <div class="opts">
+      ${q.choices.map((o,i)=>`<button class="opt ${o===BOTH?"both":""}" id="opt${i}" data-v="${esc(o)}"><b>${"ABCD"[i]}</b>${esc(o)}</button>`).join("")}
+    </div>
+    <div id="fb"></div>
+    <div class="row" id="hintRow"><button class="btn ghost" id="hintBtn">💡 ヒントを見る</button></div>
+    <div id="panel" hidden>
+      <div class="tabs" role="tablist"><button class="tab" role="tab" data-p="hint" aria-selected="true">💡 ヒント</button><button class="tab" role="tab" data-p="memo" aria-selected="false">📝 覚え方</button></div>
+      <div class="hint pane" id="hint">
+        ${hintHTML(q.verb)}
+        <p class="thisq" id="thisq" style="visibility:hidden">${thisQ(q)}</p>
+      </div>
+      <div class="hint pane" id="memo" hidden>${MEMO_HTML(q)}</div>
+    </div>
+    ${GROUPS_HTML(q)}`;
+  app.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(b)));
+  // もう一度押すととじる
+  document.getElementById("hintBtn").addEventListener("click",()=>{ const p=document.getElementById("panel"); if(p.hidden) openHint(); else p.hidden=true; });
+  document.getElementById("opt0").focus({preventScroll:true});
+}
+// その動詞のグループのポエム（覚え方タブの中身）
+function MEMO_HTML(q){ const [g,vs]=groupOf(q.verb);
+  return `<p class="mh">${g}${POEMS[g]&&POEMS[g].title?`<span class="gsub">${POEMS[g].title}</span>`:""}</p><div class="vgrid">${GROUP_BODY(g,vs,q).replace(/<button /g,"<span ").replace(/<\/button>/g,"</span>")}</div>`; } // 覚え方タブの単語は押せない（押しても出題が変わらない）
+// ヒントと覚え方は高い方に高さをそろえる（切りかえても下が動かない）
+function openHint(){
+  const p=document.getElementById("panel"); if(!p.hidden) return;
+  p.hidden=false;
+  const h=document.getElementById("hint"), m=document.getElementById("memo");
+  m.hidden=false; const H=Math.max(h.offsetHeight,m.offsetHeight); m.hidden=true;
+  h.style.minHeight=m.style.minHeight=H+"px";
+}
+document.addEventListener("click",e=>{ const t=e.target.closest(".tab"); if(!t) return;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b===t));
+  document.getElementById("hint").hidden = t.dataset.p!=="hint";
+  document.getElementById("memo").hidden = t.dataset.p!=="memo"; });
+function answer(btn){
+  const q=deck[idx], ok = btn.dataset.v===q.ans;
+  if(ok) score++; else misses.push(q);
+  app.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.v===q.ans) b.classList.add("right");
+    else if(b===btn) b.classList.add("wrong");
+  });
+  document.getElementById("blank").textContent = q.kind==="both" ? `${q.ing} ／ to ${q.base}` : q.ans;
+  openHint();
+  document.getElementById("thisq").style.visibility="visible";
+  document.getElementById("hintRow").hidden=true;
+  const last = idx===deck.length-1;
+  document.getElementById("fb").innerHTML = `
+    <div class="row" style="margin:0"><button class="btn" id="next">${last?"結果を見る":"次の問題へ"}</button></div>`;
+  const mk=document.getElementById("mark");
+  mk.textContent = ok?"⭕":"❌"; mk.setAttribute("aria-label", ok?"正解":"不正解");
+  const nx=document.getElementById("next");
+  nx.addEventListener("click",()=>{ if(last) result(); else {idx++; show();} });
+  nx.focus({preventScroll:true});
+}
+
+function result(){
+  const msg = score===deck.length ? "全問正解！ばっちりです。" : score>=deck.length*0.7 ? "いい調子です。まちがえた所だけ見直しましょう。" : "まちがえた問題を見直して、もう一度やってみましょう。";
+  app.innerHTML = `
+    <div class="meta"><span>結果</span><span class="chip">${deck.length}問</span></div>
+    <p class="score">${score} / ${deck.length}</p>
+    <p style="margin:0">${msg}</p>
+    ${misses.length?`<div><p style="margin:0 0 8px;font-weight:700">まちがえた問題</p><ul class="miss">
+      ${misses.map(q=>`<li><span class="ex">${esc(q.full)}</span><div class="ja">${q.ja}</div></li>`).join("")}</ul></div>`:""}
+    <div class="row">
+      ${misses.length?`<button class="btn" id="retryMiss">まちがえた問題だけもう一度</button>`:""}
+    </div>
+    <div><p style="margin:0 0 6px;font-weight:700">新しく始める</p>
+    <div class="row">${[5,10,15,20].map(n=>`<button class="btn ${n===ROUND?"":"ghost"} again" data-n="${n}" style="flex:1 1 60px">${n}問</button>`).join("")}</div></div>
+    <div class="row"><button class="btn ghost" id="home">最初に戻る</button></div>`;
+  const rm=document.getElementById("retryMiss");
+  if(rm) rm.addEventListener("click",()=>start(misses));
+  document.getElementById("home").addEventListener("click",()=>{sel.clear(); ROUND=10; start(pool());});
+  app.querySelectorAll(".again").forEach(b=>b.addEventListener("click",()=>{ROUND=+b.dataset.n; start(pool());}));
+}
+
+start(pool());
+</script>
+</body>
+</html>
