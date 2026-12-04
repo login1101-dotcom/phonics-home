@@ -240,6 +240,9 @@
     body.lang-jp .flow.lang-en-text, body.lang-en .flow.lang-jp-text { display: none !important; }
     .flow-item { border: 1px solid #00796b; border-radius: 8px; padding: 3px 10px; background: #fff; }
     .flow-arrow { color: #00796b; font-size: 18px; }
+    .weak-box { height: auto !important; padding: 10px 12px; margin: 0 0 14px !important; }
+    .weak-link { display: inline-block; border: 1px solid #00796b; border-radius: 8px; padding: 6px 18px; color: #00796b; font-weight: bold; text-decoration: none; background: #e0f2f1; }
+    .weak-link:hover { background: #c8ebe7; }
     .yt-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; width: calc(100% + 2px); margin: 0 -1px; justify-items: start; align-items: center; }
     .yt-row .yt-link { margin-left: 9px; width: calc(100% - 18px); box-sizing: border-box; justify-content: center; border: 1px solid #00796b; border-radius: 8px; padding: 4px 6px; }
     .yt-link { display: flex; align-items: center; gap: 6px; text-decoration: none; color: #00796b; font-weight: bold; font-size: 13px; white-space: nowrap; }
@@ -249,7 +252,7 @@
     .yt-icon { display: block; line-height: 0; }
     .step0-link { background: #c4302b; color: #fff; text-decoration: none; font-weight: bold; padding: 10px 26px; border-radius: 24px; font-size: 16px; }
     .step0-link:hover { opacity: .9; }
-    .steps { margin-top: 0 !important; margin-bottom: 14px !important; }
+    .steps { margin-top: 0 !important; margin-bottom: 10px !important; }
     .steps .arr { font-size: 18px; }
     .steps .app-body { order: -1; }
     .steps .app, .steps .step-head + .app { border: 1px solid #00796b; border-radius: 8px; padding: 6px 3px; margin-top: 6px; }
@@ -314,17 +317,11 @@
             </a>
           </div>
           <div class="step">
-            <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">音と苦手を練習する</span><span class="lang-en-text">Sounds &amp; Weak Spots</span></div>
+            <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">音を覚える</span><span class="lang-en-text">Learn the Sounds</span></div>
             <a class="app" href="https://ipa-sound-name-quiz.pages.dev" target="_blank">
               <div class="app-tile"><span class="lang-jp-text">音<span class="arr">⇄</span>short a</span><span class="lang-en-text">sound<span class="arr">⇄</span>short a</span></div>
               <div class="app-body">
                 <div class="app-name"><span class="lang-jp-text">④ 音を聞く</span><span class="lang-en-text">④ Listening Quiz</span></div>
-              </div>
-            </a>
-            <a class="app" href="https://ipa-name-training.pages.dev" target="_blank">
-              <div class="app-tile"><span class="lang-jp-text">苦手だけ</span><span class="lang-en-text">weak only</span></div>
-              <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">⑤ 苦手な母音クイズ</span><span class="lang-en-text">⑤ Weak Vowels</span></div>
               </div>
             </a>
           </div>
@@ -333,10 +330,14 @@
             <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_examples-vs-ipa.html" target="_blank">
               <div class="app-tile">cat<span class="arr">→</span>/æ/</div>
               <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">⑥ 例単語 <span class="arr">→</span> 記号</span><span class="lang-en-text">⑥ Word <span class="arr">→</span> Symbol</span></div>
+                <div class="app-name"><span class="lang-jp-text">⑤ 例単語 <span class="arr">→</span> 記号</span><span class="lang-en-text">⑤ Word <span class="arr">→</span> Symbol</span></div>
               </div>
             </a>
           </div>
+        </div>
+        <div class="step0 weak-box">
+          <div class="step-head"><span class="step-no"><span class="lang-jp-text">いつでも</span><span class="lang-en-text">Anytime</span></span><span class="lang-jp-text">苦手な母音だけ練習する</span><span class="lang-en-text">Practice only your weak vowels</span></div>
+          <a class="weak-link" href="https://ipa-name-training.pages.dev" target="_blank" rel="noopener"><span class="lang-jp-text">苦手な母音クイズ →</span><span class="lang-en-text">Weak-Vowel Quiz →</span></a>
         </div>
         <div class="article-card" id="guide">
             <h2 style="margin-top: 0;">英語の発音記号(IPA)一覧表と覚え方【例単語・読み方つき】</h2>
