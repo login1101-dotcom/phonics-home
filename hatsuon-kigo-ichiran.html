@@ -210,6 +210,7 @@
     .page-tabs { display: flex; gap: 8px; margin: 0 0 12px; border-bottom: 2px solid #00796b; }
     .page-tab { font: inherit; font-weight: bold; font-size: 16px; padding: 8px 22px; border: 2px solid #00796b; border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; color: #00796b; cursor: pointer; margin-bottom: -2px; }
     .page-tab.on { background: #00796b; color: #fff; }
+    @media (max-width: 700px) { .page-tab { font-size: 13px; padding: 6px 10px; } }
     body.tab-apps .article-card { display: none !important; }
     body.tab-guide .step0, body.tab-guide .steps { display: none !important; }
     /* 学習ステップ */
@@ -297,8 +298,8 @@
             <a href="index.html"><span class="lang-jp-text">TOP</span><span class="lang-en-text">Home</span></a> &gt; <span class="lang-jp-text">発音</span><span class="lang-en-text">Pronunciation</span>
         </div>
         <div class="page-tabs" role="tablist">
-          <button type="button" class="page-tab" data-tab="apps" role="tab"><span class="lang-jp-text">アプリで練習する</span><span class="lang-en-text">Practice with Apps</span></button>
-          <button type="button" class="page-tab" data-tab="guide" role="tab"><span class="lang-jp-text">覚え方を読む</span><span class="lang-en-text">Read the Guide (JP)</span></button>
+          <button type="button" class="page-tab" data-tab="apps" role="tab"><span class="lang-jp-text">カルタクイズでフォニックス/発音記号/発音を覚える</span><span class="lang-en-text">Learn Phonics, IPA &amp; Sounds with Quizzes</span></button>
+          <button type="button" class="page-tab" data-tab="guide" role="tab"><span class="lang-jp-text">フォニックスとIPAについて</span><span class="lang-en-text">About Phonics &amp; IPA (JP)</span></button>
         </div>
 
     <div id="apps">
