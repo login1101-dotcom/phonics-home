@@ -237,9 +237,9 @@
     .step0 .step-head { margin: 0; }
     .step-info { margin: 10px 0 14px; height: 70px !important; }
     .yt-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; width: calc(100% + 2px); margin: 0 -1px; justify-items: start; align-items: center; }
-    .yt-row .yt-link { margin-left: 9px; }
+    .yt-row .yt-link { margin-left: 9px; width: calc(100% - 18px); box-sizing: border-box; justify-content: center; border: 1px solid #00796b; border-radius: 8px; padding: 4px 6px; }
     .yt-link { display: flex; align-items: center; gap: 6px; text-decoration: none; color: #00796b; font-weight: bold; font-size: 13px; white-space: nowrap; }
-    .yt-link span { text-decoration: underline; text-underline-offset: 3px; }
+    .yt-link:hover { background: #e0f2f1; }
     a.step0 { text-decoration: none; color: inherit; }
     a.step0:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
     .yt-icon { display: block; line-height: 0; }
