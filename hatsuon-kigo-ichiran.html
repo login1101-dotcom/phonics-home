@@ -230,6 +230,9 @@
     .app-body { padding-right: 0 !important; text-align: center; }
     .app-name { font-size: 12px; white-space: nowrap; }
     .step-head > span { white-space: nowrap; }
+    /* STEPの中の文字はすべて16px */
+    .step-head, .step-no, .app-tile, .app-name { font-size: 16px !important; }
+    .step { padding: 8px 8px !important; }
     body.lang-en .lang-jp-text { display: none !important; }
     body.lang-jp .lang-en-text { display: none !important; }
     h1 { position: relative !important; }
@@ -290,9 +293,9 @@
               </div>
             </a>
             <a class="app" href="https://ipa-name-training.pages.dev" target="_blank">
-              <div class="app-tile">苦手だけ</div>
+              <div class="app-tile"><span class="lang-jp-text">苦手だけ</span><span class="lang-en-text">weak only</span></div>
               <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">③ 苦手な母音だけクイズ</span><span class="lang-en-text">③ Weak-Vowel Quiz</span></div>
+                <div class="app-name"><span class="lang-jp-text">③ 苦手な母音クイズ</span><span class="lang-en-text">③ Weak Vowels</span></div>
               </div>
             </a>
           </div>
