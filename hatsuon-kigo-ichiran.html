@@ -234,6 +234,10 @@
     .step-head, .step-no, .app-tile, .app-name { font-size: 16px !important; }
     .step { padding: 8px 8px !important; }
     .steps .arr { font-size: 18px; }
+    /* 下の記事の箱と左右をそろえる */
+    .steps { width: 100% !important; box-sizing: border-box; flex-wrap: nowrap !important; }
+    .step { flex: 1 1 0; width: auto !important; min-width: 0; }
+    @media (max-width: 760px) { .steps { flex-wrap: wrap !important; } .step { flex: 1 1 45%; } }
     body.lang-en .lang-jp-text { display: none !important; }
     body.lang-jp .lang-en-text { display: none !important; }
     h1 { position: relative !important; }
