@@ -153,6 +153,12 @@
     body.tab-guide .g-apps { display: none !important; }
     .g-guide { margin-top: 0 !important; }
     .site-home { color: inherit !important; text-decoration: none !important; }
+    .poem-h { font-weight: bold; color: #00796b; margin: 18px 0 4px; }
+    .poem-t { font-weight: bold; margin: 14px 0 4px; }
+    table.poem { border-collapse: collapse; width: calc(100% - 32px); margin: 0 0 6px; font-size: 15px; }
+    table.poem td { border-bottom: 1px solid #e0e0e0; padding: 5px 8px; vertical-align: top; text-align: left; }
+    table.poem td:last-child { color: #00796b; font-weight: bold; white-space: nowrap; width: 1%; }
+    @media (max-width: 520px) { table.poem td:last-child { white-space: normal; } }
 </style>
 </head>
 
@@ -210,7 +216,35 @@
             <li><strong>ingでもtoでもOKの動詞</strong> – love, like, hate, start, begin, continue</li>
             <li><strong>両方OKだけど意味が変わる動詞</strong> – remember, forget, regret, try, stop</li>
         </ul>
-        <p>アプリでは、グループごとに短い文の「覚え方」をのせています。たとえば toだけ は「希望はある（hope）／約束する（promise）／求めるなら計画しろ（want, plan）／決めるんだ（decide）」です。</p>
+        <p class="poem-h">📝 ポエムで覚える</p>
+        <p class="poem-t">■ 君と僕のing（後ろに必ずingがくる動詞）</p>
+        <table class="poem">
+            <tr><td>アドバイスが欲しい</td><td>advise</td></tr>
+            <tr><td>君は否定するの気にする？</td><td>deny, mind</td></tr>
+            <tr><td>それとも練習して認める？</td><td>practice, admit</td></tr>
+            <tr><td>想像して、楽しむのいいよね。</td><td>imagine, enjoy</td></tr>
+            <tr><td>僕なら避けて、逃げて延期して、終わるよ。</td><td>avoid, escape, postpone, finish</td></tr>
+            <tr><td>だって提案を検討して諦めるのもありでしょ？</td><td>suggest, consider, give up</td></tr>
+            <tr><td>君と話してたのが恋しい</td><td>miss</td></tr>
+        </table>
+        <p class="poem-t">■ to you 君へ（後ろは必ずtoがくる動詞）</p>
+        <table class="poem">
+            <tr><td>希望はある</td><td>hope</td></tr>
+            <tr><td>約束する</td><td>promise</td></tr>
+            <tr><td>求めるなら計画しろ</td><td>want, plan</td></tr>
+            <tr><td>決めるんだ</td><td>decide</td></tr>
+        </table>
+        <p class="poem-t">■ ingでもtoでもOKの動詞</p>
+        <table class="poem">
+            <tr><td>好き嫌い</td><td>love, like, hate</td></tr>
+            <tr><td>始めると続ける</td><td>start, begin, continue</td></tr>
+        </table>
+        <p class="poem-t">■ どちらかを選べ（両方OKだけど意味が変わる動詞）</p>
+        <table class="poem">
+            <tr><td>覚えても忘れたら</td><td>remember, forget</td></tr>
+            <tr><td>後悔するよ</td><td>regret</td></tr>
+            <tr><td>挑戦を止めるな</td><td>try, stop</td></tr>
+        </table>
         </details>
 
         <details class="fold">
