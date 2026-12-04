@@ -165,6 +165,8 @@
     .ex { font-weight: bold; color: #333; }
     .exj { color: #666; font-size: 14px; }
     details.fold[open] > :not(summary) { cursor: pointer; }
+    @media (max-width: 840px) { .g-wrap { padding: 0 12px; } }
+    @media (max-width: 600px) { .container { padding: 12px 12px 24px !important; } details.fold > :not(summary) { margin-left: 8px; margin-right: 8px; } table.poem { width: calc(100% - 16px); } }
 </style>
 </head>
 
