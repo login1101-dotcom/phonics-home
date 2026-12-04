@@ -241,6 +241,10 @@
     .flow-item { border: 1px solid #00796b; border-radius: 8px; padding: 3px 10px; background: #fff; }
     .flow-arrow { color: #00796b; font-size: 18px; }
     .weak-box { height: auto !important; padding: 10px 12px; margin: 0 0 14px !important; }
+    .weak-box .app { flex-direction: column; align-items: stretch; gap: 3px; width: 175px; border: 1px solid #00796b; border-radius: 8px; padding: 6px 3px; text-decoration: none; }
+    .weak-box .app-body { order: -1; text-align: center; }
+    .weak-box .app-name { font-size: 16px; font-weight: bold; color: #00796b; white-space: nowrap; }
+    .weak-box .app-tile { width: 100%; font-size: 16px; }
     .weak-link { display: inline-block; border: 1px solid #00796b; border-radius: 8px; padding: 6px 18px; color: #00796b; font-weight: bold; text-decoration: none; background: #e0f2f1; }
     .weak-link:hover { background: #c8ebe7; }
     .yt-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; width: calc(100% + 2px); margin: 0 -1px; justify-items: start; align-items: center; }
@@ -337,7 +341,10 @@
         </div>
         <div class="step0 weak-box">
           <div class="step-head"><span class="step-no">STEP 5</span><span class="lang-jp-text">苦手な母音だけ練習する</span><span class="lang-en-text">Practice only your weak vowels</span></div>
-          <a class="weak-link" href="https://ipa-name-training.pages.dev" target="_blank" rel="noopener"><span class="lang-jp-text">苦手な母音クイズ →</span><span class="lang-en-text">Weak-Vowel Quiz →</span></a>
+          <a class="app weak-app" href="https://ipa-name-training.pages.dev" target="_blank">
+            <div class="app-tile"><span class="lang-jp-text">苦手だけ</span><span class="lang-en-text">weak only</span></div>
+            <div class="app-body"><div class="app-name"><span class="lang-jp-text">⑥ 苦手な母音クイズ</span><span class="lang-en-text">⑥ Weak Vowels</span></div></div>
+          </a>
         </div>
         <div class="article-card" id="guide">
             <h2 style="margin-top: 0;">英語の発音記号(IPA)一覧表と覚え方【例単語・読み方つき】</h2>
