@@ -249,11 +249,11 @@
     .yt-icon { display: block; line-height: 0; }
     .step0-link { background: #c4302b; color: #fff; text-decoration: none; font-weight: bold; padding: 10px 26px; border-radius: 24px; font-size: 16px; }
     .step0-link:hover { opacity: .9; }
-    .steps { margin-top: 0 !important; margin-bottom: 0 !important; }
+    .steps { margin-top: 0 !important; margin-bottom: 14px !important; }
     .steps .arr { font-size: 18px; }
     .steps .app-body { order: -1; }
-    .steps .app, .steps .step-head + .app { border: 1px solid #00796b; border-radius: 8px; padding: 6px; margin-top: 6px; }
-    .steps .app.featured { border: 2px solid #d32f2f; padding: 5px; }
+    .steps .app, .steps .step-head + .app { border: 1px solid #00796b; border-radius: 8px; padding: 6px 3px; margin-top: 6px; }
+    .steps .app.featured { border: 2px solid #d32f2f; padding: 5px 2px; }
     /* 下の記事の箱と左右をそろえる */
     .steps { width: 100% !important; box-sizing: border-box; flex-wrap: nowrap !important; }
     .step { flex: 1 1 0; width: auto !important; min-width: 0; }
@@ -290,35 +290,35 @@
         </div>
         <div class="steps">
           <div class="step">
-            <div class="step-head"><span class="step-no">STEP 1</span><span class="lang-jp-text">記号と名前を覚える</span><span class="lang-en-text">Symbols &amp; Names</span></div>
+            <div class="step-head"><span class="step-no">STEP 1</span><span class="lang-jp-text">まず試す</span><span class="lang-en-text">Try It First</span></div>
+            <a class="app featured" href="https://ipa-name-quiz.pages.dev" target="_blank">
+              <div class="app-tile">/æ/<span class="arr">⇄</span>short a</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">① 基本のクイズ</span><span class="lang-en-text">① Basic Quiz</span></div>
+              </div>
+            </a>
+          </div>
+          <div class="step">
+            <div class="step-head"><span class="step-no">STEP 2</span><span class="lang-jp-text">記号と名前を覚える</span><span class="lang-en-text">Symbols &amp; Names</span></div>
             <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-name.html" target="_blank">
               <div class="app-tile">/æ/<span class="arr">→</span>short a</div>
               <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">① 記号 <span class="arr">→</span> 呼び名</span><span class="lang-en-text">① Symbol <span class="arr">→</span> Name</span></div>
+                <div class="app-name"><span class="lang-jp-text">② 記号 <span class="arr">→</span> 呼び名</span><span class="lang-en-text">② Symbol <span class="arr">→</span> Name</span></div>
               </div>
             </a>
             <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-ipa.html" target="_blank">
               <div class="app-tile">short a<span class="arr">→</span>/æ/</div>
               <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">② 呼び名 <span class="arr">→</span> 記号</span><span class="lang-en-text">② Name <span class="arr">→</span> Symbol</span></div>
+                <div class="app-name"><span class="lang-jp-text">③ 呼び名 <span class="arr">→</span> 記号</span><span class="lang-en-text">③ Name <span class="arr">→</span> Symbol</span></div>
               </div>
             </a>
           </div>
           <div class="step">
-            <div class="step-head"><span class="step-no">STEP 2</span><span class="lang-jp-text">音を覚える</span><span class="lang-en-text">Learn the Sounds</span></div>
+            <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">音と苦手を練習する</span><span class="lang-en-text">Sounds &amp; Weak Spots</span></div>
             <a class="app" href="https://ipa-sound-name-quiz.pages.dev" target="_blank">
               <div class="app-tile"><span class="lang-jp-text">音<span class="arr">⇄</span>short a</span><span class="lang-en-text">sound<span class="arr">⇄</span>short a</span></div>
               <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">③ 音を聞く</span><span class="lang-en-text">③ Listening Quiz</span></div>
-              </div>
-            </a>
-          </div>
-          <div class="step">
-            <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">クイズで確かめる</span><span class="lang-en-text">Check with Quizzes</span></div>
-            <a class="app featured" href="https://ipa-name-quiz.pages.dev" target="_blank">
-              <div class="app-tile">/æ/<span class="arr">⇄</span>short a</div>
-              <div class="app-body">
-                <div class="app-name"><span class="lang-jp-text">④ 基本のクイズ</span><span class="lang-en-text">④ Basic Quiz</span></div>
+                <div class="app-name"><span class="lang-jp-text">④ 音を聞く</span><span class="lang-en-text">④ Listening Quiz</span></div>
               </div>
             </a>
             <a class="app" href="https://ipa-name-training.pages.dev" target="_blank">
@@ -338,12 +338,6 @@
             </a>
           </div>
         </div>
-    </div>
-        <div class="step0 step-info">
-          <div class="step-head"><span class="step-no"><span class="lang-jp-text">STEPの進め方</span><span class="lang-en-text">How to go through the steps</span></span></div>
-          <div class="flow lang-jp-text"><span class="flow-item">④ 基本のクイズをやってみる</span><span class="flow-arrow">→</span><span class="flow-item">どのくらいわからないかを知る</span><span class="flow-arrow">→</span><span class="flow-item">①②③をする</span><span class="flow-arrow">→</span><span class="flow-item">⑤ 苦手をする</span><span class="flow-arrow">→</span><span class="flow-item">最後に⑥をする</span></div><div class="flow lang-en-text"><span class="flow-item">Try ④ Basic Quiz</span><span class="flow-arrow">→</span><span class="flow-item">See how much you don't know</span><span class="flow-arrow">→</span><span class="flow-item">Do ①②③</span><span class="flow-arrow">→</span><span class="flow-item">Do ⑤ weak vowels</span><span class="flow-arrow">→</span><span class="flow-item">Finish with ⑥</span></div>
-        </div>
-
         <div class="article-card" id="guide">
             <h2 style="margin-top: 0;">英語の発音記号(IPA)一覧表と覚え方【例単語・読み方つき】</h2>
             <details class="fold">
