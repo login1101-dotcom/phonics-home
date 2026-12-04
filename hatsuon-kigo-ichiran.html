@@ -235,7 +235,11 @@
     .step { padding: 8px 8px !important; }
     .step0 { box-sizing: border-box; width: 100%; height: 100px; margin: 14px 0 10px; background: #fff; border: 1px solid #ddd; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
     .step0 .step-head { margin: 0; }
-    .step-info { margin: 10px 0 14px; height: 70px !important; }
+    .step-info { margin: 10px 0 14px; height: auto !important; padding: 10px 12px; }
+    .flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; font-size: 15px; font-weight: bold; color: #333; }
+    body.lang-jp .flow.lang-en-text, body.lang-en .flow.lang-jp-text { display: none !important; }
+    .flow-item { border: 1px solid #00796b; border-radius: 8px; padding: 3px 10px; background: #fff; }
+    .flow-arrow { color: #00796b; font-size: 18px; }
     .yt-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; width: calc(100% + 2px); margin: 0 -1px; justify-items: start; align-items: center; }
     .yt-row .yt-link { margin-left: 9px; width: calc(100% - 18px); box-sizing: border-box; justify-content: center; border: 1px solid #00796b; border-radius: 8px; padding: 4px 6px; }
     .yt-link { display: flex; align-items: center; gap: 6px; text-decoration: none; color: #00796b; font-weight: bold; font-size: 13px; white-space: nowrap; }
@@ -337,6 +341,7 @@
     </div>
         <div class="step0 step-info">
           <div class="step-head"><span class="step-no"><span class="lang-jp-text">STEPの説明</span><span class="lang-en-text">About the steps</span></span><span class="lang-jp-text">進め方についての詳細説明</span><span class="lang-en-text">How to work through the steps</span></div>
+          <div class="flow lang-jp-text"><span class="flow-item">④ 基本のクイズをやってみる</span><span class="flow-arrow">→</span><span class="flow-item">どのくらいわからないかを知る</span><span class="flow-arrow">→</span><span class="flow-item">①②③をする</span><span class="flow-arrow">→</span><span class="flow-item">⑤ 苦手をする</span><span class="flow-arrow">→</span><span class="flow-item">最後に⑥をする</span></div><div class="flow lang-en-text"><span class="flow-item">Try ④ Basic Quiz</span><span class="flow-arrow">→</span><span class="flow-item">See how much you don't know</span><span class="flow-arrow">→</span><span class="flow-item">Do ①②③</span><span class="flow-arrow">→</span><span class="flow-item">Do ⑤ weak vowels</span><span class="flow-arrow">→</span><span class="flow-item">Finish with ⑥</span></div>
         </div>
 
         <div class="article-card" id="guide">
