@@ -132,6 +132,26 @@
     .lang-switch-btn { position:absolute !important; right:20px !important; top:50% !important; transform:translateY(-50%) !important; }
       .page-title { font-size: 22px !important; }
     @media (max-width: 520px) { .page-title { font-size: 20px !important; } }
+    /* 文法：アプリ／記事のタブ */
+    .g-wrap { max-width: 800px; margin: 14px auto 0; padding: 0; }
+    .breadcrumb { font-size: 14px; color: #666; margin-bottom: 10px; }
+    .breadcrumb a { color: #00796b; text-decoration: none; }
+    .page-tabs { display: flex; gap: 8px; margin: 0 0 12px; border-bottom: 2px solid #00796b; }
+    .page-tab { font: inherit; font-weight: bold; font-size: 16px; padding: 8px 22px; border: 2px solid #00796b; border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; color: #00796b; cursor: pointer; margin-bottom: -2px; }
+    .page-tab.on { background: #00796b; color: #fff; }
+    .g-apps { margin-bottom: 14px; }
+    .g-step { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .g-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .g-no { background: #00796b; color: #fff; font-weight: bold; font-size: 16px; padding: 2px 12px; border-radius: 12px; }
+    .g-sub { color: #00796b; font-weight: bold; font-size: 16px; }
+    .g-app { display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 186px; border: 2px solid #d32f2f; border-radius: 8px; padding: 5px 2px; text-decoration: none; }
+    .g-app:hover .g-name { text-decoration: underline; }
+    .g-name { text-align: center; color: #00796b; font-weight: bold; font-size: 16px; }
+    .g-tile { height: 34px; border-radius: 6px; background: #e0f2f1; color: #00796b; font-family: Menlo, monospace; font-weight: bold; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .g-arr { margin: 0 .12em; font-size: 18px; }
+    body.tab-apps .g-guide { display: none !important; }
+    body.tab-guide .g-apps { display: none !important; }
+    .g-guide { margin-top: 0 !important; }
 </style>
 </head>
 
@@ -148,7 +168,23 @@
         <a href="privacy.html">プライバシーポリシー</a>
     </div>
 
-    <div class="container">
+    <div class="g-wrap">
+        <div class="breadcrumb"><a href="index.html">TOP</a> &gt; 文法</div>
+        <div class="page-tabs" role="tablist">
+          <button type="button" class="page-tab" data-tab="apps" role="tab">アプリで練習する</button>
+          <button type="button" class="page-tab" data-tab="guide" role="tab">覚え方を読む</button>
+        </div>
+        <div class="g-apps">
+          <div class="g-step">
+            <div class="g-head"><span class="g-no">ingだけ・toだけドリル</span><span class="g-sub">動名詞と不定詞</span></div>
+            <a class="g-app" href="ing-to-drill.html">
+              <span class="g-name">① 判別クイズ</span>
+              <span class="g-tile">ing<span class="g-arr">/</span>to</span>
+            </a>
+          </div>
+        </div>
+    </div>
+    <div class="container g-guide" id="guide">
         <h2 class="page-title" style="margin-top: 0; margin-bottom: 6px; padding-bottom: 0; text-align: center; border: none;">文法アプリについて</h2>
 
         <p style="margin-top: 0;">「ingだけ・toだけドリル」は、動詞のあとに <strong>ing（動名詞）</strong> が来るか、<strong>to ＋ 動詞の原形（不定詞）</strong> が来るかを、4択の問題で練習するアプリです。丸暗記だけに頼らず、「なぜその形になるのか」をイメージで理解しながら覚えられるようにしています。</p>
@@ -219,6 +255,20 @@
         </div>
     </div>
 
+<script>
+    function showTab(t) {
+      if (t !== 'guide') t = 'apps';
+      document.body.classList.toggle('tab-apps', t === 'apps');
+      document.body.classList.toggle('tab-guide', t === 'guide');
+      document.querySelectorAll('.page-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); });
+    }
+    document.querySelectorAll('.page-tab').forEach(function (b) {
+      b.addEventListener('click', function () { history.replaceState(null, '', location.pathname + '#' + b.dataset.tab); showTab(b.dataset.tab); window.scrollTo(0, 0); });
+    });
+    window.addEventListener('hashchange', function () { showTab(location.hash.slice(1)); window.scrollTo(0, 0); });
+    showTab(location.hash.slice(1));
+    if (location.hash) window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
+</script>
 </body>
 
 </html>
