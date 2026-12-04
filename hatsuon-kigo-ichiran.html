@@ -278,6 +278,7 @@
     .lang-switch-btn { background:#fff; color:#00796b; border:1px solid #fff; padding:0 12px; height:30px; border-radius:20px; font-weight:bold; cursor:pointer; font-size:14px; }
     @media (max-width: 520px) { .lang-switch-btn { right:8px !important; font-size:12px; } }
       .site-home { color: inherit !important; text-decoration: none !important; }
+    details.fold[open] > :not(summary) { cursor: pointer; }
 </style>
 </head>
 
@@ -501,7 +502,7 @@
                         <td class="sym">ʃ</td>
                         <td><strong>sh</strong>e, ca<strong>sh</strong></td>
                         <td class="sym">ʒ</td>
-                        <td>vi<strong>s</strong>ion, a<strong>g</strong>ent</td>
+                        <td>vi<strong>s</strong>ion, mea<strong>s</strong>ure</td>
                         <td>「シュ」と唇を丸めて</td>
                     </tr>
                     <tr>
@@ -635,6 +636,19 @@
     if (location.hash) window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
     setLang(new URLSearchParams(location.search).get('lang') === 'en');
   </script>
+<script>
+/* 開いた本文を押しても閉じる（リンクや文字選択のときは閉じない） */
+document.addEventListener('click', function (e) {
+  var d = e.target.closest('details.fold');
+  if (!d || !d.open) return;
+  if (e.target.closest('summary, a, button, input, select, textarea')) return;
+  if (String(window.getSelection())) return;
+  d.open = false;
+  var sm = d.querySelector('summary');
+  if (sm && sm.getBoundingClientRect().top < 0) sm.scrollIntoView({ block: 'start' });
+});
+</script>
+
 </body>
 
 </html>
