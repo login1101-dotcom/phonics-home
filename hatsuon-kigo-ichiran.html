@@ -19,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>英語の発音記号(IPA)一覧表と覚え方｜例単語・読み方つき完全ガイド | Phonics-IPA 発音記号クイズアプリ</title>
     <meta name="description" content="英語の発音記号(IPA)を一覧表で総まとめ。母音・子音ごとに例単語と読み方のコツを解説し、無料のクイズ・カルタアプリで楽しく覚える方法を紹介します。">
-    <link rel="canonical" href="https://phonics-home.pages.dev/hatsuon-kigo-ichiran.html">
+    <link rel="canonical" href="https://55englishtools.com/hatsuon-kigo-ichiran">
 
     <!-- Google AdSense 認証コード -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
@@ -206,19 +206,48 @@
     .nav-links a { color:#fff !important; text-decoration:none !important; margin:0 10px !important; font-weight:bold !important; }
     .nav-links a.active { border-bottom:2px solid #fff !important; padding-bottom:2px !important; }
     .lang-switch-btn { position:absolute !important; right:20px !important; top:50% !important; transform:translateY(-50%) !important; }
+    /* 学習ステップ */
+    .steps { width: fit-content; max-width: 100%; margin: 14px auto 30px; display: flex; flex-direction: column; gap: 10px; }
+    .step { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 8px 12px; }
+    .step-head { font-size: 15px; font-weight: bold; color: #00796b; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .step-no { background: #00796b; color: #fff; font-size: 13px; padding: 2px 10px; border-radius: 12px; }
+    .step-badge { background: #fff3e0; color: #e65100; font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid #ffcc80; }
+    .app { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-top: 1px solid #eee; text-decoration: none; color: inherit; }
+    .step-head + .app { border-top: 0; }
+    .app:hover .app-name { text-decoration: underline; }
+    .app-tile { flex: none; width: 150px; height: 34px; border-radius: 6px; background: #e0f2f1; color: #00796b; font-family: Menlo, monospace; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .app-body { flex: 1; min-width: 0; padding-right: 8px; }
+    .app-name { font-weight: bold; color: #00796b; font-size: 14px; }
+    .app-desc { font-size: 13px; color: #555; line-height: 1.5; }
+    .app-go { flex: none; background: #00796b; color: #fff; font-weight: bold; font-size: 13px; padding: 5px 14px; border-radius: 20px; }
+    @media (max-width: 560px) { .app-tile { width: 110px; font-size: 12px; } }
+    /* STEPを横ならび */
+    .steps { width: auto !important; flex-direction: row !important; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+    .step { width: 186px; box-sizing: border-box; }
+    .step-head { justify-content: center; flex-direction: column; gap: 4px; }
+    .app { flex-direction: column; align-items: stretch; gap: 3px; padding: 6px 0; }
+    .app-tile { width: 100% !important; }
+    .app-body { padding-right: 0 !important; text-align: center; }
+    .app-name { font-size: 12px; white-space: nowrap; }
+    .step-head > span { white-space: nowrap; }
+    body.lang-en .lang-jp-text { display: none !important; }
+    body.lang-jp .lang-en-text { display: none !important; }
+    h1 { position: relative !important; }
+    .lang-switch-btn { background:#fff; color:#00796b; border:1px solid #fff; padding:0 12px; height:30px; border-radius:20px; font-weight:bold; cursor:pointer; font-size:14px; }
+    @media (max-width: 520px) { .lang-switch-btn { right:8px !important; font-size:12px; } }
   </style>
 </head>
 
-<body>
+<body class="lang-jp">
 
-    <h1>55 English Tools</h1>
+    <h1>55 English Tools<button class="lang-switch-btn" type="button" onclick="toggleLanguage()"><span class="lang-jp-text">English</span><span class="lang-en-text">日本語</span></button></h1>
     <div class="nav-links">
-        <a href="index.html">TOP</a>
-        <a href="about.html">このサイトについて</a>
-        <a href="home.html">発音アプリについて</a>
-        <a href="grammar-guide.html">文法アプリについて</a>
-        <a href="contact.html">お問い合わせ</a>
-        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="index.html"><span class="lang-jp-text">TOP</span><span class="lang-en-text">Home</span></a>
+        <a href="about.html"><span class="lang-jp-text">このサイトについて</span><span class="lang-en-text">About</span></a>
+        <a href="hatsuon-kigo-ichiran.html" class="active"><span class="lang-jp-text">発音</span><span class="lang-en-text">Pronunciation</span></a>
+        <a href="grammar-guide.html"><span class="lang-jp-text">文法アプリについて</span><span class="lang-en-text">About Grammar App</span></a>
+        <a href="contact.html"><span class="lang-jp-text">お問い合わせ</span><span class="lang-en-text">Contact</span></a>
+        <a href="privacy.html"><span class="lang-jp-text">プライバシーポリシー</span><span class="lang-en-text">Privacy Policy</span></a>
     </div>
 
     <div class="container">
@@ -226,7 +255,78 @@
             <a href="index.html">ホーム</a> &gt; <span>発音記号(IPA)一覧表と覚え方</span>
         </div>
 
-        <div class="article-card">
+    <div id="apps">
+    <div class="steps">
+          <div class="step">
+            <div class="step-head"><span class="step-no">STEP 1</span><span class="lang-jp-text">記号と名前を覚える</span><span class="lang-en-text">Symbols &amp; Names</span></div>
+            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-name.html" target="_blank">
+              <div class="app-tile">/æ/→short a</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">⑤ 記号 → 呼び名</span><span class="lang-en-text">⑤ Symbol → Name</span></div>
+              </div>
+            </a>
+            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-ipa.html" target="_blank">
+              <div class="app-tile">short a→/æ/</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">④ 呼び名 → 記号</span><span class="lang-en-text">④ Name → Symbol</span></div>
+              </div>
+            </a>
+          </div>
+          <div class="step">
+            <div class="step-head"><span class="step-no">STEP 2</span><span class="lang-jp-text">音を覚える</span><span class="lang-en-text">Learn the Sounds</span></div>
+            <a class="app" href="https://ipa-sound-name-quiz.pages.dev" target="_blank">
+              <div class="app-tile">🔊→short a</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">② 音を聞くクイズ</span><span class="lang-en-text">② Listening Quiz</span></div>
+              </div>
+            </a>
+          </div>
+          <div class="step">
+            <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">クイズで確かめる</span><span class="lang-en-text">Check with Quizzes</span></div>
+            <a class="app" href="https://ipa-name-quiz.pages.dev" target="_blank">
+              <div class="app-tile">/æ/⇄short a</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">① 基本のクイズ</span><span class="lang-en-text">① Basic Quiz</span></div>
+              </div>
+            </a>
+            <a class="app" href="https://ipa-name-training.pages.dev" target="_blank">
+              <div class="app-tile">苦手だけ</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">③ 苦手な母音だけクイズ</span><span class="lang-en-text">③ Weak-Vowel Quiz</span></div>
+              </div>
+            </a>
+          </div>
+          <div class="step">
+            <div class="step-head"><span class="step-no">STEP 4</span><span class="lang-jp-text">単語とつなげる（一覧表）</span><span class="lang-en-text">Connect to Words</span></div>
+            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_word-vs-ipa.html" target="_blank">
+              <div class="app-tile">cat→/æ/ short a</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">⑥ 例単語 → 呼び名＋記号</span><span class="lang-en-text">⑥ Word → Name + Symbol</span></div>
+              </div>
+            </a>
+            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-word.html" target="_blank">
+              <div class="app-tile">short a→cat</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">⑦ 呼び名 → 例単語</span><span class="lang-en-text">⑦ Name → Word</span></div>
+              </div>
+            </a>
+            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-word.html" target="_blank">
+              <div class="app-tile">/æ/→cat</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">⑧ 記号 → 例単語</span><span class="lang-en-text">⑧ Symbol → Word</span></div>
+              </div>
+            </a>
+            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_examples-vs-ipa.html" target="_blank">
+              <div class="app-tile">cat→/æ/</div>
+              <div class="app-body">
+                <div class="app-name"><span class="lang-jp-text">⑨ 例単語 → 記号</span><span class="lang-en-text">⑨ Word → Symbol</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+    </div>
+
+        <div class="article-card" id="guide">
             <h2 style="margin-top: 0;">英語の発音記号(IPA)一覧表と覚え方【例単語・読み方つき】</h2>
             <details class="fold">
                 <summary>はじめに（このページでわかること）</summary>
@@ -603,11 +703,26 @@
 
             <div class="cta-center">
                 <a href="quiz1.html" class="app-link-button">🎮 基本クイズから始める</a>
-                <a href="phonics.html" class="app-link-button">📚 アプリ一覧を見る</a>
+                <a href="#apps" class="app-link-button">📚 アプリ一覧を見る</a>
             </div>
         </div>
     </div>
 
+  <script>
+    function setLang(en) {
+      document.body.classList.toggle('lang-en', en);
+      document.body.classList.toggle('lang-jp', !en);
+      document.querySelectorAll('a[href^="https://ipa-name-training.pages.dev"]').forEach(function (a) {
+        a.href = 'https://ipa-name-training.pages.dev/?lang=' + (en ? 'en' : 'ja');
+      });
+    }
+    function toggleLanguage() {
+      var en = !document.body.classList.contains('lang-en');
+      setLang(en);
+      history.replaceState(null, '', en ? '?lang=en' + location.hash : location.pathname + location.hash);
+    }
+    setLang(new URLSearchParams(location.search).get('lang') === 'en');
+  </script>
 </body>
 
 </html>

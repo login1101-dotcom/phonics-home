@@ -148,7 +148,7 @@
   <div class="nav-links">
     <a href="index.html" class="active" data-en="Home">TOP</a>
     <a href="about.html" data-en="About">このサイトについて</a>
-    <a href="home.html" data-en="About Pronunciation App">発音アプリについて</a>
+    <a href="hatsuon-kigo-ichiran.html" data-en="Pronunciation">発音</a>
     <a href="grammar-guide.html" data-en="About Grammar App">文法アプリについて</a>
     <a href="contact.html" data-en="Contact">お問い合わせ</a>
     <a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
@@ -166,8 +166,8 @@
       <div>
         <h3 data-en="Phonics / IPA Symbol Quizzes &amp; Karuta">フォニックス/発音記号（IPA）クイズ・カルタ</h3>
         <p data-en="Learn the shapes, names, and sounds of IPA symbols with 3 quizzes and 6 karuta games. An IPA chart and a study guide are included.">発音記号の形・名前・音を、クイズ3種とカルタ6種で覚えます。発音記号の一覧表と覚え方の記事もあります。</p>
-        <a class="go" href="phonics.html" data-en="Quizzes &amp; Karuta →">クイズ・カルタへ進む →</a>
-        <a class="go sub" href="hatsuon-kigo-ichiran.html" data-en="Study Guide (JP) →">覚え方の記事へ進む →</a>
+        <a class="go" href="hatsuon-kigo-ichiran.html#apps" data-en="Quizzes &amp; Karuta →">クイズ・カルタへ進む →</a>
+        <a class="go sub" href="hatsuon-kigo-ichiran.html#guide" data-en="Study Guide (JP) →">覚え方の記事へ進む →</a>
       </div>
     </div>
 
@@ -206,8 +206,8 @@
       if (window.TITLE_JA === undefined) window.TITLE_JA = document.title;
       document.title = en ? TITLE_EN : window.TITLE_JA;
       document.querySelector(".lang-switch-btn").textContent = en ? "日本語" : "English";
-      var q = document.querySelector('a[href^="phonics.html"]');
-      if (q) q.setAttribute("href", en ? "phonics.html?lang=en" : "phonics.html");
+      var q = document.querySelector('a.go[href*="#apps"]');
+      if (q) q.setAttribute("href", en ? "hatsuon-kigo-ichiran.html?lang=en#apps" : "hatsuon-kigo-ichiran.html#apps");
     }
     function toggleLanguage() {
       var en = document.documentElement.lang !== "en";
