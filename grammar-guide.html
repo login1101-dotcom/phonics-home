@@ -164,6 +164,7 @@
     ul.mv li { margin-bottom: 6px; }
     .ex { font-weight: bold; color: #333; }
     .exj { color: #666; font-size: 14px; }
+    details.fold[open] > :not(summary) { cursor: pointer; }
 </style>
 </head>
 
@@ -324,6 +325,18 @@
     window.addEventListener('hashchange', function () { showTab(location.hash.slice(1)); window.scrollTo(0, 0); });
     showTab(location.hash.slice(1));
     if (location.hash) window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
+</script>
+<script>
+/* 開いた本文を押しても閉じる（リンクや文字選択のときは閉じない） */
+document.addEventListener('click', function (e) {
+  var d = e.target.closest('details.fold');
+  if (!d || !d.open) return;
+  if (e.target.closest('summary, a, button, input, select, textarea')) return;
+  if (String(window.getSelection())) return;
+  d.open = false;
+  var sm = d.querySelector('summary');
+  if (sm && sm.getBoundingClientRect().top < 0) sm.scrollIntoView({ block: 'start' });
+});
 </script>
 </body>
 
