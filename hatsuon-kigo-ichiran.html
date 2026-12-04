@@ -206,6 +206,12 @@
     .nav-links a { color:#fff !important; text-decoration:none !important; margin:0 10px !important; font-weight:bold !important; }
     .nav-links a.active { border-bottom:2px solid #fff !important; padding-bottom:2px !important; }
     .lang-switch-btn { position:absolute !important; right:20px !important; top:50% !important; transform:translateY(-50%) !important; }
+    /* アプリ／記事のタブ */
+    .page-tabs { display: flex; gap: 8px; margin: 0 0 12px; border-bottom: 2px solid #00796b; }
+    .page-tab { font: inherit; font-weight: bold; font-size: 16px; padding: 8px 22px; border: 2px solid #00796b; border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; color: #00796b; cursor: pointer; margin-bottom: -2px; }
+    .page-tab.on { background: #00796b; color: #fff; }
+    body.tab-apps .article-card { display: none !important; }
+    body.tab-guide .step0, body.tab-guide .steps { display: none !important; }
     /* 学習ステップ */
     .steps { width: fit-content; max-width: 100%; margin: 14px auto 30px; display: flex; flex-direction: column; gap: 10px; }
     .step { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 8px 12px; }
@@ -288,6 +294,10 @@
     <div class="container">
         <div class="breadcrumb">
             <a href="index.html">ホーム</a> &gt; <span>発音記号(IPA)一覧表と覚え方</span>
+        </div>
+        <div class="page-tabs" role="tablist">
+          <button type="button" class="page-tab" data-tab="apps" role="tab"><span class="lang-jp-text">アプリで練習する</span><span class="lang-en-text">Practice with Apps</span></button>
+          <button type="button" class="page-tab" data-tab="guide" role="tab"><span class="lang-jp-text">覚え方を読む</span><span class="lang-en-text">Read the Guide (JP)</span></button>
         </div>
 
     <div id="apps">
@@ -741,6 +751,18 @@
       setLang(en);
       history.replaceState(null, '', en ? '?lang=en' + location.hash : location.pathname + location.hash);
     }
+    function showTab(t) {
+      if (t !== 'guide') t = 'apps';
+      document.body.classList.toggle('tab-apps', t === 'apps');
+      document.body.classList.toggle('tab-guide', t === 'guide');
+      document.querySelectorAll('.page-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); });
+    }
+    document.querySelectorAll('.page-tab').forEach(function (b) {
+      b.addEventListener('click', function () { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.tab); showTab(b.dataset.tab); window.scrollTo(0, 0); });
+    });
+    window.addEventListener('hashchange', function () { showTab(location.hash.slice(1)); window.scrollTo(0, 0); });
+    showTab(location.hash.slice(1));
+    if (location.hash) window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
     setLang(new URLSearchParams(location.search).get('lang') === 'en');
   </script>
 </body>
