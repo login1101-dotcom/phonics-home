@@ -251,6 +251,12 @@ const RAW = [
  ["promise","I promise","you.","call","calling","to","電話すると約束します。"],
  ["promise","He promised","me.","help","helping","to","彼は手伝うと約束しました。"],
  ["promise","She promised","early.","come","coming","to","彼女は早く来ると約束しました。"],
+ ["manage","I managed","the test.","pass","passing","to","なんとか試験に合格しました。"],
+ ["manage","She managed","the last train.","catch","catching","to","彼女はなんとか終電に間に合いました。"],
+ ["manage","We managed","the work on time.","finish","finishing","to","なんとか時間内に仕事を終えました。"],
+ ["fail","He failed","the deadline.","meet","meeting","to","彼は締め切りに間に合いませんでした。"],
+ ["fail","I failed","her name.","remember","remembering","to","彼女の名前を思い出せませんでした。"],
+ ["fail","She failed","the exam.","pass","passing","to","彼女は試験に合格できませんでした。"],
  // 意味が変わる
  ["remember","I remember","him before.","meet","meeting","ing","以前彼に会ったのを覚えています。"],
  ["remember","Remember","the door.","lock","locking","to","忘れずにドアに鍵をかけてね。"],
@@ -292,7 +298,7 @@ const QS = RAW.map(([verb,pre,post,base,ing,kind,ja],id)=>{
 
 // ---- ヒント ----
 const MEAN = {enjoy:"楽しむ",finish:"終える",mind:"気にする・いやがる",avoid:"避ける","give up":"あきらめる・やめる",escape:"まぬがれる・〜せずにすむ",practice:"練習する",deny:"否定する",admit:"認める",imagine:"想像する",consider:"よく考える・検討する",advise:"すすめる・助言する",postpone:"延期する・先のばしにする（＝put off）",miss:"恋しく思う・しそこなう",suggest:"提案する",
-  want:"〜したい",hope:"〜したいと望む",decide:"〜することに決める",plan:"〜する予定だ",promise:"〜すると約束する",
+  want:"〜したい",hope:"〜したいと望む",decide:"〜することに決める",plan:"〜する予定だ",promise:"〜すると約束する",manage:"なんとか〜できる",fail:"〜できない・〜しそこなう",
   remember:"覚えている",forget:"忘れる",stop:"やめる・止まる",try:"試す・努力する",regret:"後悔する・残念に思う",
   like:"好き",love:"大好き",hate:"大嫌い",start:"始める",begin:"始める",continue:"続ける"};
 const CHANGE = { // [to do の意味, ing の意味]
@@ -306,7 +312,7 @@ const FORMS = rows => `<div class="forms">${rows.map(([v,r,m])=>`<span>・<b cla
 const GROUPS = [
   ["両方OK",["love","like","hate","start","begin","continue"]],
   ["ingだけ",["advise","deny","mind","practice","admit","imagine","enjoy","avoid","escape","postpone","finish","suggest","consider","give up","miss"]],
-  ["toだけ",["hope","want","plan","decide","promise"]],
+  ["toだけ",["hope","want","plan","decide","promise","manage","fail"]],
   ["意味が変わる",["remember","forget","regret","try","stop"]],
 ];
 // グループごとの語呂（並びは GROUPS の順と同じ）
@@ -318,7 +324,7 @@ const POEM_VERBS = [["advise"],["deny","mind"],["practice","admit"],["imagine","
 // グループごとのポエム（行と、その行の英単語）
 const POEMS = {
   "ingだけ": {title:"君と僕のing", lines:POEM, verbs:POEM_VERBS},
-  "toだけ": {title:"to you 君へ", lines:["希望はある","約束する","求めるなら計画しろ","決めるんだ"], verbs:[["hope"],["promise"],["want","plan"],["decide"]]},
+  "toだけ": {title:"to you 君へ", lines:["失敗しても希望はある","約束する","求めるなら計画して管理しろ","決めるんだ"], verbs:[["fail","hope"],["promise"],["want","plan","manage"],["decide"]]},
   "意味が変わる": {title:"どちらかを選べ", lines:["覚えても忘れたら","後悔するよ","挑戦を止めるな"], verbs:[["remember","forget"],["regret"],["try","stop"]]},
   "両方OK": {title:"", lines:["好き嫌い","始めると続ける"], verbs:[["love","like","hate"],["start","begin","continue"]]},
 };
@@ -346,6 +352,8 @@ const IMG = {
   suggest:"することを、提案する（これからの話なのに ing。例外として覚える。that ＋ 文 の形もある）",
   want:"これからすることを、したいと思う", hope:"これからすることを、望む", decide:"これからすることを、決める",
   plan:"これからすることを、予定する", promise:"これからすることを、約束する",
+  manage:"なんとか、やりとげた（終わった話なのに to。例外として覚える）",
+  fail:"やろうとして、できなかった（終わった話なのに to。例外として覚える）",
 };
 const IMG2 = { // [to の説明, ing の説明]
   remember:["これからすることを覚えておく → 忘れずに〜する","前にしたことを覚えている → 〜したのを覚えている"],
@@ -414,7 +422,7 @@ const ALL_BTN = () => `<button data-all="1" data-t="全て選択" class="${ALL_V
 // この動詞の前で行を変える（メガフェプ／ダイコン の区切り）
 const BREAK_BEFORE = new Set(["remember","start","hope"]);
 // 例外（これからの話なのに ing）の動詞
-const EXC_VERBS = new Set(["consider","postpone","suggest"]);
+const EXC_VERBS = new Set(["consider","postpone","suggest","manage","fail"]);
 const btn = (v,q) => `<button data-v="${v}" data-t="${v}" class="${sel.has(v)?"pick":""} ${v===q.verb?"on":""} ${EXC_VERBS.has(v)?"exc":""}">${v}</button>`;
 // グループごとの中身（ポエムの行＋英単語、または語呂＋英単語）
 const GROUP_BODY = (g,vs,q) => { const P=POEMS[g];
