@@ -124,6 +124,7 @@ h2.sm{margin:12px 0 6px}.loop .ln small{line-height:1.35}.loop .back{padding-top
 @media(min-width:601px){.cm .tg{line-height:1.2;padding:0 4px}.cm .ex{padding-top:0;line-height:1.1}.vc .tri.cm{padding:0 6px 0 0;min-height:0}.vc.rows .vr+.vr{margin-top:0}}
 @media(min-width:601px){.cm .tw{width:34px}.legend{margin:0 0 2px;font-size:12px}.vh{font-size:13px}.hero{padding:6px 18px}.hero .fcs{margin:2px 0}.loop .ln{padding:4px 6px}.loop .app{margin-top:3px}}
 @media(min-width:601px){.vc .tri.cm .tt{padding:0;gap:0;display:flex;flex-direction:column;align-items:flex-start}.vc .tri.cm{margin:0}}
+@media(min-width:601px){.hero h3{margin:0 0 2px}.hero p{margin:2px 0}h2.sm{margin:6px 0 4px}.loop .ln small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -185,6 +186,7 @@ function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class=
 
 const VIEWS={};
 VIEWS.top=()=>`
+<h2 style="margin:0 0 6px">4つの顔</h2>
 <section class="card hero">
  <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="max-width:170px;margin:0 auto;display:block"')}</div>
  <div style="text-align:center">
@@ -192,7 +194,7 @@ VIEWS.top=()=>`
   <p class="fcs"><span class="fc"><b>記号</b>（æ）</span><span class="fc"><b>名称</b>（short a）</span><span class="fc"><b>音</b>（♪）</span><span class="fc"><b>例単語</b>（cat）</span></p>
   <p>どれか1つから、残りの3つがすぐ浮かぶ。<br>それが「身についた」状態です。</p>
   <p class="note">聞いてわかれば、聞き取れて言える。見てわかれば、音読できる。</p>
-  <p style="margin-top:16px"><a class="btn big" href="#hantei">まず判定する（母音17）</a></p>
+  <p style="margin-top:8px"><a class="btn big" href="#hantei">まず判定する（母音17）</a></p>
   <p class="note">登録不要・完全無料。記録はこのブラウザに残ります。</p>
  </div>
 </section>
@@ -233,7 +235,7 @@ VIEWS.bunpo=()=>`<h2 style="margin-top:0">文法</h2>
 VIEWS.hint=VIEWS.kiji;
 VIEWS.renshu=()=>`<h2 style="margin-top:0">練習する</h2>
 <p class="note">赤・黄の母音を、アプリで練習しましょう。</p>
-<div class="prac"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">/æ/</span><span class="ar">→</span><span class="q">short a</span></span><small>記号を見て、名称を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_name-vs-ipa"><span class="pv"><span class="q">short a</span><span class="ar">→</span><span class="q">/æ/</span></span><small>名称を見て、記号を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_examples-vs-ipa"><span class="pv"><span class="q">c<span style="color:#e0262b">a</span>t</span><span class="ar">→</span><span class="q">/æ/</span></span><small>例単語を見て、記号を選ぶ</small></a><a class="ctr" href="/apps/ipa-name-training/"><span class="pv"><span class="q">✕</span><span class="ar">→</span><span class="q">◯</span></span><b>苦手母音トレーニング</b></a><a class="ctr" href="/apps/ipa-sound-quiz/"><span class="pv dk"><span class="q">♪</span><span class="ar">→</span><span class="q">/æ/</span></span><small>音を聞いて、記号・名称を選ぶ</small></a><a class="ctr" href="#illuminati"><span class="pv"><span class="pt">${tri(V[0],70,'m4')}</span></span><b>三角クイズ</b><small>4つ全部をまとめてテスト</small></a></div>`;
+<div class="prac"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">/æ/</span><span class="ar">→</span><span class="q">short a</span></span><small>記号を見て、名称を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_name-vs-ipa"><span class="pv"><span class="q">short a</span><span class="ar">→</span><span class="q">/æ/</span></span><small>名称を見て、記号を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_examples-vs-ipa"><span class="pv"><span class="q">c<span style="color:#e0262b">a</span>t</span><span class="ar">→</span><span class="q">/æ/</span></span><small>例単語を見て、記号を選ぶ</small></a><a class="ctr" href="/apps/ipa-name-training/"><span class="pv"><span class="q">✕</span><span class="ar">→</span><span class="q">◯</span></span><b>苦手母音トレーニング</b></a><a class="ctr" href="/apps/ipa-sound-quiz/"><span class="pv dk"><span class="q">♪</span><span class="ar">→</span><span class="q">/æ/</span></span><small>音を聞いて、記号・名称を選ぶ</small></a><a class="ctr" href="#illuminati"><span class="pv"><span class="pt">${tri(V[0],70,'m4')}</span></span><small>4つ全部をまとめてテスト</small></a></div>`;
 function orig(){return `<h3 class="sub">大もとの表（フォニックス母音表）</h3><div class="vt ot"><div></div><div class="vh">短母音</div><div class="vh">二重母音</div><div class="vh">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="vl">${L}</div>`+cs.map(c=>`<div class="vc oc">${c.map(n=>{const v=V.find(x=>x.n===n);return `<a class="oi" href="#v-${v.id}"><span class="tg">${esc(v.n)} /${esc(v.s)}/</span><span class="ex">${v.ex.map(esc).join(', ')}</span></a>`}).join('')}</div>`).join('')).join('')}</div><h3 class="sub">あなたの判定表（同じ並び）</h3>`}
 function grid17(){return `<div class="legend"><span><i style="background:var(--ok)"></i>OK（4回以上・75%以上）</span><span><i style="background:var(--mid)"></i>あと少し</span><span><i style="background:var(--red)"></i>苦手</span><span><i style="background:var(--line)"></i>まだ</span></div>
 <div class="vt"><div></div><div class="vh">短母音</div><div class="vh">二重母音</div><div class="vh">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="vl">${L}</div>`+cs.map((c,ci)=>`<div class="vc c${ci}${Array.isArray(c[0])?' rows':''}">${(Array.isArray(c[0])?c:[c]).map(rw=>(Array.isArray(c[0])?'<div class="vr">':'')+rw.map(n=>{const v=V.find(x=>x.n===n);return `<a class="tri cm" href="#v-${v.id}"><span class="tw">${tri(v,90,'mini')}</span><span class="tt"><span class="tg"><span class="nw">${esc(v.n)}</span> <span class="nw">/${esc(v.s)}/</span></span><span class="ex">${v.ex.map(hl).join(', ')}</span></span></a>`}).join('')+(Array.isArray(c[0])?'</div>':'')).join('')}</div>`).join('')).join('')}</div>`}
@@ -303,14 +305,14 @@ let B={i:0,ans:{},checked:false};
 const POOL=V.map(v=>v.s);
 const similar=s=>{const near={"æ":["ʌ","e","ɑ"],"ʌ":["æ","ɑ","ə"],"ɪ":["iː","e","ə"],"ʊ":["uː","ʌ","oʊ"],"ɑ":["ʌ","ɔr","æ"],"ə":["ʌ","ɪ","æ"],"e":["æ","ɪ","eɪ"]};return sh([s,...(near[s]||sh(POOL.filter(x=>x!==s)).slice(0,3))])};
 VIEWS.bunsho=()=>{const S=SENT[B.i];if(!B.opts)B.opts=S.w.map(([,vs])=>vs.map(s=>similar(s)));
- let n=0;return `<h2>文章クイズ（文の中で聞いてわかる）</h2>
+ let n=0;return `<h2 style="margin-top:0">文章クイズ（文の中で聞いてわかる）</h2>
  <p class="note">本番では ElevenLabs の音声を流します（ここではブラウザの読み上げで代用）。単語の中の母音を、全部選んでください。弱く読まれる音はシュワ（ə）も正解です。</p>
  <div class="card q"><button class="btn" data-say="${esc(S.t)}">▶ 英文を聞く</button>
  <div class="sent">${S.w.map(([wd,vs],i)=>`<div class="w"><div class="wd">${esc(wd)}</div><div class="ss">${vs.map((s,j)=>{const k=i+'-'+j,a=B.ans[k],ok=a===s||(a==='ə'&&B.checked);return `<select data-k="${k}" class="${B.checked?(a===s||a==='ə'&&['and','the','relax'].includes(wd.toLowerCase())?'ok':'ng'):''}"><option value="">?</option>${B.opts[i][j].map(o=>`<option ${a===o?'selected':''}>${esc(o)}</option>`).join('')}${B.opts[i][j].includes('ə')?'':`<option ${a==='ə'?'selected':''}>ə</option>`}</select>`}).join('')}</div></div>`).join('')}</div>
  ${B.checked?`<p class="note">正解：${S.w.map(([wd,vs])=>`${esc(wd)} ${vs.map(s=>'/'+esc(s)+'/').join('')}`).join('　')}</p><button class="btn" id="bnext">次の文</button>`:`<button class="btn" id="bcheck">答え合わせ</button>`}
  </div><p class="note">英文はAIで作る予定（見本の2文）。</p>`};
 
-VIEWS.seisa=()=>`<h2>精査判定（似た音）</h2>
+VIEWS.seisa=()=>`<h2 style="margin-top:0">精査判定（似た音）</h2>
 <div class="card"><p>まちがえやすい組だけを、2択でくり返し聞き分けます。判定の記録から「取りちがえやすい組」を自動で選ぶ案です。</p>
 <div class="res">${[["ɪ","iː","sit / seat"],["æ","ʌ","cat / cut"],["ɑ","ʌ","hot / hut"],["ʊ","uː","full / fool"],["ə","ʌ","about / but"],["e","æ","bed / bad"]].map(([a,b,w])=>`<div><b>/${a}/ と /${b}/</b><br>${w} <button class="btn line" data-say="${w.replace(' / ',', ')}" style="min-height:32px;padding:0 10px;font-size:13px">▶</button></div>`).join('')}</div>
 <p class="note">（準備中です）</p></div>`;
