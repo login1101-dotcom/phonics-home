@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="IPA Phonics Vowel Chart">苦手な母音だけ練習するクイズ - 55 English Tools</title>
+
+<!-- Google AdSense 認証コード -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8608202416365177"
+    crossorigin="anonymous"></script>
+
+<style>
+  body {
+    font-family:-apple-system,"Hiragino Sans",Arial,sans-serif;
+    color:#000;background:#fff;
+    margin:0;padding:0;
+    display:flex;flex-direction:column;align-items:center;
+    transform:scale(0.8);        /* 👈 PCでは80%縮小 */
+    transform-origin:top center;
+  }
+  h1 { text-align:center;font-size:22px;font-weight:bold;margin:8px 0; }
+  table { border-collapse:separate;border-spacing:0;width:min(95vw,700px);margin:0 auto;table-layout:auto; }
+  th,td { border:1px solid #000;text-align:left;vertical-align:top;font-size:16px;line-height:1.3;padding:5px 10px;background:#fffef3; }
+  th.vowel {
+    background:#0d7b78;color:#fff;font-weight:bold;text-align:center;
+    font-size:18px;width:40px;min-width:30px;padding:0 4px;vertical-align:middle;
+  }
+  th.header { background:#d8f5d0;text-align:center;font-size:18px;font-weight:bold; }
+  .select-btn {
+    display:inline-block;background:#fff;border:2px solid #f2a531;border-radius:6px;
+    padding:3px 8px;margin-bottom:3px;cursor:pointer;font-size:14px;font-weight:bold;
+  }
+  .select-btn.selected { background:#0d7b78;color:#fff;border-color:#0d7b78; }
+  .ipa { color:#0066cc;font-weight:bold;font-size:16px; }
+  .redvowel { color:#d00;font-weight:bold; }
+  .next-btn {
+    margin-top:16px;background:#0d7b78;color:#fff;
+    border:none;padding:8px 28px;font-size:18px;border-radius:8px;cursor:pointer;font-weight:bold;
+  }
+  .next-btn:hover { background:#0b5f5d; }
+
+  /* スマホでは縮小を解除して見やすく */
+  @media (max-width:600px) {
+    body { transform:none; }
+    h1 { font-size:18px; }
+    th,td { font-size:14px;padding:4px 6px; }
+    .select-btn { font-size:12px;padding:2px 6px; }
+    .ipa { font-size:14px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XX9Y5EDZ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XX9Y5EDZ5');</script>
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://55englishtools.com/apps/ipa-name-training/">
+<meta name="description" content="苦手な母音を選んで、その発音記号だけをくり返し練習できる無料クイズ。">
+</head>
+
+<body><div style="background:#00796b;padding:7px 0;text-align:center;font:bold 14px -apple-system,'Hiragino Sans',Arial,sans-serif;width:100%"><a href="/hatsuon-kigo-ichiran#apps" style="color:#fff;text-decoration:none">55 English Tools ＞ 発音アプリ一覧へ戻る</a></div>
+  <button id="langBtn" type="button" onclick="toggleLang()" style="align-self:flex-end;margin:8px 12px 0 0;background:#fff;color:#0d7b78;border:2px solid #0d7b78;border-radius:20px;padding:0 12px;height:30px;line-height:26px;font-weight:bold;cursor:pointer;font-size:14px">English</button>
+  <h1 data-en="Select the vowels you find difficult, then go to the quiz">苦手な母音を選択し、クイズに進んでください</h1>
+  <h1 data-en="IPA Phonics Vowel Chart">IPA-フォニックス母音表</h1>
+
+  <table>
+    <tr><th></th><th class="header" data-en="Short vowels">短母音</th><th class="header" data-en="Diphthongs">二重母音</th><th class="header" data-en="Schwa">曖昧母音</th></tr>
+
+    <!-- A -->
+    <tr>
+      <th class="vowel">A</th>
+      <td>
+        <button class="select-btn">short a <span class="ipa">/æ/</span></button><br>
+        - c<span class="redvowel">a</span>mp, b<span class="redvowel">a</span>th, f<span class="redvowel">a</span>n
+      </td>
+      <td>
+        <button class="select-btn">long a <span class="ipa">/eɪ/</span></button><br>
+        - f<span class="redvowel">a</span>te, th<span class="redvowel">ey</span>, gr<span class="redvowel">ea</span>t<br>
+        <button class="select-btn">ar sound <span class="ipa">/ɑːr/</span></button><br>
+        - c<span class="redvowel">ar</span>, <span class="redvowel">ar</span>t, m<span class="redvowel">ar</span>k
+      </td>
+      <td>
+        <button class="select-btn">Schwa <span class="ipa">/ə/</span></button><br>
+        - <span class="redvowel">a</span>bout, s<span class="redvowel">u</span>pport, p<span class="redvowel">e</span>ncil
+      </td>
+    </tr>
+
+    <!-- E -->
+    <tr>
+      <th class="vowel">E</th>
+      <td>
+        <button class="select-btn">short e <span class="ipa">/e/</span></button><br>
+        - l<span class="redvowel">e</span>t, g<span class="redvowel">e</span>t, <span class="redvowel">e</span>gg
+      </td>
+      <td>
+        <button class="select-btn">long e <span class="ipa">/iː/</span></button><br>
+        - f<span class="redvowel">ee</span>, sh<span class="redvowel">e</span>, bel<span class="redvowel">ie</span>ve<br>
+        <button class="select-btn">er sound <span class="ipa">/ɝː/</span></button><br>
+        - b<span class="redvowel">ir</span>d, t<span class="redvowel">er</span>m, h<span class="redvowel">ur</span>t
+      </td>
+      <td></td>
+    </tr>
+
+    <!-- I -->
+    <tr>
+      <th class="vowel">I</th>
+      <td>
+        <button class="select-btn">short i <span class="ipa">/ɪ/</span></button><br>
+        - f<span class="redvowel">i</span>t, <span class="redvowel">i</span>ncome, <span class="redvowel">i</span>t
+      </td>
+      <td>
+        <button class="select-btn">long i <span class="ipa">/aɪ/</span></button><br>
+        - <span class="redvowel">eye</span>, <span class="redvowel">ir</span>on, <span class="redvowel">i</span>dea
+      </td>
+      <td></td>
+    </tr>
+
+    <!-- O -->
+    <tr>
+      <th class="vowel">O</th>
+      <td>
+        <button class="select-btn">short o <span class="ipa">/ɑ/</span></button><br>
+        - h<span class="redvowel">o</span>t, n<span class="redvowel">o</span>t, l<span class="redvowel">o</span>ck<br>
+        <button class="select-btn">short oo <span class="ipa">/ʊ/</span></button><br>
+        - b<span class="redvowel">oo</span>k, sh<span class="redvowel">ou</span>ld, p<span class="redvowel">u</span>t
+      </td>
+      <td>
+        <button class="select-btn">long o <span class="ipa">/oʊ/</span></button><br>
+        - n<span class="redvowel">o</span>te, n<span class="redvowel">o</span>, sl<span class="redvowel">ow</span><br>
+        <button class="select-btn">long oo <span class="ipa">/uː/</span></button><br>
+        - t<span class="redvowel">oo</span>, l<span class="redvowel">oo</span>se, thr<span class="redvowel">ou</span>gh<br>
+        <button class="select-btn">ow sound <span class="ipa">/aʊ/</span></button><br>
+        - h<span class="redvowel">ou</span>se, <span class="redvowel">ou</span>t, c<span class="redvowel">ou</span>nt<br>
+        <button class="select-btn">oi sound <span class="ipa">/ɔɪ/</span></button><br>
+        - b<span class="redvowel">oy</span>, j<span class="redvowel">oy</span>, j<span class="redvowel">oi</span>n<br>
+        <button class="select-btn">or sound <span class="ipa">/ɔːr/</span></button><br>
+        - f<span class="redvowel">or</span>, s<span class="redvowel">or</span>t, st<span class="redvowel">or</span>m
+      </td>
+      <td></td>
+    </tr>
+
+    <!-- U -->
+    <tr>
+      <th class="vowel">U</th>
+      <td>
+        <button class="select-btn">short u <span class="ipa">/ʌ/</span></button><br>
+        - b<span class="redvowel">u</span>t, f<span class="redvowel">u</span>n, c<span class="redvowel">o</span>me
+      </td>
+      <td></td><td></td>
+    </tr>
+  </table>
+
+  <button class="next-btn" data-en="Go to quiz ▶">クイズに進む ▶</button>
+
+
+  <script>
+    // 日本語 ⇔ English（?lang=en または前回の選択を覚える）
+    (function(){
+      var p=new URLSearchParams(location.search).get("lang");
+      if(p) localStorage.setItem("lang", p==="en"?"en":"ja");
+    })();
+    function isEN(){ return localStorage.getItem("lang")==="en"; }
+    function applyLang(){
+      var en=isEN(); document.documentElement.lang=en?"en":"ja";
+      document.querySelectorAll("[data-en]").forEach(function(el){
+        if(el.dataset.ja===undefined) el.dataset.ja=el.innerHTML;
+        el.innerHTML=en?el.dataset.en:el.dataset.ja;
+      });
+      var b=document.getElementById("langBtn"); if(b) b.textContent=en?"日本語":"English";
+      if(typeof onLangChange==="function") onLangChange();
+    }
+    function toggleLang(){ localStorage.setItem("lang", isEN()?"ja":"en"); applyLang(); }
+  </script>
+  <script>
+    const buttons=document.querySelectorAll('.select-btn');
+    buttons.forEach(btn=>btn.addEventListener('click',()=>btn.classList.toggle('selected')));
+    document.querySelector('.next-btn').addEventListener('click',()=>{
+      const selected=[];
+      buttons.forEach(btn=>{
+        if(btn.classList.contains('selected')){
+          const name=(btn.childNodes[0]?.textContent||'').trim();
+          const ipa=(btn.querySelector('.ipa')?.textContent||'').trim();
+          selected.push({name,ipa});
+        }
+      });
+      if(!selected.length){alert(isEN()?"Please select at least one vowel.":"母音を1つ以上選択してください。");return;}
+      localStorage.setItem("selectedVowels",JSON.stringify(selected));
+      location.href="quiz.html";
+    });
+  </script>
+  <script>applyLang();</script>
+</body>
+</html>
+<script>
+fetch("https://counter-app.english-phonics.workers.dev/?app=ipa-name-training")
+  .then(res => res.json())
+  .then(data => {
+    console.log("今日のアクセス数:", data.count);
+  });
+</script>

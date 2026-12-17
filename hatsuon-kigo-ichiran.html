@@ -317,7 +317,7 @@
         <div class="steps">
           <div class="step">
             <div class="step-head"><span class="step-no">STEP 1</span><span class="lang-jp-text">まず試す</span><span class="lang-en-text">Try It First</span></div>
-            <a class="app featured" href="https://ipa-name-quiz.pages.dev" target="_blank">
+            <a class="app featured" href="/apps/ipa-name-quiz/" target="_blank">
               <div class="app-tile">/æ/<span class="arr">⇄</span>short a</div>
               <div class="app-body">
                 <div class="app-name"><span class="lang-jp-text">① 基本のクイズ</span><span class="lang-en-text">① Basic Quiz</span></div>
@@ -326,13 +326,13 @@
           </div>
           <div class="step">
             <div class="step-head"><span class="step-no">STEP 2</span><span class="lang-jp-text">記号と名前を覚える</span><span class="lang-en-text">Symbols &amp; Names</span></div>
-            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_ipa-vs-name.html" target="_blank">
+            <a class="app" href="/apps/karuta/cards_ipa-vs-name" target="_blank">
               <div class="app-tile">/æ/<span class="arr">→</span>short a</div>
               <div class="app-body">
                 <div class="app-name"><span class="lang-jp-text">② 記号 <span class="arr">→</span> 呼び名</span><span class="lang-en-text">② Symbol <span class="arr">→</span> Name</span></div>
               </div>
             </a>
-            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_name-vs-ipa.html" target="_blank">
+            <a class="app" href="/apps/karuta/cards_name-vs-ipa" target="_blank">
               <div class="app-tile">short a<span class="arr">→</span>/æ/</div>
               <div class="app-body">
                 <div class="app-name"><span class="lang-jp-text">③ 呼び名 <span class="arr">→</span> 記号</span><span class="lang-en-text">③ Name <span class="arr">→</span> Symbol</span></div>
@@ -341,7 +341,7 @@
           </div>
           <div class="step">
             <div class="step-head"><span class="step-no">STEP 3</span><span class="lang-jp-text">音を覚える</span><span class="lang-en-text">Learn the Sounds</span></div>
-            <a class="app" href="https://ipa-sound-name-quiz.pages.dev" target="_blank">
+            <a class="app" href="/apps/ipa-sound-quiz/" target="_blank">
               <div class="app-tile"><span class="lang-jp-text">音<span class="arr">⇄</span>short a</span><span class="lang-en-text">sound<span class="arr">⇄</span>short a</span></div>
               <div class="app-body">
                 <div class="app-name"><span class="lang-jp-text">④ 音を聞く</span><span class="lang-en-text">④ Listening Quiz</span></div>
@@ -350,7 +350,7 @@
           </div>
           <div class="step">
             <div class="step-head"><span class="step-no">STEP 4</span><span class="lang-jp-text">単語とつなげる</span><span class="lang-en-text">Connect to Words</span></div>
-            <a class="app" href="https://ipa-name-training-karuta.pages.dev/cards_examples-vs-ipa.html" target="_blank">
+            <a class="app" href="/apps/karuta/cards_examples-vs-ipa" target="_blank">
               <div class="app-tile">cat<span class="arr">→</span>/æ/</div>
               <div class="app-body">
                 <div class="app-name"><span class="lang-jp-text">⑤ 例単語 <span class="arr">→</span> 記号</span><span class="lang-en-text">⑤ Word <span class="arr">→</span> Symbol</span></div>
@@ -360,7 +360,7 @@
         </div>
         <div class="step0 weak-box">
           <div class="step-head"><span class="step-no">STEP 5</span><span class="lang-jp-text">苦手な母音だけ練習する</span><span class="lang-en-text">Practice only your weak vowels</span></div>
-          <a class="app weak-app" href="https://ipa-name-training.pages.dev" target="_blank">
+          <a class="app weak-app" href="/apps/ipa-name-training/" target="_blank">
             <div class="app-tile"><span class="lang-jp-text">苦手だけ</span><span class="lang-en-text">weak only</span></div>
             <div class="app-body"><div class="app-name"><span class="lang-jp-text">⑥ 苦手な母音クイズ</span><span class="lang-en-text">⑥ Weak Vowels</span></div></div>
           </a>
@@ -628,7 +628,7 @@
             </p>
 
             <div class="cta-center">
-                <a href="https://ipa-name-quiz.pages.dev" target="_blank" rel="noopener" class="app-link-button">🎮 ① 基本のクイズから始める</a>
+                <a href="/apps/ipa-name-quiz/" target="_blank" rel="noopener" class="app-link-button">🎮 ① 基本のクイズから始める</a>
                 <a href="#apps" class="app-link-button">📚 アプリ一覧を見る</a>
             </div>
         </div>
@@ -638,8 +638,8 @@
     function setLang(en) {
       document.body.classList.toggle('lang-en', en);
       document.body.classList.toggle('lang-jp', !en);
-      document.querySelectorAll('a[href^="https://ipa-name-training.pages.dev"]').forEach(function (a) {
-        a.href = 'https://ipa-name-training.pages.dev/?lang=' + (en ? 'en' : 'ja');
+      document.querySelectorAll('a[href^="/apps/ipa-name-training/"]').forEach(function (a) {
+        a.href = '/apps/ipa-name-training/?lang=' + (en ? 'en' : 'ja');
       });
     }
     function toggleLanguage() {

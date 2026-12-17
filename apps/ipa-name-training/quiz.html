@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title data-en="IPA Phonics Quiz">苦手な母音クイズ - 55 English Tools</title>
+<style>
+  body {font-family:-apple-system,"Hiragino Sans",Arial,sans-serif;text-align:center;background:#fffaf0;margin:0;padding:30px;}
+  h1 {font-size:28px;margin-bottom:10px;}
+  .mode-bar {margin:10px 0 0; display:flex; gap:10px; justify-content:center;}
+  .mode-btn {background:#eee; border:none; padding:10px 18px; font-size:16px; border-radius:8px; cursor:pointer;}
+  .mode-btn.active {background:#f2a531; color:#fff;}
+  .question {font-size:24px;margin:20px 0;}
+  .options {display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-content:center;width:60%;margin:0 auto;}
+  button.choice {padding:12px;font-size:18px;border:2px solid #ccc;border-radius:8px;background:#fff;cursor:pointer;transition:background 0.2s;}
+  button.choice:hover {background:#e0f7fa;}
+  .correct {background:#a5d6a7 !important;border-color:#81c784 !important;}
+  .wrong {background:#ef9a9a !important;border-color:#e57373 !important;}
+  .back-wrap {margin-top:20px;}
+  .back-btn {background:#0d7b78;color:#fff;border:none;padding:10px 30px;font-size:20px;border-radius:8px;cursor:pointer;}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XX9Y5EDZ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XX9Y5EDZ5');</script>
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://55englishtools.com/apps/ipa-name-training/quiz">
+</head>
+
+<body><div style="background:#00796b;padding:7px 0;text-align:center;font:bold 14px -apple-system,'Hiragino Sans',Arial,sans-serif;margin:-30px -30px 0"><a href="/hatsuon-kigo-ichiran#apps" style="color:#fff;text-decoration:none">55 English Tools ＞ 発音アプリ一覧へ戻る</a></div>
+  <button id="langBtn" type="button" onclick="toggleLang()" style="position:absolute;top:44px;right:12px;margin:8px 12px 0 0;background:#fff;color:#0d7b78;border:2px solid #0d7b78;border-radius:20px;padding:0 12px;height:30px;line-height:26px;font-weight:bold;cursor:pointer;font-size:14px">English</button>
+  <h1 data-en="IPA Phonics Quiz">IPAフォニックス クイズ</h1>
+
+  <!-- 上部：モード切替2ボタン -->
+  <div class="mode-bar">
+    <button id="btnIpaToName" class="mode-btn" data-en="Symbol → Name">発音記号→名称</button>
+    <button id="btnNameToIpa" class="mode-btn" data-en="Name → Symbol">名称→発音記号</button>
+  </div>
+
+  <div class="question" id="question">Loading...</div>
+  <div class="options" id="options"></div>
+
+  <!-- 下：戻る -->
+  <div class="back-wrap">
+    <button class="back-btn" onclick="location.href='index.html'" data-en="Back">戻る</button>
+  </div>
+
+
+  <script>
+    // 日本語 ⇔ English（?lang=en または前回の選択を覚える）
+    (function(){
+      var p=new URLSearchParams(location.search).get("lang");
+      if(p) localStorage.setItem("lang", p==="en"?"en":"ja");
+    })();
+    function isEN(){ return localStorage.getItem("lang")==="en"; }
+    function applyLang(){
+      var en=isEN(); document.documentElement.lang=en?"en":"ja";
+      document.querySelectorAll("[data-en]").forEach(function(el){
+        if(el.dataset.ja===undefined) el.dataset.ja=el.innerHTML;
+        el.innerHTML=en?el.dataset.en:el.dataset.ja;
+      });
+      var b=document.getElementById("langBtn"); if(b) b.textContent=en?"日本語":"English";
+      if(typeof onLangChange==="function") onLangChange();
+    }
+    function toggleLang(){ localStorage.setItem("lang", isEN()?"ja":"en"); applyLang(); }
+  </script>
+  <script>
+    const data = JSON.parse(localStorage.getItem("selectedVowels") || "[]");
+    const q = document.getElementById("question");
+    const opts = document.getElementById("options");
+    const btnIpaToName = document.getElementById("btnIpaToName");
+    const btnNameToIpa = document.getElementById("btnNameToIpa");
+
+    // デフォルトは「名称→発音記号」
+    let mode = "nameToIPA"; // "ipaToName" or "nameToIPA"
+
+    const allIPA   = ["/æ/","/eɪ/","/ɑːr/","/ə/","/e/","/iː/","/ɝː/","/ɪ/","/aɪ/","/ɑ/","/ʊ/","/uː/","/oʊ/","/aʊ/","/ɔɪ/","/ɔːr/","/ʌ/"];
+    const allNames = ["short a","long a","ar sound","Schwa","short e","long e","er sound","short i","long i","short o","short oo","long oo","long o","ow sound","oi sound","or sound","short u"];
+
+    function updateModeButtons(){
+      btnIpaToName.classList.toggle("active", mode==="ipaToName");
+      btnNameToIpa.classList.toggle("active", mode==="nameToIPA");
+    }
+
+    btnIpaToName.onclick = () => { mode = "ipaToName"; updateModeButtons(); showQuestion(); };
+    btnNameToIpa.onclick = () => { mode = "nameToIPA"; updateModeButtons(); showQuestion(); };
+
+    if (!data.length) {
+      q.textContent = isEN() ? "No vowels selected." : "母音が選択されていません。";
+    } else {
+      let current = 0;
+      updateModeButtons();
+      showQuestion();
+
+      window.showQuestion = showQuestion;
+      function showQuestion() {
+        const item = data[current];
+        q.innerHTML = (mode==="nameToIPA")
+          ? (isEN() ? `What is the IPA symbol for this vowel?<br><b>${item.name}</b>` : `この母音のIPA記号は？<br><b>${item.name}</b>`)
+          : (isEN() ? `What is the name of this IPA symbol?<br><b>${item.ipa}</b>` : `このIPA記号の名称は？<br><b>${item.ipa}</b>`);
+        opts.innerHTML = "";
+
+        const correct = (mode==="nameToIPA") ? item.ipa : item.name;
+        const pool    = (mode==="nameToIPA") ? allIPA   : allNames;
+
+        // 重複なし4択
+        const set = new Set([correct]);
+        while (set.size < 4) set.add(pool[Math.floor(Math.random()*pool.length)]);
+        const choices = Array.from(set).sort(()=>Math.random()-0.5);
+
+        for (const c of choices) {
+          const b = document.createElement("button");
+          b.className = "choice";
+          b.textContent = c;
+          b.onclick = () => {
+            if (c === correct) {
+              b.classList.add("correct");
+              setTimeout(() => {
+                current = (current + 1) % data.length;
+                showQuestion();
+              }, 200);
+            } else {
+              b.classList.add("wrong");
+            }
+          };
+          opts.appendChild(b);
+        }
+      }
+    }
+  </script>
+  <script>
+    function onLangChange(){ if(window.showQuestion) window.showQuestion(); else if(!data.length) q.textContent = isEN() ? "No vowels selected." : "母音が選択されていません。"; }
+    applyLang();
+  </script>
+</body>
+</html>
