@@ -127,6 +127,8 @@ h2.sm{margin:12px 0 6px}.loop .ln small{line-height:1.35}.loop .back{padding-top
 @media(min-width:601px){.hero h3{margin:0 0 2px}.hero p{margin:2px 0}h2.sm{margin:6px 0 4px}.loop .ln small{font-size:12px}}
 @media(min-width:601px){.mi{width:44px}.mi span{width:32px}.mc{min-height:0;padding:0}.mtg{gap:2px}.mt{padding:6px}.mth{margin-bottom:2px;font-size:15px}.mtl{margin-top:4px}.ilw{margin-top:6px}}
 @media(min-width:601px){.ilw .card{padding:10px}.ilw .pick{margin:0 0 6px}.ilw .pick label{display:block;margin:0 0 2px}.ilw .opts{gap:4px;flex-wrap:wrap}.ilw .opts button{padding:4px 6px;font-size:14px;min-height:34px;min-width:0;flex:1 1 auto;white-space:nowrap}.ilw .ilu{gap:10px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media(min-width:601px){.cm .tw{width:39px}.cm .tg,.cm .ex{font-size:14px}.mi span{width:38px}.mi{width:46px}}
+.col details[open]>summary{display:none}
 </style>
 </head>
 <body>
@@ -154,7 +156,7 @@ const HINT={"short a":"口を横に広げて「エ」の口で「ア」。cat �
 const TBL=[['A',[['short a'],['long a','ar sound'],['Schwa']]],['E',[['short e'],['long e','er sound'],[]]],['I',[['short i'],['long i'],[]]],['O',[['short o','short oo'],[['long o'],['long oo'],['ow sound','oi sound'],['or sound']],[]]],['U',[['short u'],[],[]]]];
 const HL={"cat": "c[a]t", "camp": "c[a]mp", "bath": "b[a]th", "fan": "f[a]n", "fate": "f[a]te", "they": "th[ey]", "great": "gr[ea]t", "car": "c[ar]", "art": "[ar]t", "mark": "m[ar]k", "about": "[a]bout", "support": "s[u]pport", "pencil": "penc[i]l", "let": "l[e]t", "get": "g[e]t", "egg": "[e]gg", "fee": "f[ee]", "she": "sh[e]", "believe": "bel[ie]ve", "bird": "b[ir]d", "term": "t[er]m", "hurt": "h[ur]t", "fit": "f[i]t", "income": "[i]ncome", "it": "[i]t", "eye": "[eye]", "iron": "[ir]on", "idea": "[i]dea", "hot": "h[o]t", "not": "n[o]t", "lock": "l[o]ck", "book": "b[oo]k", "should": "sh[ou]ld", "put": "p[u]t", "note": "n[o]te", "no": "n[o]", "slow": "sl[ow]", "too": "t[oo]", "loose": "l[oo]se", "through": "thr[ou]gh", "house": "h[ou]se", "out": "[ou]t", "count": "c[ou]nt", "boy": "b[oy]", "joy": "j[oy]", "join": "j[oi]n", "for": "f[or]", "sort": "s[or]t", "storm": "st[or]m", "but": "b[u]t", "fun": "f[u]n", "come": "c[o]me"};
 const hl=w=>esc(HL[w]||w).replace(/\[([a-z]+)\]/g,'<span class="rv">$1</span>');
-const NAV=[["news","新着"],["top","TOP"],["hantei","判定する"],["hyou","判定表"],["renshu","練習する"],["illuminati","三角クイズ"],["bunsho","文章クイズ"],["seisa","精査判定"],["kiji","記事"],["youtube","YouTube"],["bunpo","文法"],["column","コラム"]];
+const NAV=[["top","TOP"],["hantei","判定する"],["hyou","判定表"],["renshu","練習する"],["illuminati","三角クイズ"],["bunsho","文章クイズ"],["seisa","精査判定"],["kiji","記事"],["youtube","YouTube"],["bunpo","文法"],["column","コラム"],["news","新着"]];
 const $=s=>document.querySelector(s),app=$('#app');
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -190,7 +192,7 @@ const VIEWS={};
 VIEWS.top=()=>`
 <h2 style="margin:0 0 6px">4つの顔</h2>
 <section class="card hero">
- <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="max-width:170px;margin:0 auto;display:block"')}</div>
+ <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="max-width:225px;margin:0 auto;display:block"')}</div>
  <div style="text-align:center">
   <h3>1つの母音には、4つの顔がある</h3>
   <p class="fcs"><span class="fc"><b>記号</b>（æ）</span><span class="fc"><b>名称</b>（short a）</span><span class="fc"><b>音</b>（♪）</span><span class="fc"><b>例単語</b>（cat）</span></p>
