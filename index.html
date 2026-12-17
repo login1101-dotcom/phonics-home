@@ -194,7 +194,7 @@ const VIEWS={};
 VIEWS.top=()=>`
 <h2 style="margin:0 0 6px">4つの顔</h2>
 <section class="card hero">
- <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="max-width:275px;margin:0 auto;display:block"')}</div>
+ <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="width:clamp(200px,calc(100vh - 342px),460px);max-width:100%;margin:0 auto;display:block"')}</div>
  <div style="text-align:center">
   <h3>1つの母音には、4つの顔がある</h3>
   <p class="fcs"><span class="fc"><b>記号</b>（æ）</span><span class="fc"><b>名称</b>（short a）</span><span class="fc"><b>音</b>（♪）</span><span class="fc"><b>例単語</b>（cat）</span></p>
