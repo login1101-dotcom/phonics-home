@@ -121,7 +121,7 @@ footer a{color:inherit;margin:0 4px}footer{text-align:center;color:var(--sub);fo
   <h1><a href="/" style="color:#fff;text-decoration:none">55 English Tools</a></h1>
   <nav id="nav"></nav>
 </header>
-<div class="dummy">新しい学習の流れを作っているところです。一部のクイズと音声は準備中です。</div>
+
 <main id="app"></main>
 <footer><a href="/hatsuon-kigo-ichiran">発音記号一覧・アプリ</a>　<a href="/grammar-guide">文法</a>　<a href="/about">使える英語を身につけるために</a>　<a href="/contact">お問い合わせ</a>　<a href="/privacy">プライバシーポリシー</a><br>© 55 English Tools</footer>
 
@@ -141,7 +141,7 @@ const HINT={"short a":"口を横に広げて「エ」の口で「ア」。cat �
 const TBL=[['A',[['short a'],['long a','ar sound'],['Schwa']]],['E',[['short e'],['long e','er sound'],[]]],['I',[['short i'],['long i'],[]]],['O',[['short o','short oo'],[['long o'],['long oo'],['ow sound','oi sound'],['or sound']],[]]],['U',[['short u'],[],[]]]];
 const HL={"cat": "c[a]t", "camp": "c[a]mp", "bath": "b[a]th", "fan": "f[a]n", "fate": "f[a]te", "they": "th[ey]", "great": "gr[ea]t", "car": "c[ar]", "art": "[ar]t", "mark": "m[ar]k", "about": "[a]bout", "support": "s[u]pport", "pencil": "penc[i]l", "let": "l[e]t", "get": "g[e]t", "egg": "[e]gg", "fee": "f[ee]", "she": "sh[e]", "believe": "bel[ie]ve", "bird": "b[ir]d", "term": "t[er]m", "hurt": "h[ur]t", "fit": "f[i]t", "income": "[i]ncome", "it": "[i]t", "eye": "[eye]", "iron": "[ir]on", "idea": "[i]dea", "hot": "h[o]t", "not": "n[o]t", "lock": "l[o]ck", "book": "b[oo]k", "should": "sh[ou]ld", "put": "p[u]t", "note": "n[o]te", "no": "n[o]", "slow": "sl[ow]", "too": "t[oo]", "loose": "l[oo]se", "through": "thr[ou]gh", "house": "h[ou]se", "out": "[ou]t", "count": "c[ou]nt", "boy": "b[oy]", "joy": "j[oy]", "join": "j[oi]n", "for": "f[or]", "sort": "s[or]t", "storm": "st[or]m", "but": "b[u]t", "fun": "f[u]n", "come": "c[o]me"};
 const hl=w=>esc(HL[w]||w).replace(/\[([a-z]+)\]/g,'<span class="rv">$1</span>');
-const NAV=[["top","TOP"],["hantei","判定する"],["hyou","判定表"],["illuminati","三角クイズ"],["bunsho","文章クイズ"],["seisa","精査判定"],["hint","ヒント"]];
+const NAV=[["top","TOP"],["hantei","判定する"],["hyou","判定表"],["renshu","練習する"],["illuminati","三角クイズ"],["bunsho","文章クイズ"],["seisa","精査判定"],["hint","ヒント"]];
 const $=s=>document.querySelector(s),app=$('#app');
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -190,7 +190,7 @@ VIEWS.top=()=>`
 <div class="loop">
  <a class="ln" href="#hantei"><span class="no">1</span><b>判定する</b><small>17母音のテストです</small><span class="app">テスト結果が表に反映されます</span></a><span class="ar">→</span>
  <a class="ln" href="#hyou"><span class="no">2</span><b>表で苦手を見る</b><small>わからないところが<br>ひと目でわかります</small></a><span class="ar">→</span>
- <a class="ln" href="#hyou"><span class="no">3</span><b>練習する</b><small>クイズで練習して<br>覚えましょう</small></a><span class="ar">→</span>
+ <a class="ln" href="#renshu"><span class="no">3</span><b>練習する</b><small>クイズで練習して<br>覚えましょう</small></a><span class="ar">→</span>
  <a class="ln" href="#hint"><span class="no">4</span><b>ヒントを読む</b><small>覚えやすくなるヒントを<br>のぞいてみましょう</small></a>
  <div class="back">↺ 3、4で自信がついたら、再度1のテストから進んでみましょう</div>
 </div>
@@ -222,16 +222,15 @@ VIEWS.hint=()=>`<h2 style="margin-top:0">ヒント</h2>
 <h2>文法</h2>
 <div class="card"><b>ingかtoを練習する（動名詞と不定詞）</b><br><span class="note">enjoy ing・want to のように、後ろに ing だけ・to だけが来る動詞を4択で練習します。</span><br><a style="color:var(--g);font-weight:700" href="/ing-to-drill">判別クイズに進む →</a>　<a style="color:var(--g);font-weight:700" href="/grammar-guide#guide">見分け方の記事へ →</a></div>
 `;
+VIEWS.renshu=()=>`<h2 style="margin-top:0">練習する</h2>
+<p class="note">赤・黄の母音を、アプリで練習しましょう。</p>
+<div class="prac"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">/æ/</span><span class="ar">→</span><span class="q">short a</span></span><b>カルタ</b><small>記号を見て、名称を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_name-vs-ipa"><span class="pv"><span class="q">short a</span><span class="ar">→</span><span class="q">/æ/</span></span><b>カルタ</b><small>名称を見て、記号を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_examples-vs-ipa"><span class="pv"><span class="q">c<span style="color:#e0262b">a</span>t</span><span class="ar">→</span><span class="q">/æ/</span></span><b>カルタ</b><small>例単語を見て、記号を選ぶ</small></a><a href="/apps/ipa-name-training/"><span class="pv"><span class="q">✕</span><span class="ar">→</span><span class="q">◯</span></span><b>苦手母音トレーニング</b><small>まちがえた母音をくり返す</small></a><a href="/apps/ipa-sound-quiz/"><span class="pv dk"><span class="q">♪</span><span class="ar">→</span><span class="q">/æ/</span></span><b>音を聞くクイズ（黒アプリ）</b><small>音を聞いて、記号・名称を選ぶ</small></a><a href="#illuminati"><span class="pv"><span class="pt">${tri(V[0],70,'m4')}</span></span><b>三角クイズ</b><small>4つ全部をまとめてテスト</small></a></div>`;
 function orig(){return `<h3 class="sub">大もとの表（フォニックス母音表）</h3><div class="vt ot"><div></div><div class="vh">短母音</div><div class="vh">二重母音</div><div class="vh">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="vl">${L}</div>`+cs.map(c=>`<div class="vc oc">${c.map(n=>{const v=V.find(x=>x.n===n);return `<a class="oi" href="#v-${v.id}"><span class="tg">${esc(v.n)} /${esc(v.s)}/</span><span class="ex">${v.ex.map(esc).join(', ')}</span></a>`}).join('')}</div>`).join('')).join('')}</div><h3 class="sub">あなたの判定表（同じ並び）</h3>`}
 function grid17(){return `<div class="legend"><span><i style="background:var(--ok)"></i>OK（4回以上・75%以上）</span><span><i style="background:var(--mid)"></i>あと少し</span><span><i style="background:var(--red)"></i>苦手</span><span><i style="background:var(--line)"></i>まだ</span></div>
 <div class="vt"><div></div><div class="vh">短母音</div><div class="vh">二重母音</div><div class="vh">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="vl">${L}</div>`+cs.map((c,ci)=>`<div class="vc c${ci}${Array.isArray(c[0])?' rows':''}">${(Array.isArray(c[0])?c:[c]).map(rw=>(Array.isArray(c[0])?'<div class="vr">':'')+rw.map(n=>{const v=V.find(x=>x.n===n);return `<a class="tri cm" href="#v-${v.id}"><span class="tw">${tri(v,90,'mini')}</span><span class="tt"><span class="tg"><span class="nw">${esc(v.n)}</span> <span class="nw">/${esc(v.s)}/</span></span><span class="ex">${v.ex.map(hl).join(', ')}</span></span></a>`}).join('')+(Array.isArray(c[0])?'</div>':'')).join('')}</div>`).join('')).join('')}</div>`}
 
 VIEWS.hyou=()=>`<h2 style="margin-top:0">判定表（17個の三角形）</h2>
-<p style="margin:6px 0 0">上＝記号、左＝名称、右＝音、まん中＝例単語。<b>全部で4回以上、正解率75%以上</b>でOK（緑）。4つの角が全部緑になったら、その母音は完成です。</p>
 ${grid17()}
-<h2>練習する</h2>
-<p class="note">赤・黄の母音を、アプリで練習しましょう。</p>
-<div class="prac"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">/æ/</span><span class="ar">→</span><span class="q">short a</span></span><b>カルタ</b><small>記号を見て、名称を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_name-vs-ipa"><span class="pv"><span class="q">short a</span><span class="ar">→</span><span class="q">/æ/</span></span><b>カルタ</b><small>名称を見て、記号を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_examples-vs-ipa"><span class="pv"><span class="q">c<span style="color:#e0262b">a</span>t</span><span class="ar">→</span><span class="q">/æ/</span></span><b>カルタ</b><small>例単語を見て、記号を選ぶ</small></a><a href="/apps/ipa-name-training/"><span class="pv"><span class="q">✕</span><span class="ar">→</span><span class="q">◯</span></span><b>苦手母音トレーニング</b><small>まちがえた母音をくり返す</small></a><a href="/apps/ipa-sound-quiz/"><span class="pv dk"><span class="q">♪</span><span class="ar">→</span><span class="q">/æ/</span></span><b>音を聞くクイズ（黒アプリ）</b><small>音を聞いて、記号・名称を選ぶ</small></a><a href="#illuminati"><span class="pv"><span class="pt">${tri(V[0],70,'m4')}</span></span><b>三角クイズ</b><small>4つ全部をまとめてテスト</small></a></div>
 <h2>くわしい数字</h2>
 <div class="res">${V.map(v=>`<div><b>/${esc(v.s)}/ ${esc(v.n)}</b><br>${FACES.map(([f,t])=>`${t} ${pct(v.id,f)??'—'}${pct(v.id,f)==null?'':'%'}`).join('　')}</div>`).join('')}</div>
 <p class="flex" style="margin-top:16px"><a class="btn" href="#hantei">もう一度判定する</a><button class="btn line" id="clear">記録を消す</button></p>`;
@@ -268,7 +267,7 @@ function hDraw(){
  <div class="big">${esc(show)}</div>
  <button class="btn line" data-ipa="${v.id}" style="min-height:36px;padding:4px 16px">ヒント：音を聞く</button>
  <div class="chs" id="chs">${opts.map(o=>`<button class="ch" data-a="${o===v?1:0}">${esc(lab(o))}</button>`).join('')}<button class="ch idk" data-a="idk">わからない</button></div>
- </div><p class="note" style="margin:6px 0 0">ここは判定なので記録に入ります（記号と名称の角）。17問出ます。途中で向きを変えると、最初からになります。</p>`}
+ </div>`}
 function hAnswer(b){const {v}=H.qs[H.i];const idk=b.dataset.a==='idk',ok=b.dataset.a==='1';
  document.querySelectorAll('#chs .ch').forEach(x=>{x.disabled=true;if(x.dataset.a==='1')x.classList.add('ok')});if(!ok&&!idk)b.classList.add('ng');
  add(v.id,'s',ok);add(v.id,'n',ok);save();if(ok)H.ok++;H.done.push({v,ok,idk});H.i++;setTimeout(render,ok?450:1100)}
