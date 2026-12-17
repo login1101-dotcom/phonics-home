@@ -125,6 +125,8 @@ h2.sm{margin:12px 0 6px}.loop .ln small{line-height:1.35}.loop .back{padding-top
 @media(min-width:601px){.cm .tw{width:34px}.legend{margin:0 0 2px;font-size:12px}.vh{font-size:13px}.hero{padding:6px 18px}.hero .fcs{margin:2px 0}.loop .ln{padding:4px 6px}.loop .app{margin-top:3px}}
 @media(min-width:601px){.vc .tri.cm .tt{padding:0;gap:0;display:flex;flex-direction:column;align-items:flex-start}.vc .tri.cm{margin:0}}
 @media(min-width:601px){.hero h3{margin:0 0 2px}.hero p{margin:2px 0}h2.sm{margin:6px 0 4px}.loop .ln small{font-size:12px}}
+@media(min-width:601px){.mi{width:44px}.mi span{width:32px}.mc{min-height:0;padding:0}.mtg{gap:2px}.mt{padding:6px}.mth{margin-bottom:2px;font-size:15px}.mtl{margin-top:4px}.ilw{margin-top:6px}}
+@media(min-width:601px){.ilw .card{padding:10px}.ilw .pick{margin:0 0 6px}.ilw .pick label{display:block;margin:0 0 2px}.ilw .opts{gap:4px;flex-wrap:wrap}.ilw .opts button{padding:4px 6px;font-size:14px;min-height:34px;min-width:0;flex:1 1 auto;white-space:nowrap}.ilw .ilu{gap:10px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 </style>
 </head>
 <body>
@@ -291,9 +293,9 @@ VIEWS.illuminati=()=>{if(!I)iNew();const v=I.v;
  const giv=I.given;
  const givTxt=giv==='s'?'/'+v.s+'/':giv==='n'?v.n:giv==='w'?v.ex[1]:'▶ 音を聞く';
  return `<h2 style="margin-top:0">三角クイズ（総合判定）</h2>
- <p class="note">ルーレットで1つの角が決まり、そこに答えが出ます。残りの3つの角を5択で選んでください。テストなので「わからない」はありません。</p>
+ <p class="note" style="margin:4px 0 0">ルーレットで1つの角が決まり、そこに答えが出ます。残りの3つの角を5択で選んでください。テストなので「わからない」はありません。</p>
  <div class="ilw">${miniTbl()}<div><div class="ilu"><div class="card">${tri(v,280,true,giv||I.spinF,Object.fromEntries(FACES.map(([f])=>[f,f===giv?(f==='o'?'♪':givTxt):'？'])))}
-  <p style="text-align:center">${giv?`<b>${FACES.find(x=>x[0]===giv)[1]}</b> が出ました：${giv==='o'?`<button class="btn" data-ipa="${v.id}">▶ 音を聞く</button>`:`<span style="font-size:26px;font-weight:800">${esc(givTxt)}</span>`}`:`<button class="btn big" id="spin">ルーレットを回す</button>`}</p>${giv?'':'<p class="note" style="text-align:center;margin:0">回すと、記号・名称・音・例単語のどれか1つが決まります。</p>'}</div>
+  <p style="text-align:center">${giv?`<b>${FACES.find(x=>x[0]===giv)[1]}</b> が出ました：${giv==='o'?`<button class="btn" data-ipa="${v.id}">▶ 音を聞く</button>`:`<span style="font-size:22px;font-weight:800;white-space:nowrap">${esc(givTxt)}</span>`}`:`<button class="btn big" id="spin">ルーレットを回す</button>`}</p>${giv?'':'<p class="note" style="text-align:center;margin:0">回すと、記号・名称・音・例単語のどれか1つが決まります。</p>'}</div>
  <div>${giv?FACES.filter(([f])=>f!==giv).map(([f,t])=>`<div class="pick"><label>${t}</label><div class="opts">${I.opts[f].map((x,k)=>`<button data-f="${f}" data-k="${k}" class="${I.sel[f]===k?'sel':''} ${I.checked?(x.o===v?'ok':I.sel[f]===k?'ng':''):''}" ${f==='o'?`data-ipa="${x.o.id}"`:''}>${f==='o'?'▶ '+(k+1):esc(x.t)}</button>`).join('')}</div></div>`).join('')+
  (I.checked?`<p style="font-size:20px;font-weight:800">${I.res?'○ 3つとも正解！':'× まちがいがあります'}　<span class="note">正解：/${esc(v.s)}/・${esc(v.n)}・${esc(v.ex[1])}</span></p><button class="btn" id="inext">次の問題</button>`:`<p><button class="btn" id="icheck" ${Object.keys(I.sel).length<3?'disabled style="opacity:.5"':''}>答え合わせ</button></p><p class="note">音の選択肢は押すと聞けます。</p>`)
  :''}</div></div></div></div>`};
