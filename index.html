@@ -114,7 +114,7 @@ footer a{color:inherit;margin:0 4px}footer{text-align:center;color:var(--sub);fo
 .mi span{width:50px;display:block}.mi small{font-size:11px;line-height:1.1;white-space:nowrap}
 .mtl{display:block;font-size:13.5px;margin-top:6px;color:var(--g);font-weight:700}
 @media(max-width:800px){.ilw{grid-template-columns:1fr}.mt{position:static;order:2}}
-.ilw{align-items:stretch}.ilw>div>.ilu{height:100%;align-items:stretch}.ilw .ilu>.card{height:auto;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}.ilw .ilu>.card>svg{flex:none;margin:0 auto!important}.fc{display:inline-block;background:var(--gl);border-radius:6px;padding:2px 7px;margin:3px 2px}.fcs{white-space:nowrap}@media(max-width:600px){.fcs{white-space:normal}}.col h3{font:800 20px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--g);margin:0 0 8px}.col p{margin:0 0 12px}.col summary{cursor:pointer;color:var(--g);font-weight:700;margin:4px 0 12px}</style>
+.ilw{align-items:stretch}.ilw>div>.ilu{height:100%;align-items:stretch}.ilw .ilu>.card{height:auto;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}.ilw .ilu>.card>svg{flex:none;margin:0 auto!important}.fc{display:inline-block;background:var(--gl);border-radius:6px;padding:2px 7px;margin:3px 2px}.fcs{white-space:nowrap}@media(max-width:600px){.fcs{white-space:normal}}.col h3{font:800 20px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--g);margin:0 0 8px}.col p{margin:0 0 12px}.col summary{cursor:pointer;color:var(--g);font-weight:700;margin:4px 0 12px}.prac{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.prac a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:inherit;text-decoration:none}.prac a b{color:var(--g)}.prac a small{color:var(--sub);font-size:13px}.prac a:hover{border-color:var(--g)}</style>
 </head>
 <body>
 <header>
@@ -245,6 +245,9 @@ function grid17(){return `<div class="legend"><span><i style="background:var(--o
 VIEWS.hyou=()=>`<h2 style="margin-top:0">判定表（17個の三角形）</h2>
 <p style="margin:6px 0 0">上＝記号、左＝名称、右＝音、まん中＝例単語。<b>全部で4回以上、正解率75%以上</b>でOK（緑）。4つの角が全部緑になったら、その母音は完成です。</p>
 ${grid17()}
+<h2>練習する</h2>
+<p class="note">赤・黄の母音を、アプリで練習しましょう。</p>
+<div class="prac"><a href="/apps/karuta/cards_ipa-vs-name"><b>カルタ</b><small>記号 → 名称</small></a><a href="/apps/karuta/cards_name-vs-ipa"><b>カルタ</b><small>名称 → 記号</small></a><a href="/apps/karuta/cards_examples-vs-ipa"><b>カルタ</b><small>例単語 → 記号</small></a><a href="/apps/ipa-name-training/"><b>苦手母音トレーニング</b><small>まちがえた母音をくり返す</small></a><a href="/apps/ipa-sound-quiz/"><b>音を聞くクイズ（黒アプリ）</b><small>音 → 記号・名称</small></a><a href="#illuminati"><b>三角クイズ</b><small>4つ全部をまとめて</small></a></div>
 <h2>くわしい数字</h2>
 <div class="res">${V.map(v=>`<div><b>/${esc(v.s)}/ ${esc(v.n)}</b><br>${FACES.map(([f,t])=>`${t} ${pct(v.id,f)??'—'}${pct(v.id,f)==null?'':'%'}`).join('　')}</div>`).join('')}</div>
 <p class="flex" style="margin-top:16px"><a class="btn" href="#hantei">もう一度判定する</a><button class="btn line" id="clear">記録を消す</button></p>`;
