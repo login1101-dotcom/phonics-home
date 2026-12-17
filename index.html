@@ -129,6 +129,8 @@ h2.sm{margin:12px 0 6px}.loop .ln small{line-height:1.35}.loop .back{padding-top
 @media(min-width:601px){.ilw .card{padding:10px}.ilw .pick{margin:0 0 6px}.ilw .pick label{display:block;margin:0 0 2px}.ilw .opts{gap:4px;flex-wrap:wrap}.ilw .opts button{padding:4px 6px;font-size:14px;min-height:34px;min-width:0;flex:1 1 auto;white-space:nowrap}.ilw .ilu{gap:10px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media(min-width:601px){.cm .tw{width:39px}.cm .tg,.cm .ex{font-size:14px}.mi span{width:38px}.mi{width:46px}}
 .col details[open]>summary{display:none}
+@media(min-width:601px){.loop b{display:flex;align-items:center;gap:6px;justify-content:center}.loop b .no{display:inline-flex;margin:0}.loop{gap:4px}.loop .ln{padding:4px 6px}}
+@media(min-width:601px){.loop .app{margin-top:2px;padding:0 6px;font-size:12px}.loop .back{padding-top:2px;margin-top:0;font-size:14px}.hero{padding:2px 18px}main h2{padding-bottom:2px}}
 </style>
 </head>
 <body>
@@ -192,7 +194,7 @@ const VIEWS={};
 VIEWS.top=()=>`
 <h2 style="margin:0 0 6px">4つの顔</h2>
 <section class="card hero">
- <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="max-width:225px;margin:0 auto;display:block"')}</div>
+ <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="max-width:275px;margin:0 auto;display:block"')}</div>
  <div style="text-align:center">
   <h3>1つの母音には、4つの顔がある</h3>
   <p class="fcs"><span class="fc"><b>記号</b>（æ）</span><span class="fc"><b>名称</b>（short a）</span><span class="fc"><b>音</b>（♪）</span><span class="fc"><b>例単語</b>（cat）</span></p>
@@ -204,10 +206,10 @@ VIEWS.top=()=>`
 </section>
 <h2 class="sm">進み方</h2>
 <div class="loop">
- <a class="ln" href="#hantei"><span class="no">1</span><b>判定する</b><small>17母音のテストです</small><span class="app">テスト結果が表に反映されます</span></a><span class="ar">→</span>
- <a class="ln" href="#hyou"><span class="no">2</span><b>表で苦手を見る</b><small>わからないところが<br>ひと目でわかります</small></a><span class="ar">→</span>
- <a class="ln" href="#renshu"><span class="no">3</span><b>練習する</b><small>クイズで練習して<br>覚えましょう</small></a><span class="ar">→</span>
- <a class="ln" href="#kiji"><span class="no">4</span><b>ヒントを読む</b><small>覚えやすくなるヒントを<br>のぞいてみましょう</small></a>
+ <a class="ln" href="#hantei"><b><span class="no">1</span>判定する</b><small>17母音のテストです</small><span class="app">テスト結果が表に反映されます</span></a><span class="ar">→</span>
+ <a class="ln" href="#hyou"><b><span class="no">2</span>表で苦手を見る</b><small>わからないところが<br>ひと目でわかります</small></a><span class="ar">→</span>
+ <a class="ln" href="#renshu"><b><span class="no">3</span>練習する</b><small>クイズで練習して<br>覚えましょう</small></a><span class="ar">→</span>
+ <a class="ln" href="#kiji"><b><span class="no">4</span>ヒントを読む</b><small>覚えやすくなるヒントを<br>のぞいてみましょう</small></a>
  <div class="back">↺ 3、4で自信がついたら、再度1のテストから進んでみましょう</div>
 </div>
 
