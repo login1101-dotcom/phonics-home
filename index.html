@@ -405,7 +405,7 @@ const SCN=[
  async sec=>{dLit(-1);const q=x=>[...sec.querySelectorAll(x)],show=n=>q(`[data-s="${n}"]`).forEach(e=>e.classList.add('on')),cw=sec.querySelector('#chartwrap');
   q('.stg').forEach(e=>e.classList.remove('on'));q('.vbox').forEach(e=>e.classList.remove('on'));if(cw)cw.style.transform='';
   await wait(1200);show(2);q('.vbox').forEach(e=>e.classList.add('on'));await wait(3500);
-  show(4);if(cw){cw.style.transformOrigin='23% 16%';cw.style.transform='scale(1.45)'}await wait(2200);
+  show(4);q('.vbox').forEach((e,i)=>e.classList.toggle('on',i===0));if(cw){cw.style.transformOrigin='25% 16%';cw.style.transform='scale(2.6)'}await wait(2200);
   q('[data-s="2"],[data-s="4"]').forEach(e=>e.classList.remove('on'));show(5);const t=sec.querySelector('#dtri1');if(t&&!t.innerHTML)t.innerHTML=tri(vn('short a'),110,'m4');await wait(2000);
   show(6);await wait(1600);
   if(cw)cw.style.transform='';q('.vbox').forEach(e=>e.classList.remove('on'));show(2);show(4);show(7);await wait(2400)},
