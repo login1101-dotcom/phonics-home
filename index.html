@@ -385,7 +385,7 @@ const SAY=[1,2,3,4,5,6,0];/* 音声：/audio/top/N.mp3（ElevenLabs Aoi）。7�
 const HAS_TTS=true;
 function dSay(k){dHush();if(!D.voice||!SAY[k])return Promise.resolve();D.sp=new Promise(r=>{try{const a=new Audio('/audio/top/'+SAY[k]+'.mp3');D.au=a;a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}catch(e){r()}});return D.sp}
 function dHush(){if(D.au){D.au.pause();D.au=null}}
-function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声<span>：オン</span>':'音声<span>：オフ</span>';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
+function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声がオンです':'音声がオフです';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
 const wait=ms=>new Promise(r=>D.tm.push(setTimeout(r,ms)));
 const slEl=()=>$('#sls');
 function dCur(){let c=$('#dcur');if(!c){c=document.createElement('div');c.id='dcur';c.innerHTML='<svg viewBox="0 0 24 24" width="36" height="36"><path d="M5 2l14 11-6.5 1 3.8 7.4-2.8 1.4-3.8-7.5L5 20z" fill="#fff" stroke="#1c2a27" stroke-width="1.6" stroke-linejoin="round"/></svg>';$('.sw').appendChild(c)}return c}
