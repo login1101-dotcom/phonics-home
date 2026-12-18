@@ -143,7 +143,7 @@ h2.sm{margin:12px 0 6px}.loop .ln small{line-height:1.35}.loop .back{padding-top
 .legend .lead{font-weight:700;color:var(--ink);margin-right:8px}
 .sw{position:relative}
 .sls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:12px}.sls::-webkit-scrollbar{display:none}
-.sls{align-items:flex-start}.sls>.sl{flex:0 0 100%;scroll-snap-align:start;min-width:0}.sls>.sl:not(.hero){padding:14px 18px}.sls>.sl h2{margin-top:0}
+.sls{align-items:flex-start;overflow-y:hidden;transition:height .25s}.sls>.sl{flex:0 0 100%;scroll-snap-align:start;min-width:0}.sls>.sl:not(.hero){padding:14px 18px}.sls>.sl h2{margin-top:0}
 .swb{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g);font:800 28px/1 sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .swb.prv{left:-22px}.swb.nxt{right:-22px}.swb:disabled{opacity:0;pointer-events:none}
 @media(max-width:1060px){.swb.prv{left:4px}.swb.nxt{right:4px}}
@@ -209,7 +209,8 @@ function tri(v,w,showLabels,hi,txt){
 
 document.addEventListener('click',e=>{const sl=$('#sls');if(!sl)return;const b=e.target.closest('[data-sl],[data-sd]');if(!b)return;const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);const n=b.dataset.sd!=null?+b.dataset.sd:Math.max(0,Math.min(4,i+ +b.dataset.sl));sl.scrollTo({left:n*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 document.addEventListener('keydown',e=>{const sl=$('#sls');if(!sl||!sl.contains(document.activeElement)&&document.activeElement!==sl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w)+(e.key==='ArrowRight'?1:-1);sl.scrollTo({left:Math.max(0,Math.min(4,i))*w,behavior:'smooth'})}});
-document.addEventListener('scroll',e=>{const sl=e.target;if(!sl.id||sl.id!=='sls')return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12));document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('.swb.prv').disabled=i===0;$('.swb.nxt').disabled=i===4},true);
+const fitS=()=>{const sl=$('#sls');if(!sl)return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12)),c=sl.children[i];if(c)sl.style.height=c.offsetHeight+'px'};addEventListener('resize',fitS);addEventListener('load',fitS);
+document.addEventListener('scroll',e=>{const sl=e.target;if(!sl.id||sl.id!=='sls')return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12));clearTimeout(fitS.t);fitS.t=setTimeout(fitS,120);document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('.swb.prv').disabled=i===0;$('.swb.nxt').disabled=i===4},true);
 function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${h===k?'on':''}">${t}</a>`).join('')}
 
 const VIEWS={};
@@ -358,7 +359,7 @@ VIEWS.seisa=()=>`<h2 style="margin-top:0">精査判定（似た音）</h2>
 function render(){const h=(location.hash||'#top').slice(1);navDraw(h.startsWith('v-')?'hyou':h);
  const o=$('#sls'),si=o?Math.round(o.scrollLeft/(o.clientWidth+12)):0;
  app.innerHTML=h.startsWith('v-')?VIEWS.vowel(h.slice(2)):(VIEWS[h]||VIEWS.top)();
- const n=$('#sls');if(n&&si)n.scrollLeft=si*(n.clientWidth+12);
+ const n=$('#sls');if(n&&si)n.scrollLeft=si*(n.clientWidth+12);fitS();
 }
 app.addEventListener('click',e=>{const t=e.target;
  const ch=t.closest('#chs .ch');if(ch&&!ch.disabled){hAnswer(ch);return}
