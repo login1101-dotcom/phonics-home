@@ -261,8 +261,8 @@ VIEWS.top=()=>`
 <section class="card sl"><div class="si">${VIEWS.column()}</div></section>
 <section class="card sl"><div class="si">${VIEWS.youtube()}</div></section>
 </div>
-<div class="dcapline" id="dsub" aria-live="polite"></div>
 <div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div>
+<div class="dcapline" id="dsub" aria-live="polite"></div>
 </div>
 <h2 class="sm">進み方</h2>
 <div class="loop">
@@ -395,7 +395,7 @@ function dCur(){let c=$('#dcur');if(!c){c=document.createElement('div');c.id='dc
 async function dTap(el){if(!el)return;const s=$('.sw').getBoundingClientRect(),r=el.getBoundingClientRect(),c=dCur();c.style.opacity=1;c.style.transform=`translate(${r.left-s.left+r.width/2-4}px,${r.top-s.top+r.height/2-2}px)`;await wait(650);c.classList.add('tap');await wait(220);c.classList.remove('tap')}
 function dCap(sec,t){let c=sec.querySelector('.dcap');if(!t){c?.remove();return}if(!c){c=document.createElement('div');c.className='dcap';sec.appendChild(c)}c.textContent=t}
 function dPan(sec,h){let p=sec.querySelector('.dpan');if(h==null){p?.remove();return null}if(!p){p=document.createElement('div');p.className='dpan';sec.appendChild(p)}p.innerHTML=h;return p}
-async function dGo(k){const sl=slEl(),w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);if(i===k)return;sl.scrollTo({left:k*w,behavior:k===0?'auto':'smooth'});await wait(k===0?150:750)}
+async function dGo(k){const sl=slEl(),w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);document.querySelectorAll('#dots button').forEach((d,j)=>d.classList.toggle('on',j===k));if(i===k)return;sl.scrollTo({left:k*w,behavior:k===0?'auto':'smooth'});await wait(k===0?150:750)}
 const SAMPLE=(()=>{const r={},bad={'short u':0,'Schwa':2,'short oo':1,'er sound':2,'short i':0};V.forEach(v=>{r[v.id]={};for(const[f]of FACES)r[v.id][f]=v.n in bad?{ok:bad[v.n]+(f==='w'?1:0),all:4}:{ok:4,all:4}});return r})();
 const dQ=(v,i,opts)=>`<h2 style="margin:0 0 8px">段1 判定：記号 ⇄ 名称</h2><div class="hdir"><button class="on">記号 → 名称</button><button>名称 → 記号</button></div><div class="card q hq" style="background:#fff;color:#1c2a27"><div class="meta">${i+1} / 17　｜　この記号の名称は？</div><div class="bar"><i style="width:${i/17*100}%"></i></div><div class="big">/${esc(v.s)}/</div><button class="btn line" style="min-height:36px;padding:4px 16px">ヒント：音を聞く</button><div class="chs">${opts.map(o=>`<button class="ch" data-dm="${o===v?1:0}">${esc(o.n)}</button>`).join('')}<button class="ch idk">わからない</button></div></div>`;
 const vn=n=>V.find(x=>x.n===n);
