@@ -237,7 +237,7 @@ function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class=
 
 const VIEWS={};
 VIEWS.top=()=>`
-<h2 style="margin:0 0 6px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center">Top<span style="display:flex;align-items:center;gap:10px;justify-content:center"><div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div><span class="dctl" style="justify-self:end"><button class="dbtn" id="dvoice"></button><button class="dbtn" id="dbtn"></button></span></span></h2>
+<h2 style="margin:0 0 6px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center">Top<div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div><span class="dctl" style="justify-self:end"><button class="dbtn" id="dvoice"></button><button class="dbtn" id="dbtn"></button></span></h2>
 <div class="sw">
 <button class="swb prv" data-sl="-1" aria-label="前へ" disabled>‹</button><button class="swb nxt" data-sl="1" aria-label="次へ">›</button>
 <div class="sls" id="sls" tabindex="0" aria-label="7枚のスライド。左右に動かせます">
