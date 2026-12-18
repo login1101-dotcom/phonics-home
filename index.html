@@ -208,9 +208,9 @@ function tri(v,w,showLabels,hi,txt){
  ${['s','n','o','w'].map(f=>`<circle cx="${P[f][0]}" cy="${P[f][1]}" r="${r}" fill="${hi===f?'#3b6fd8':showLabels&&!mini?'var(--g)':c(f)}" stroke="var(--card)" stroke-width="3"/>`+lab(f)).join('')}
  </svg>`}
 
-document.addEventListener('click',e=>{const sl=$('#sls');if(!sl)return;const b=e.target.closest('[data-sl],[data-sd]');if(!b)return;const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);const n=b.dataset.sd!=null?+b.dataset.sd:Math.max(0,Math.min(2,i+ +b.dataset.sl));sl.scrollTo({left:n*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-document.addEventListener('keydown',e=>{const sl=$('#sls');if(!sl||!sl.contains(document.activeElement)&&document.activeElement!==sl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w)+(e.key==='ArrowRight'?1:-1);sl.scrollTo({left:Math.max(0,Math.min(2,i))*w,behavior:'smooth'})}});
-document.addEventListener('scroll',e=>{const sl=e.target;if(!sl.id||sl.id!=='sls')return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12));document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('.swb.prv').disabled=i===0;$('.swb.nxt').disabled=i===2},true);
+document.addEventListener('click',e=>{const sl=$('#sls');if(!sl)return;const b=e.target.closest('[data-sl],[data-sd]');if(!b)return;const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);const n=b.dataset.sd!=null?+b.dataset.sd:Math.max(0,Math.min(4,i+ +b.dataset.sl));sl.scrollTo({left:n*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.addEventListener('keydown',e=>{const sl=$('#sls');if(!sl||!sl.contains(document.activeElement)&&document.activeElement!==sl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w)+(e.key==='ArrowRight'?1:-1);sl.scrollTo({left:Math.max(0,Math.min(4,i))*w,behavior:'smooth'})}});
+document.addEventListener('scroll',e=>{const sl=e.target;if(!sl.id||sl.id!=='sls')return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12));document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('.swb.prv').disabled=i===0;$('.swb.nxt').disabled=i===4},true);
 function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${h===k?'on':''}">${t}</a>`).join('')}
 
 const VIEWS={};
@@ -218,7 +218,7 @@ VIEWS.top=()=>`
 <h2 style="margin:0 0 6px">4つの顔</h2>
 <div class="sw">
 <button class="swb prv" data-sl="-1" aria-label="前へ" disabled>‹</button><button class="swb nxt" data-sl="1" aria-label="次へ">›</button>
-<div class="sls" id="sls" tabindex="0" aria-label="3枚のスライド。左右に動かせます">
+<div class="sls" id="sls" tabindex="0" aria-label="5枚のスライド。左右に動かせます">
 <section class="card hero sl">
  <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="width:clamp(200px,calc(100vh - 342px),460px);max-width:100%;margin:0 auto;display:block"')}</div>
  <div style="text-align:center">
@@ -233,8 +233,10 @@ VIEWS.top=()=>`
 </section>
 <section class="card sl slx"><div><b>2枚目</b><p>ここに2枚目の画面が入ります（仮）</p></div></section>
 <section class="card sl slx"><div><b>3枚目</b><p>ここに3枚目の画面が入ります（仮）</p></div></section>
+<section class="card sl slx"><div><b>4枚目</b><p>ここに4枚目の画面が入ります（仮）</p></div></section>
+<section class="card sl slx"><div><b>5枚目</b><p>ここに5枚目の画面が入ります（仮）</p></div></section>
 </div>
-<div class="dots" id="dots"><button data-sd="0" class="on" aria-label="1枚目"></button><button data-sd="1" aria-label="2枚目"></button><button data-sd="2" aria-label="3枚目"></button></div>
+<div class="dots" id="dots"><button data-sd="0" class="on" aria-label="1枚目"></button><button data-sd="1" aria-label="2枚目"></button><button data-sd="2" aria-label="3枚目"></button><button data-sd="3" aria-label="4枚目"></button><button data-sd="4" aria-label="5枚目"></button></div>
 </div>
 <h2 class="sm">進み方</h2>
 <div class="loop">
@@ -249,7 +251,7 @@ VIEWS.top=()=>`
 
 VIEWS.news=()=>`<h2 style="margin-top:0">新着情報</h2>
 <ul class="news" style="margin:0;padding-left:18px">
- <li>2026.12.18　TOP：「4つの顔」を左右に動かせる3枚の画面にしました（2枚目・3枚目は準備中）</li>
+ <li>2026.12.18　TOP：「4つの顔」を左右に動かせる5枚の画面にしました（2枚目〜5枚目は準備中）</li>
  <li>2026.12.17　TOPを新しくしました：判定 → 判定表 → 練習 → ヒントの流れで、母音17個を身につけます</li>
  <li>2026.12.17　発音：クイズ・カルタを、すべてこのサイトの中で使えるようにしました（<a style="color:var(--g)" href="/hatsuon-kigo-ichiran#apps">アプリ一覧</a>）</li>
  <li>2026.12.04　文法：ingかtoを練習するに manage・fail を追加</li>
