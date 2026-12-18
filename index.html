@@ -141,6 +141,16 @@ h2.sm{margin:12px 0 6px}.loop .ln small{line-height:1.35}.loop .back{padding-top
 @media(min-width:601px){.rtt .rt{padding:2px 8px;font-size:14px}.rtt .rt span{font-size:13px}.rtt .vc{padding:2px}.rtt{row-gap:2px}}
 .loop .redb{background:var(--red);color:#fff;border-radius:20px;padding:2px 16px}
 .legend .lead{font-weight:700;color:var(--ink);margin-right:8px}
+.sw{position:relative}
+.sls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:12px}.sls::-webkit-scrollbar{display:none}
+.sls>.sl{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.slx{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--sub)}.slx b{font:800 26px "M PLUS Rounded 1c",sans-serif;color:var(--g)}
+.swb{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g);font:800 28px/1 sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.swb.prv{left:-22px}.swb.nxt{right:-22px}.swb:disabled{opacity:0;pointer-events:none}
+@media(max-width:1060px){.swb.prv{left:4px}.swb.nxt{right:4px}}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:4px}.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}.dots button.on::before{background:var(--g)}
+.sls:focus-visible,.swb:focus-visible,.dots button:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.sls{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -198,12 +208,18 @@ function tri(v,w,showLabels,hi,txt){
  ${['s','n','o','w'].map(f=>`<circle cx="${P[f][0]}" cy="${P[f][1]}" r="${r}" fill="${hi===f?'#3b6fd8':showLabels&&!mini?'var(--g)':c(f)}" stroke="var(--card)" stroke-width="3"/>`+lab(f)).join('')}
  </svg>`}
 
+document.addEventListener('click',e=>{const sl=$('#sls');if(!sl)return;const b=e.target.closest('[data-sl],[data-sd]');if(!b)return;const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);const n=b.dataset.sd!=null?+b.dataset.sd:Math.max(0,Math.min(2,i+ +b.dataset.sl));sl.scrollTo({left:n*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.addEventListener('keydown',e=>{const sl=$('#sls');if(!sl||!sl.contains(document.activeElement)&&document.activeElement!==sl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w)+(e.key==='ArrowRight'?1:-1);sl.scrollTo({left:Math.max(0,Math.min(2,i))*w,behavior:'smooth'})}});
+document.addEventListener('scroll',e=>{const sl=e.target;if(!sl.id||sl.id!=='sls')return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12));document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('.swb.prv').disabled=i===0;$('.swb.nxt').disabled=i===2},true);
 function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${h===k?'on':''}">${t}</a>`).join('')}
 
 const VIEWS={};
 VIEWS.top=()=>`
 <h2 style="margin:0 0 6px">4つの顔</h2>
-<section class="card hero">
+<div class="sw">
+<button class="swb prv" data-sl="-1" aria-label="前へ" disabled>‹</button><button class="swb nxt" data-sl="1" aria-label="次へ">›</button>
+<div class="sls" id="sls" tabindex="0" aria-label="3枚のスライド。左右に動かせます">
+<section class="card hero sl">
  <div>${tri({n:'short a',s:'æ',ex:['cat'],id:'_'},300,true).replace('<svg','<svg style="width:clamp(200px,calc(100vh - 342px),460px);max-width:100%;margin:0 auto;display:block"')}</div>
  <div style="text-align:center">
   <h3>1つの母音には、4つの顔がある</h3>
@@ -215,6 +231,11 @@ VIEWS.top=()=>`
   <p style="margin-top:2px"><a class="btn big" href="#hantei" style="line-height:1.25;flex-direction:column">判定する<br>（1分）</a></p>
  </div>
 </section>
+<section class="card sl slx"><div><b>2枚目</b><p>ここに2枚目の画面が入ります（仮）</p></div></section>
+<section class="card sl slx"><div><b>3枚目</b><p>ここに3枚目の画面が入ります（仮）</p></div></section>
+</div>
+<div class="dots" id="dots"><button data-sd="0" class="on" aria-label="1枚目"></button><button data-sd="1" aria-label="2枚目"></button><button data-sd="2" aria-label="3枚目"></button></div>
+</div>
 <h2 class="sm">進み方</h2>
 <div class="loop">
  <a class="ln" href="#hantei"><b><span class="no">1</span><span class="redb">判定する</span></b><small>17母音のテストです</small><span class="app">テスト結果が表に反映されます</span></a><span class="ar">→</span>
@@ -228,6 +249,7 @@ VIEWS.top=()=>`
 
 VIEWS.news=()=>`<h2 style="margin-top:0">新着情報</h2>
 <ul class="news" style="margin:0;padding-left:18px">
+ <li>2026.12.18　TOP：「4つの顔」を左右に動かせる3枚の画面にしました（2枚目・3枚目は準備中）</li>
  <li>2026.12.17　TOPを新しくしました：判定 → 判定表 → 練習 → ヒントの流れで、母音17個を身につけます</li>
  <li>2026.12.17　発音：クイズ・カルタを、すべてこのサイトの中で使えるようにしました（<a style="color:var(--g)" href="/hatsuon-kigo-ichiran#apps">アプリ一覧</a>）</li>
  <li>2026.12.04　文法：ingかtoを練習するに manage・fail を追加</li>
