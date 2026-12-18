@@ -169,8 +169,8 @@ circle.dhi{fill:#3b6fd8!important;transition:fill .2s}
 .loop .ln{transition:background .3s}.loop .ln.dlit{background:#cdebe6}.fc{transition:background .2s,color .2s}.fc.dfc{background:#3b6fd8;color:#fff}
 .dyt{position:relative}.dyt img{display:block;width:min(320px,70vw);height:auto;border-radius:8px}.dyt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e00;color:#fff;border-radius:12px;padding:6px 18px;font-size:22px}
 .col p{transition:background .3s}.col p.dmk{background:color-mix(in srgb,var(--mid) 30%,transparent);border-radius:4px}
-.dbtn{position:absolute;right:0;bottom:0;height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 13px "Noto Sans JP",sans-serif;cursor:pointer}.dbtn:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
-@media(max-width:600px){.dbtn span{display:none}.dcap{font-size:13px}}
+.dctl{position:absolute;right:0;bottom:0;display:flex;gap:6px}.dbtn.on{background:var(--g);color:#fff;border-color:var(--g)}.dbtn{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 13px "Noto Sans JP",sans-serif;cursor:pointer}.dbtn:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+@media(max-width:600px){.dbtn span{display:none}.sw .dots{justify-content:flex-start}.dcap{font-size:13px}}
 </style>
 </head>
 <body>
@@ -259,7 +259,7 @@ VIEWS.top=()=>`
 <section class="card sl"><div class="si">${VIEWS.column()}</div></section>
 <section class="card sl"><div class="si">${VIEWS.youtube()}</div></section>
 </div>
-<div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div><button class="dbtn" id="dbtn"></button>
+<div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div><span class="dctl"><button class="dbtn" id="dvoice"></button><button class="dbtn" id="dbtn"></button></span>
 </div>
 <h2 class="sm">進み方</h2>
 <div class="loop">
@@ -274,7 +274,7 @@ VIEWS.top=()=>`
 
 VIEWS.news=()=>`<h2 style="margin-top:0">新着情報</h2>
 <ul class="news" style="margin:0;padding-left:18px">
- <li>2026.12.18　TOP：判定・判定表・練習・ヒント・コラム・動画の使い方を、動画のように自動で見せるようにしました（さわると止まって、そのまま使えます）</li>
+ <li>2026.12.18　TOP：判定・判定表・練習・ヒント・コラム・動画の使い方を、動画のように自動で見せるようにしました（さわると止まって、そのまま使えます。音声の説明つき）</li>
  <li>2026.12.17　TOPを新しくしました：判定 → 判定表 → 練習 → ヒントの流れで、母音17個を身につけます</li>
  <li>2026.12.17　発音：クイズ・カルタを、すべてこのサイトの中で使えるようにしました（<a style="color:var(--g)" href="/hatsuon-kigo-ichiran#apps">アプリ一覧</a>）</li>
  <li>2026.12.04　文法：ingかtoを練習するに manage・fail を追加</li>
@@ -380,7 +380,11 @@ VIEWS.seisa=()=>`<h2 style="margin-top:0">精査判定（似た音）</h2>
 <p class="note">（準備中です）</p></div>`;
 
 /* 自動の実演（各枚5秒ほど。さわると止まる） */
-const D={on:!matchMedia('(prefers-reduced-motion:reduce)').matches,tk:0,tm:[]};
+const D={on:!matchMedia('(prefers-reduced-motion:reduce)').matches,tk:0,tm:[],voice:false,k:0};
+const SAY=['1つの母音には、記号、名称、音、例単語の、4つの顔があります。どれか1つから残りの3つが浮かべば、身についた状態です。','まずは判定。17問のテストで、今の自分がわかります。まちがえても大丈夫です。','結果は表に入ります。緑は覚えた母音、赤は苦手な母音です。','苦手な母音は、カルタで練習します。記号を見て名称を思い出し、めくって確かめます。','覚えにくい音は、記事でくわしく読めます。','コラム。使える英語に必要なのは、音読と多読です。','YouTubeの動画でも学べます。'];
+const HAS_TTS='speechSynthesis' in window;
+function dSay(k){if(!D.voice||!HAS_TTS)return Promise.resolve();try{speechSynthesis.cancel()}catch(e){}return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(SAY[k]);u.lang='ja-JP';u.rate=1.05;const jv=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(jv)u.voice=jv;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);D.tm.push(setTimeout(r,20000))}catch(e){r()}})}
+function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声<span>：オン</span>':'音声<span>：オフ</span>';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
 const wait=ms=>new Promise(r=>D.tm.push(setTimeout(r,ms)));
 const slEl=()=>$('#sls');
 function dCur(){let c=$('#dcur');if(!c){c=document.createElement('div');c.id='dcur';c.innerHTML='<svg viewBox="0 0 24 24" width="36" height="36"><path d="M5 2l14 11-6.5 1 3.8 7.4-2.8 1.4-3.8-7.5L5 20z" fill="#fff" stroke="#1c2a27" stroke-width="1.6" stroke-linejoin="round"/></svg>';$('.sw').appendChild(c)}return c}
@@ -416,11 +420,12 @@ const SCN=[
 ];
 function dFit(sec){const si=sec.querySelector('.si');si.style.zoom=1;const cs=getComputedStyle(sec),av=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,h=si.scrollHeight;si.style.zoom=h>av?Math.max(.3,av/h).toFixed(3):1}
 function dRestore(){const sl=slEl();if(!sl)return;sl.querySelectorAll('.dhi').forEach(c=>c.classList.remove('dhi'));document.querySelectorAll('.dlit,.dfc').forEach(x=>x.classList.remove('dlit','dfc'));sl.querySelectorAll('.dcap,.dpan').forEach(x=>x.remove());$('#dcur')?.remove();const R=[null,VIEWS.hantei,VIEWS.hyou,VIEWS.renshu,VIEWS.hint,VIEWS.column,VIEWS.youtube];[...sl.children].forEach((c,k)=>{if(R[k])c.querySelector('.si').innerHTML=R[k]()});fitS()}
-function dBtn(){const b=$('#dbtn');if(b){b.innerHTML=D.on?'⏸<span> 止める</span>':'▶<span> 自動で見る</span>';b.setAttribute('aria-label',D.on?'自動の実演を止める':'使い方を自動で見る')}}
+function dBtn(){dVBtn();const b=$('#dbtn');if(b){b.innerHTML=D.on?'⏸<span> 止める</span>':'▶<span> 自動で見る</span>';b.setAttribute('aria-label',D.on?'自動の実演を止める':'使い方を自動で見る')}}
 async function dRun(){D.tm.forEach(clearTimeout);D.tm=[];const tk=++D.tk;dBtn();if(!D.on||!slEl())return;await wait(900);
- for(let k=0;;k=(k+1)%SCN.length){if(tk!==D.tk||!slEl())return;await dGo(k);if(tk!==D.tk)return;const sec=slEl().children[k];await SCN[k](sec);if(tk!==D.tk)return;const c=$('#dcur');if(c)c.style.opacity=0}}
-function dStop(){if(!D.on)return;D.on=false;D.tk++;D.tm.forEach(clearTimeout);D.tm=[];dRestore();dBtn()}
-for(const ev of['pointerdown','wheel','keydown'])document.addEventListener(ev,e=>{if(D.on&&e.isTrusted&&e.target.closest&&e.target.closest('.sw')&&!e.target.closest('#dbtn'))dStop()},{capture:true,passive:true});
+ for(let k=0;;k=(k+1)%SCN.length){if(tk!==D.tk||!slEl())return;await dGo(k);if(tk!==D.tk)return;D.k=k;const sec=slEl().children[k];const sp=dSay(k);await SCN[k](sec);await sp;if(tk!==D.tk)return;const c=$('#dcur');if(c)c.style.opacity=0}}
+function dStop(){if(!D.on)return;D.on=false;D.tk++;try{speechSynthesis.cancel()}catch(e){}D.tm.forEach(clearTimeout);D.tm=[];dRestore();dBtn()}
+for(const ev of['pointerdown','wheel','keydown'])document.addEventListener(ev,e=>{if(D.on&&e.isTrusted&&e.target.closest&&e.target.closest('.sw')&&!e.target.closest('#dbtn,#dvoice'))dStop()},{capture:true,passive:true});
+document.addEventListener('click',e=>{if(!e.target.closest('#dvoice'))return;D.voice=!D.voice;dVBtn();if(D.voice){if(D.on)dSay(D.k)}else{try{speechSynthesis.cancel()}catch(e){}}});
 document.addEventListener('click',e=>{if(!e.target.closest('#dbtn'))return;if(D.on)dStop();else{D.on=true;dRestore();dRun()}});
 function render(){const h=(location.hash||'#top').slice(1);navDraw(h.startsWith('v-')?'hyou':h);
  const o=$('#sls'),si=o?Math.round(o.scrollLeft/(o.clientWidth+12)):0;
