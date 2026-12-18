@@ -406,7 +406,7 @@ const SCN=[
   q('.stg').forEach(e=>e.classList.remove('on'));q('.vbox').forEach(e=>e.classList.remove('on'));if(cw)cw.style.transform='';
   await wait(1200);show(2);q('.vbox').forEach(e=>e.classList.add('on'));await wait(3500);
   show(4);q('.vbox').forEach(e=>e.classList.remove('on'));if(cw)cw.style.opacity=0;await wait(2200);
-  q('[data-s="2"],[data-s="4"]').forEach(e=>e.classList.remove('on'));show(5);const t=sec.querySelector('#dtri1');if(t&&!t.innerHTML)t.innerHTML=tri(vn('short a'),110,'m4');await wait(2000);
+  q('[data-s="2"],[data-s="4"]').forEach(e=>{if(e.id!=='shortaup')e.classList.remove('on')});show(5);const t=sec.querySelector('#dtri1');if(t&&!t.innerHTML)t.innerHTML=tri(vn('short a'),110,'m4');await wait(2000);
   show(6);await wait(1600);
   if(cw){cw.style.transform='';cw.style.opacity=1}q('.vbox').forEach(e=>e.classList.remove('on'));show(2);show(4);show(7);await wait(2400)},
  async sec=>{dLit(0);const Q=(s,o,a)=>`<div class="dq">${s}</div><div class="dch">${o.map(x=>`<button class="ch" data-dm="${x===a?1:0}">${x}</button>`).join('')}</div><div class="dmsg"></div>`;
