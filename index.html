@@ -404,8 +404,7 @@ const dIn=async(els,ms)=>{els.forEach(x=>x.classList.add('dhid'));for(const x of
 const SCN=[
  async sec=>{dLit(-1);const q=x=>[...sec.querySelectorAll(x)],show=n=>q(`[data-s="${n}"]`).forEach(e=>e.classList.add('on')),cw=sec.querySelector('#chartwrap');
   q('.stg').forEach(e=>e.classList.remove('on'));q('.vbox').forEach(e=>e.classList.remove('on'));if(cw)cw.style.transform='';
-  await wait(1200);show(2);await wait(1500);
-  q('.vbox').forEach(e=>e.classList.add('on'));await wait(2000);
+  await wait(1200);show(2);q('.vbox').forEach(e=>e.classList.add('on'));await wait(3500);
   show(4);if(cw){cw.style.transformOrigin='23% 16%';cw.style.transform='scale(1.45)'}await wait(2200);
   q('[data-s="2"],[data-s="4"]').forEach(e=>e.classList.remove('on'));show(5);const t=sec.querySelector('#dtri1');if(t&&!t.innerHTML)t.innerHTML=tri(vn('short a'),110,'m4');await wait(2000);
   show(6);await wait(1600);
