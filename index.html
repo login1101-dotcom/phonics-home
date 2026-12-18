@@ -169,7 +169,7 @@ circle.dhi{fill:#3b6fd8!important;transition:fill .2s}
 .loop .ln{transition:background .3s}.loop .ln.dlit{background:#cdebe6}.fc{transition:background .2s,color .2s}.fc.dfc{background:#3b6fd8;color:#fff}
 .dyt{position:relative}.dyt img{display:block;width:min(320px,70vw);height:auto;border-radius:8px}.dyt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e00;color:#fff;border-radius:12px;padding:6px 18px;font-size:22px}
 .col p{transition:background .3s}.col p.dmk{background:color-mix(in srgb,var(--mid) 30%,transparent);border-radius:4px}
-.dctl{position:absolute;right:0;bottom:0;display:flex;gap:6px}.dbtn.on{background:var(--g);color:#fff;border-color:var(--g)}.dbtn{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 13px "Noto Sans JP",sans-serif;cursor:pointer}.dbtn:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.dctl{display:flex;gap:6px}.dbtn.on{background:var(--g);color:#fff;border-color:var(--g)}.dbtn{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 13px "Noto Sans JP",sans-serif;cursor:pointer}.dbtn:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
 @media(max-width:600px){.dbtn span{display:none}.sw .dots{justify-content:flex-start}.dcap{font-size:13px}}
 </style>
 </head>
@@ -237,7 +237,7 @@ function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class=
 
 const VIEWS={};
 VIEWS.top=()=>`
-<h2 style="margin:0 0 6px">4つの顔</h2>
+<h2 style="margin:0 0 6px;display:flex;justify-content:space-between;align-items:center">Top<span class="dctl"><button class="dbtn" id="dvoice"></button><button class="dbtn" id="dbtn"></button></span></h2>
 <div class="sw">
 <button class="swb prv" data-sl="-1" aria-label="前へ" disabled>‹</button><button class="swb nxt" data-sl="1" aria-label="次へ">›</button>
 <div class="sls" id="sls" tabindex="0" aria-label="7枚のスライド。左右に動かせます">
@@ -262,7 +262,7 @@ VIEWS.top=()=>`
 <section class="card sl"><div class="si">${VIEWS.youtube()}</div></section>
 </div>
 <div class="dcapline" id="dsub" aria-live="polite"></div>
-<div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div><span class="dctl"><button class="dbtn" id="dvoice"></button><button class="dbtn" id="dbtn"></button></span>
+<div class="dots" id="dots">${[1,2,3,4,5,6,7].map(n=>`<button data-sd="${n-1}" class="${n===1?'on':''}" aria-label="${n}枚目"></button>`).join('')}</div>
 </div>
 <h2 class="sm">進み方</h2>
 <div class="loop">
