@@ -297,7 +297,49 @@ VIEWS.top=()=>`
 </section>
 <section class="card sl"><div class="si">${VIEWS.hantei()}</div></section>
 <section class="card sl"><div class="si">${VIEWS.hyou()}</div></section>
-<section class="card sl"><div class="si">${VIEWS.renshu=()=>`<h2 style="margin-top:0">練習する</h2>
+<section class="card sl"><div class="si">${VIEWS.renshu()}</div></section>
+<section class="card sl"><div class="si">${VIEWS.hint()}</div></section>
+<section class="card sl"><div class="si">${VIEWS.column()}</div></section>
+<section class="card sl"><div class="si">${VIEWS.youtube()}</div></section>
+</div>
+<div class="dcapline" id="dsub" aria-live="polite"></div>
+</div>
+<h2 class="sm">進み方</h2>
+<div class="loop">
+ <a class="ln" href="#hantei"><b><span class="no">1</span><span class="redb">判定する</span></b><small>17母音のテストです</small><span class="app">テスト結果が表に反映されます</span></a><span class="ar">→</span>
+ <a class="ln" href="#hyou"><b><span class="no">2</span>表で苦手を見る</b><small>わからないところが<br>ひと目でわかります</small></a><span class="ar">→</span>
+ <a class="ln" href="#renshu"><b><span class="no">3</span>練習する</b><small>クイズで練習して<br>覚えましょう</small></a><span class="ar">→</span>
+ <a class="ln" href="#kiji"><b><span class="no">4</span>ヒントを読む</b><small>覚えやすくなるヒントを<br>のぞいてみましょう</small></a>
+</div>
+
+
+`;
+
+VIEWS.news=()=>`<h2 style="margin-top:0">新着情報</h2>
+<ul class="news" style="margin:0;padding-left:18px">
+ <li>2026.12.18　TOP：判定・判定表・練習・ヒント・コラム・動画の使い方を、動画のように自動で見せるようにしました（さわると止まって、そのまま使えます。音声の説明つき）</li>
+ <li>2026.12.17　TOPを新しくしました：判定 → 判定表 → 練習 → ヒントの流れで、母音17個を身につけます</li>
+ <li>2026.12.17　発音：クイズ・カルタを、すべてこのサイトの中で使えるようにしました（<a style="color:var(--g)" href="/hatsuon-kigo-ichiran#apps">アプリ一覧</a>）</li>
+ <li>2026.12.04　文法：ingかtoを練習するに manage・fail を追加</li>
+</ul>`;
+VIEWS.kiji=()=>`<h2 style="margin-top:0">記事</h2>
+<div class="hint">
+ <div><h4>発音記号の基本</h4><a href="https://55englishtools.com/ipa-oboekata" target="_blank" rel="noopener">IPA（国際音声記号）の覚え方</a><a href="https://55englishtools.com/jisho-hatsuon-kigo" target="_blank" rel="noopener">辞書の発音記号の読み方</a><a href="https://55englishtools.com/phonics-towa" target="_blank" rel="noopener">フォニックスとは</a><a href="https://55englishtools.com/katakana-eigo" target="_blank" rel="noopener">カタカナ英語が通じない理由</a></div>
+ <div><h4>母音</h4><a href="https://55englishtools.com/schwa" target="_blank" rel="noopener">シュワー（/ə/）とは</a><a href="https://55englishtools.com/eigo-no-a" target="_blank" rel="noopener">英語の「ア」は5種類</a><a href="https://55englishtools.com/i-ii-chigai" target="_blank" rel="noopener">sit と seat の違い</a><a href="https://55englishtools.com/nijuu-boin" target="_blank" rel="noopener">二重母音とは</a></div>
+ <div><h4>音のつながり</h4><a href="https://55englishtools.com/onsei-henka" target="_blank" rel="noopener">音声変化とは</a><a href="https://55englishtools.com/ed-hatsuon" target="_blank" rel="noopener">-ed の発音</a></div>
+</div>
+<p class="note">子音の記事：<a style="color:var(--g)" href="/th-hatsuon">th の発音</a> ／ <a style="color:var(--g)" href="/l-r-chigai">L と R の違い</a> ／ <a style="color:var(--g)" href="/b-v-f-h">B・V・F・H</a></p>`;
+VIEWS.youtube=()=>`<h2 style="margin-top:0">YouTube</h2>
+<div class="hint">
+ <div><h4>動画</h4><a href="https://www.youtube.com/watch?v=66nYixslqqU" target="_blank" rel="noopener">#1 このチャンネルについて</a><a href="https://www.youtube.com/watch?v=J6IfT6-Knqs" target="_blank" rel="noopener">#2 発音表の全体像について</a><a href="https://www.youtube.com/watch?v=hbQlEyC2mq8" target="_blank" rel="noopener">#3 アプリについて</a><a href="https://www.youtube.com/watch?v=UpaGvxpLOoA" target="_blank" rel="noopener">発音クイズアプリ1の紹介</a><a href="https://www.youtube.com/watch?v=oP-0fIqmDnE" target="_blank" rel="noopener">short o と long o、short oo と long oo</a></div>
+ <div><h4>ショート</h4><a href="https://www.youtube.com/shorts/-sluaajhPuk" target="_blank" rel="noopener">ややこしい母音の覚え方</a><a href="https://www.youtube.com/shorts/Ua0Qap2GKg8" target="_blank" rel="noopener">発音記号と名前を簡単に覚えるアプリ（short o と short oo）</a><a href="https://www.youtube.com/shorts/UmhQyMEUlE0" target="_blank" rel="noopener">発音記号を簡単に覚える（アプリまとめ）</a><a href="https://www.youtube.com/shorts/DkoRmyMa-Bo" target="_blank" rel="noopener">苦手な発音記号を覚えるアプリ</a><a href="https://www.youtube.com/shorts/bMa0shOGNes" target="_blank" rel="noopener">発音記号を覚えるアプリ1</a><a href="https://www.youtube.com/shorts/AexozQbKJjU" target="_blank" rel="noopener">発音記号を覚えるアプリ2</a><a href="https://www.youtube.com/shorts/cbrK2OWnrXo" target="_blank" rel="noopener">苦手母音クイズアプリ3の紹介</a><a href="https://www.youtube.com/shorts/DgFN5nNfco8" target="_blank" rel="noopener">かるたシリーズ1</a><a href="https://www.youtube.com/shorts/SWhY_w4xtHM" target="_blank" rel="noopener">カルタシリーズ第二弾</a><a href="https://www.youtube.com/shorts/gIIBe_8MaQw" target="_blank" rel="noopener">発音かるた上級編</a></div>
+</div>`;
+VIEWS.column=()=>`<h2 style="margin-top:0">コラム</h2>
+<div class="card col"><h3>使える英語を身につけるために</h3><p>必要なことは、音読と多読です。</p><p>１）音読する<br>中学レベルの短文を１０００回音読します。</p><p>２）多読する<br>100万語読みます（1冊1万語で100冊）。</p><p>これをすれば、使える英語が身につきます。</p><details><summary>続きを読む</summary><p>なぜか？</p><p>英語の単語と構文が身につくからです。</p><p>NHKのEnjoy Simple Englishの一例を見ましょう。</p><p>①Please put on your rain ponchos before the boat leaves.</p><p>・put on your rain ponchos<br>カッパを身につける</p><p>今から身につけるのは<br>wearではなくput onとわかる</p><p>・the boat leaves<br>船が出発する</p><p>船が出発するのはgoではなくleave<br>とわかる</p><p>②It’s making me nervous.</p><p>・It makes me nervous<br>それが私をナーバスにさせる</p><p>makeを使うと、Itがmeをnervousにする、とわかる</p><p>英語を身につけたい人がまず最初にすべき事は<br>関係代名詞や現在完了形の詳細を学ぶことではありません</p><p>それらはいずれ必要になりますが、いずれです</p><p>基本を知る<br>基本を使えるようにする</p><p>これがなにより重要です</p><p>あなたがほしい英語力の本質は<br>「基本」にすべてが詰まっています</p><p>基本とは</p><p>単語<br>文法（規則、語法、イディオム）<br>発音</p><p>です。</p><p>単語、文法は、多読と音読で身につきます。</p><p>しかし、発音は身につきません。</p><p>それどころか、発音を知らずに音読はできないし、<br>できたとしても苦労するし間違った英語が身についてしまいます。</p><p>避けて通りがちな発音の勉強は、実は、英語学習の中で最も簡単にできます。さっとやってさっと終わらせる事のできる唯一の英語学習分野です。</p><p>すべきことは、<br>「音を分類できるようにする」という事です。</p><p>分類するとは、</p><p>catのaとappleのaが同じ音だとわかることです。<br>あるいは、<br>catのaとcarのaは違う音だとわかることです。</p><p>catのaは<br>short a（ショートエー）<br>/æ/</p><p>carのaは<br>ar sound（エーアールサウンド）<br>/ɑːr/</p><p>です。</p><p>まず音を分類できるようになる。<br>そのためには、発音記号、発音記号の名称、発音の３つを紐づけて覚える必要があります。</p><p>それが発音を学ぶということで、逆に言えばそれだけでいいのです。一見難しそうに思えるかもしれません。それを簡単にしたのがこのサイトです。なぜ簡単かを説明し、覚え方を解説し、覚えるためのアプリをつくりました。読んで実行するだけです。</p><p>その後は、実践で学びます。</p><p>自分の耳で聞き、口（と喉）で言う。</p><p>それが、音読ですべき事ですが、発音を学んでいないとできないことです。</p><p>発音を学んでいない＝音を分類できない</p><p>この状態で音読は本来できないし、<br>できたとしてもおかしな英語になります。</p><p>おかしな英語になれば、<br>自分の英語は伝わらないし、相手の英語も聞き取れません。</p><p>私は、この事に気がつくまで非常に長い年月がかかりました。</p><p>私にこれを気づかせてくれたのは、とあるYouTubeチャンネルでした（それについてはいずれお話しします）。</p><p>そのチャンネルはもうなくなりましたが、多くの英語学習者の救いになると思い、<br>発音記号を覚えるためのサイトとYouTubeチャンネルを立ち上げた次第です。</p><p>フォニックスの名称と発音記号を組み合わせると、<br>実にわかりやすく発音記号を覚える事ができて、すぐに音を分類できるようになります。</p><p>そのための解説を、このサイトの解説ページとYouTubeにアップしました。</p><p>また、テスト形式で覚えた方が楽で早くて楽しいので、<br>カルタ形式のアプリをつくりました。</p><p>発音記号を見てその発音記号の名称を答える<br>発音記号の名称を見てその発音記号を答える</p><p>これで、記号と名称を覚えられます</p><p>実際やってみるとわかりますが、めちゃくちゃ単純で簡単です</p><p>次に、</p><p>発音記号の音を聞いて、発音記号の名称を答える<br>発音記号の音を聞いて、発音記号を答える</p><p>これで、<br>発音記号、名称、音<br>をリンクさせて覚えることができます</p><p>次は、実際の英単語を見て<br>発音記号を答えます</p><p>これで<br>単語の中に含まれる英語の音を<br>自分で分類できるようになったかがわかります</p><p>早い人なら１週間もかかりません<br>遅くとも２週間でできます</p><p>まず発音記号を身につけましょう</p><p>そこから<br>音読と多読です</p><p>できるだけ早くこのサイトを卒業してください<br>発音記号を確認したくなったら<br>また戻ってきてください</p><p>ここは<br>英語学習の出発点であり港です</p><p>みなさまの航海の無事をお祈りしております</p></details></div>`;
+VIEWS.bunpo=()=>`<h2 style="margin-top:0">文法</h2>
+<div class="card"><b>ingかtoを練習する（動名詞と不定詞）</b><br><span class="note">enjoy ing・want to のように、後ろに ing だけ・to だけが来る動詞を4択で練習します。</span><br><a style="color:var(--g);font-weight:700" href="/ing-to-drill">判別クイズに進む →</a>　<a style="color:var(--g);font-weight:700" href="/grammar-guide#guide">見分け方の記事へ →</a></div>`;
+VIEWS.hint=VIEWS.kiji;
+VIEWS.renshu=()=>`<h2 style="margin-top:0">練習する</h2>
 <div class="prac" style="grid-template-columns:repeat(2,1fr);width:66.66%"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">/æ/</span><span class="ar">→</span><span class="q">short a</span></span><small>記号を見て、名前を選ぶ</small></a><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">short a</span><span class="ar">→</span><span class="q">/æ/</span></span><small>名前を見て、記号を選ぶ</small></a></div>
 <div class="prac" style="grid-template-columns:repeat(2,1fr);width:66.66%"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">cat</span><span class="ar">→</span><span class="q">short a</span></span><small>例単語→名前</small></a><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">cat</span><span class="ar">→</span><span class="q">/æ/</span></span><small>例単語→記号</small></a></div>
 <div class="prac" style="grid-template-columns:repeat(2,1fr);width:66.66%"><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">♪</span><span class="ar">→</span><span class="q">short a</span></span><small>例単語音→名称</small></a><a class="ctr" href="/apps/karuta/cards_ipa-vs-name"><span class="pv"><span class="q">♪</span><span class="ar">→</span><span class="q">/æ/ short a</span></span><small>例単語音→記号名称</small></a></div>
