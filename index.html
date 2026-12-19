@@ -407,7 +407,7 @@ const HAS_TTS=true;
 /* 字幕：[出す秒, 文]。音声を聞き取った時間に合わせてある。最後の数字は終わりの秒 */
 const CAP=[
  [[0,'英語の母音は、17個あります。'],[2.8,'このサイトでは、発音記号の名前、記号そのもの、音、その音が入っている代表的な単語を、1週間で覚えることができます。'],12.4],
- [[0,'まずは、1分間の判定テストです。'],[3.3,'今、自分がわかっていない母音は何かがわかります。'],7.6],
+ [[0,'まず最初は、今どれがわからないのか、判定テストで確認しましょう。'],5.1],
  [[0,'テストの結果は、判定表にまとめられます。'],[4.1,'覚えるごとに、色は赤から青へ近づきます。'],8.4],
  [[0,'苦手な母音は、カルタで練習できます。'],[4.1,'このサイトの最大の特徴です。'],[7.8,'記号を見て記号の名前を、あるいは記号の名称から記号を当てるクイズです。'],14.8],
  [[0,'覚えにくい音って、ありますよね。'],[3.3,'覚えやすいヒントを、記事や動画でご用意しました。'],[7.9,'ぜひご活用ください。'],10.2],
@@ -419,7 +419,7 @@ const capAt=(k,s)=>{let t='';for(const c of CAP[k])if(Array.isArray(c)&&c[0]<=s)
 /* 字幕の時計（秒）。終わったら大きな数 */
 const at=async s=>{while(D.clk()<s)await wait(60)};
 function dSay(k){dHush();return D.sp=new Promise(done=>{let fin=false;const r=()=>{fin=true;done()},t0=performance.now();D.rs=r;D.clk=()=>fin?1e9:(performance.now()-t0)/650;const id=D.ci=(D.ci||0)+1,end=CAP[k].at(-1);dSub(capAt(k,0));
- if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3?v=2');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
+ if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3?v=3');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
  else{for(const c of CAP[k])if(Array.isArray(c))D.tm.push(setTimeout(()=>{if(D.ci===id)dSub(c[1])},c[0]*650));D.tm.push(setTimeout(r,end*650))}})}
 function dHush(){D.ci=(D.ci||0)+1;if(D.au){D.au.pause();D.au=null}D.rs?.()}
 function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声がオンです':'音声がオフです';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
