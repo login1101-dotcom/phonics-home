@@ -453,7 +453,7 @@ const capAt=(k,s)=>{let t='';for(const c of CAP[k])if(Array.isArray(c)&&c[0]<=s)
 /* 字幕の時計（秒）。終わったら大きな数 */
 const at=async s=>{while(D.clk()<s)await wait(60)};
 function dSay(k){dHush();return D.sp=new Promise(done=>{let fin=false;const r=()=>{fin=true;done()},t0=performance.now();D.rs=r;D.clk=()=>fin?1e9:(performance.now()-t0)/650;const id=D.ci=(D.ci||0)+1,end=CAP[k].at(-1);dSub(capAt(k,0));
- if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3?v=4');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
+ if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3?v=5');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
  else{for(const c of CAP[k])if(Array.isArray(c))D.tm.push(setTimeout(()=>{if(D.ci===id)dSub(c[1])},c[0]*650));D.tm.push(setTimeout(r,end*650))}})}
 function dHush(){D.ci=(D.ci||0)+1;if(D.au){D.au.pause();D.au=null}D.rs?.()}
 function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声がオンです':'音声がオフです';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
@@ -489,7 +489,7 @@ const SCN=[
   const b=sec.querySelector('.dpan .dbd')||dShow(sec,1,'判定する','段1 判定：記号 ⇄ 名前',Q('short oo',0,['short oo','long i','short e','or sound']));await wait(1000);
   let ok=b.querySelector('[data-dm="1"]');await dTap(ok);ok.classList.add('ok');b.querySelector('.dmsg').innerHTML='<span class="dg">○ 正解</span>';await wait(1000);
   b.innerHTML=Q('short u',1,['short o','short u','Schwa','short a']);dFitB(b);await wait(800);
-  const ng=b.querySelector('[data-dm="0"]');await dTap(ng);ng.classList.add('ng');b.querySelector('[data-dm="1"]').classList.add('ok');b.querySelector('.dmsg').innerHTML='<span class="dr">× まちがい</span>';await wait(1300);dCur().style.opacity=0;
+  const ng=b.querySelector('[data-dm="0"]');await dTap(ng);ng.classList.add('ng');b.querySelector('[data-dm="1"]').classList.add('ok');b.querySelector('.dmsg').innerHTML='<span class="dr">× まちがい</span>';await wait(1000);b.innerHTML=Q('Schwa',2,['short a','Schwa','short u','er sound']);dFitB(b);await wait(800);await dTap(b.querySelector('.idk'));b.querySelector('.dmsg').innerHTML='<span class="dy">△ わからない</span>';await wait(1000);dCur().style.opacity=0;
   const demoDone=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));
   const demoMsg=`<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div><div style="font-size:21px;font-weight:800;line-height:1.7"><span class="dg">○ 正解 14</span><br><span class="dr">× まちがい 2</span><br><span class="dy">△ わからない 1</span></div><div class="note" style="color:var(--ink)">この結果が、次の「表」に入ります</div>`;
   b.innerHTML=`<div class="dq1">${resTbl(demoDone,demoMsg)}</div>`;dFitB(b);await wait(2400)},
