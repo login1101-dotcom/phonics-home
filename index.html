@@ -421,7 +421,8 @@ const dShow=(sec,no,t,sub,body)=>dPan(sec,`<div class="dhd">${no?`<span class="d
 const dIn=async(els,ms)=>{els.forEach(x=>x.classList.add('dhid'));for(const x of els){await wait(ms);x.classList.remove('dhid')}};
 const SCN=[
  async sec=>{dLit(-1);const q=x=>[...sec.querySelectorAll(x)],show=n=>q(`[data-s="${n}"]`).forEach(e=>e.classList.add('on')),cw=sec.querySelector('#chartwrap');
-  q('.stg').forEach(e=>e.classList.remove('on'));q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.remove('dim');const off=()=>{q('.abox.on').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));q('.dhi').forEach(e=>e.classList.remove('dhi'))};off();dTri1();
+  q('.stg').forEach(e=>e.classList.toggle('on',e.id!=='shortaup'));q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.remove('dim');const off=()=>{q('.abox.on').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));q('.dhi').forEach(e=>e.classList.remove('dhi'))};off();dTri1();
+  await at(1.1);q('.stg').forEach(e=>e.classList.remove('on'));/* 最初は全部に色。「17個あります」と同時にほかをグレーに */
   show(2);q('.vbox').forEach(e=>e.classList.add('on'));await at(2.9);
   show(4);q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.add('dim');
   const tr=sec.querySelector('#dtri1');tr?.classList.add('on');
@@ -462,7 +463,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]')
 function render(){const h=(location.hash||'#top').slice(1);navDraw(h.startsWith('v-')?'hyou':h);
  const o=$('#sls'),si=o?Math.round(o.scrollLeft/(o.clientWidth+12)):0;
  app.innerHTML=h.startsWith('v-')?VIEWS.vowel(h.slice(2)):(VIEWS[h]||VIEWS.top)();
- const n=$('#sls');if(n&&si)n.scrollLeft=si*(n.clientWidth+12);fitS();if(n){if(!D.on)dRestore();dRun()}
+ const n=$('#sls');if(n&&si)n.scrollLeft=si*(n.clientWidth+12);fitS();if(n){dRestore();dRun()}
 }
 app.addEventListener('click',e=>{const t=e.target;
  const ch=t.closest('#chs .ch');if(ch&&!ch.disabled){hAnswer(ch);return}
