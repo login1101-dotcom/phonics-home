@@ -185,6 +185,8 @@ circle.dhi{fill:#3b6fd8!important;transition:fill .2s}
 @media(max-width:600px){.btw .bt{font-size:11px;letter-spacing:0}.btg{grid-template-columns:2em repeat(3,minmax(0,1fr))}.bt .ve{white-space:normal;padding:.1em .2em}.bt .ve span{padding-left:0}}
 #shortaup{box-sizing:border-box;width:264px;z-index:3;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #d64545;border-radius:10px;background:#fffbe0;color:#1c1c1c;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;font:400 27px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
 #shortaup .abox{border:2px solid transparent;border-radius:7px;padding:1px 6px;transition:border-color .2s}#shortaup .abox.on{border-color:#d64545}#shortaup .t{color:#00a9b0;font-weight:700}#shortaup .snd{opacity:0;transition:opacity .2s,border-color .2s}#shortaup .snd.on{opacity:1}
+@media(min-width:601px){.hero .fcs{font-size:13px;letter-spacing:-.01em}.hero .fc{padding:2px 5px}}
+@media(min-width:601px) and (min-height:901px){.hero .fcs{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -262,7 +264,7 @@ VIEWS.top=()=>`
  <div style="text-align:center;position:relative;z-index:2">
   <h3 class="stg" data-s="2">英語の母音は17個あります</h3>
   <p class="stg" data-s="4">1つの母音には、4つの顔があります。</p>
-  <p class="fcs stg" data-s="4"><span class="fc"><b>記号</b>（æ）</span><span class="fc"><b>名称</b>（short a）</span><span class="fc"><b>音</b>（♪）</span><span class="fc"><b>例単語</b>（cat）</span></p>
+  <p class="fcs stg" data-s="4"><span class="fc"><b>記号の名前</b>（short a）</span><span class="fc"><b>記号</b>（æ）</span><span class="fc"><b>音</b>（♪）</span><span class="fc"><b>例単語</b>（cat）</span></p>
   <p class="stg" data-s="5">どれか1つから、残りの3つがすぐ浮かぶ。<br>それが「身についた」状態です。</p>${SHOW_TRI1?'<div class="stg" data-s="5" id="dtri1"></div>':''}
   <p class="stg" data-s="6">聞いてわかれば、聞き取れて言える。<br>見てわかれば、音読できる。</p>
   <h3 class="h3b stg" data-s="7">このサイトで練習すれば<br>どなたでも１週間以内に覚えられます。</h3>
@@ -440,7 +442,7 @@ const SCN=[
   show(2);q('.vbox').forEach(e=>e.classList.add('on'));await at(2.9);
   show(4);q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.add('dim');
   const tr=sec.querySelector('#dtri1');tr?.classList.add('on');
-  for(const[i,s]of[5.2,6.5,7.4,8.1].entries()){await at(s);q('.abox')[i].classList.add('on');q('.fc')[i].classList.add('fcr');tr?.querySelectorAll('circle')[i].classList.add('dhi')}
+  for(const[i,s]of[5.2,6.5,7.4,8.1].entries()){await at(s);q('.abox')[i].classList.add('on');q('.fc')[[1,0,2,3][i]].classList.add('fcr')/* 声は記号→名称の順 */;tr?.querySelectorAll('circle')[i].classList.add('dhi')}
   await at(10.4);await wait(500);
   q('[data-s="2"],[data-s="4"]').forEach(e=>{if(e.id!=='shortaup')e.classList.remove('on')});show(5);await wait(2000);
   show(6);await wait(1600);
