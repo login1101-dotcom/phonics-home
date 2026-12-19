@@ -450,7 +450,7 @@ const SCN=[
   await at(10.1);show(6);await at(12.6);
   for(const n of[2,4,6])q(`[data-s="${n}"]`).forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));show(7);/* 「まず最初は〜」で文とボタンだけ色 */
   await at(12.7);blk(true);await at(17.6);
-  cw?.classList.remove('dim');q('.vbox,.abox').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));show(2);show(4);show(6);sec.querySelector('#shortaup')?.classList.remove('on');show(7);await wait(2400);blk(false)},
+  cw?.classList.remove('dim');q('.vbox,.abox').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));show(2);show(4);show(6);sec.querySelector('#shortaup')?.classList.remove('on');show(7);blk(false)},/* 言い終わったらすぐ2枚目へ */
  async sec=>{dLit(0);const Q=(s,o,a)=>`<div class="dq">${s}</div><div class="dch">${o.map(x=>`<button class="ch" data-dm="${x===a?1:0}">${x}</button>`).join('')}</div><div class="dmsg"></div>`;
   const b=dShow(sec,1,'判定する','17問のテストで、今の自分がわかる',Q('/æ/',['short a','long a','Schwa','short u'],'short a'));await wait(1000);
   let ok=b.querySelector('[data-dm="1"]');await dTap(ok);ok.classList.add('ok');b.querySelector('.dmsg').innerHTML='<span class="dg">○ 正解</span>';await wait(1000);
