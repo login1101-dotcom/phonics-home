@@ -210,7 +210,7 @@ const rc=(id,f)=>((st.rec[id]||={})[f]||={ok:0,all:0});
 const add=(id,f,ok)=>{const r=rc(id,f);r.all++;if(ok)r.ok++};
 const pct=(id,f)=>{const r=st.rec[id]?.[f];return r&&r.all?Math.round(r.ok*100/r.all):null};
 const col=(id,f)=>{const r=st.rec[id]?.[f];if(!r||!r.all)return'#9aa0a6';const p=r.ok/r.all;if(r.all>=4&&p>=.75)return'var(--ok)';return p>=.5?'var(--mid)':'var(--red)'};
-const AU='/apps/ipa-sound-quiz/assets/audio/';const WD=new Set('camp bath fan fate they great car art mark about support pencil let get egg fee she believe bird term hurt fit income it eye iron idea hot not lock book should put note no slow too loose through house out count boy joy join for sort storm but fun'.split(' '));
+const AU='/apps/ipa-sound-quiz/assets/audio/';const WD=new Set('camp bath cat fate they great car art mark about support pencil let get egg fee she believe bird term hurt fit income it eye iron idea hot not lock book should put note no slow too loose through house out count boy joy join for sort storm but fun'.split(' '));
 let AQ=[],AE=null;const stopA=()=>{AQ=[];if(AE){AE.pause();AE=null}try{speechSynthesis.cancel()}catch(e){}};
 const playQ=()=>{const u=AQ.shift();if(!u)return;if(u.startsWith('tts:')){try{const x=new SpeechSynthesisUtterance(u.slice(4));x.lang='en-US';x.rate=.85;x.onend=()=>setTimeout(playQ,250);speechSynthesis.speak(x)}catch(e){}return}AE=new Audio(u);AE.onended=()=>setTimeout(playQ,250);AE.play().catch(()=>{})};
 const tts=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
