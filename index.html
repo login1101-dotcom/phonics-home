@@ -405,7 +405,7 @@ const SAY=[1,2,3,4,5,6,0];/* 音声：/audio/top/N.mp3（ElevenLabs Aoi）。7�
 const HAS_TTS=true;
 /* 字幕：[出す秒, 文]。音声を聞き取った時間に合わせてある。最後の数字は終わりの秒 */
 const CAP=[
- [[0,'英語の母音は17個あります。'],[2.9,'このサイトでは、1週間で'],[5.1,'記号、名称、音、例単語を覚えることができます。'],10.5],
+ [[0,'英語の母音は、17個あります。'],[2.8,'このサイトでは、'],[3.9,'発音記号の名前、記号そのもの、音、'],[7.55,'その音が入っている代表的な単語を、'],[10.1,'1週間で覚えることができます。'],12.4],
  [[0,'まずは、1分間の判定テストです。'],[3.3,'今、自分がわかっていない母音は何かがわかります。'],7.6],
  [[0,'テストの結果は、判定表にまとめられます。'],[4.1,'覚えるごとに、色は赤から青へ近づきます。'],8.4],
  [[0,'苦手な母音は、カルタで練習できます。'],[4.1,'このサイトの最大の特徴です。'],[7.8,'記号を見て記号の名前を、'],[10.1,'あるいは記号の名称から記号を当てるクイズです。'],14.8],
@@ -418,7 +418,7 @@ const capAt=(k,s)=>{let t='';for(const c of CAP[k])if(Array.isArray(c)&&c[0]<=s)
 /* 字幕の時計（秒）。終わったら大きな数 */
 const at=async s=>{while(D.clk()<s)await wait(60)};
 function dSay(k){dHush();return D.sp=new Promise(done=>{let fin=false;const r=()=>{fin=true;done()},t0=performance.now();D.rs=r;D.clk=()=>fin?1e9:(performance.now()-t0)/650;const id=D.ci=(D.ci||0)+1,end=CAP[k].at(-1);dSub(capAt(k,0));
- if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
+ if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3?v=2');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
  else{for(const c of CAP[k])if(Array.isArray(c))D.tm.push(setTimeout(()=>{if(D.ci===id)dSub(c[1])},c[0]*650));D.tm.push(setTimeout(r,end*650))}})}
 function dHush(){D.ci=(D.ci||0)+1;if(D.au){D.au.pause();D.au=null}D.rs?.()}
 function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声がオンです':'音声がオフです';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
@@ -438,12 +438,12 @@ const dIn=async(els,ms)=>{els.forEach(x=>x.classList.add('dhid'));for(const x of
 const SCN=[
  async sec=>{dLit(-1);const q=x=>[...sec.querySelectorAll(x)],show=n=>q(`[data-s="${n}"]`).forEach(e=>e.classList.add('on')),cw=sec.querySelector('#chartwrap');
   q('.stg').forEach(e=>e.classList.toggle('on',e.id!=='shortaup'));q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.remove('dim');const off=()=>{q('.abox.on').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));q('.dhi').forEach(e=>e.classList.remove('dhi'))};off();dTri1();
-  await at(1.1);q('.stg').forEach(e=>e.classList.remove('on'));/* 最初は全部に色。「17個あります」と同時にほかをグレーに */
+  await at(1);q('.stg').forEach(e=>e.classList.remove('on'));/* 最初は全部に色。「17個あります」と同時にほかをグレーに */
   show(2);q('.vbox').forEach(e=>e.classList.add('on'));await at(2.9);
   show(4);q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.add('dim');
   const tr=sec.querySelector('#dtri1');tr?.classList.add('on');
-  for(const[i,s]of[5.2,6.5,7.4,8.1].entries()){await at(s);q('.abox')[i].classList.add('on');q('.fc')[[1,0,2,3][i]].classList.add('fcr')/* 声は記号→名称の順 */;tr?.querySelectorAll('circle')[i].classList.add('dhi')}
-  await at(10.4);await wait(500);
+  for(const[i,s]of[[1,3.95],[0,5.7],[2,7.05],[3,7.6]]){await at(s);q('.abox')[i].classList.add('on');q('.fc')[[1,0,2,3][i]].classList.add('fcr')/* i：0=記号 1=名前 2=音 3=単語。右の文は名前が先 */;tr?.querySelectorAll('circle')[i].classList.add('dhi')}
+  await at(12.2);await wait(500);
   q('[data-s="2"],[data-s="4"]').forEach(e=>{if(e.id!=='shortaup')e.classList.remove('on')});show(5);await wait(2000);
   show(6);await wait(1600);
   cw?.classList.remove('dim');q('.vbox,.abox').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));show(2);show(4);sec.querySelector('#shortaup')?.classList.remove('on');show(7);await wait(2400)},
