@@ -493,25 +493,23 @@ const SCN=[
   const demoDone=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));
   const demoMsg=`<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div><div style="font-size:21px;font-weight:800;line-height:1.7"><span class="dg">○ 正解 14</span><br><span class="dr">× まちがい 2</span><br><span class="dy">△ わからない 1</span></div><div class="note" style="color:var(--ink)">この結果が、次の「表」に入ります</div>`;
   b.innerHTML=`<div class="dq1">${resTbl(demoDone,demoMsg)}</div>`;dFitB(b);await wait(2400)},
- async sec=>{dLit(1);const draw=(n,ok,m)=>{const keep=st,v=vn(n),q={};if(ok!=null)FACES.forEach(([f])=>q[f]={ok,all:4});st={rec:{[v.id]:q},runs:0};const s=tri(v,m?120:90,m);st=keep;return s};
-  const O={O:[['short o','short oo'],['long o','long oo','ow sound','oi sound','or sound'],[]]};
-  const b=dShow(sec,2,'表で苦手を見る','17個の母音のうち、どれが苦手かひと目でわかる',`<div class="d3"><div class="d3t"><div></div><div class="d3h">短母音</div><div class="d3h">二重母音</div><div class="d3h">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="d3l">${L}</div>`+(O[L]||cs).map(c=>`<div class="d3c">${c.map(n=>`<div class="d3i" data-n="${n}"><span class="d3v">${draw(n)}</span><b>${n}<br>/${esc(vn(n).s)}/</b></div>`).join('')}</div>`).join('')).join('')}</div><div class="d3g"><span class="dtt">${draw('short a',4,'m4')}</span><b class="dg">青 ＝ 覚えた</b><b class="dy">黄 ＝ あと少し</b><b class="dr">赤 ＝ 苦手</b></div></div>`);
-  const it=[...b.querySelectorAll('.d3i')],set=(x,ok)=>x.querySelector('.d3v').innerHTML=draw(x.dataset.n,ok),bad=it.filter(x=>x.dataset.n in DBAD);
-  for(let i=0;i<it.length;i++){await at(.6+i*.15);set(it[i],DBAD[it[i].dataset.n]??4)}
-  await at(3.2);bad.forEach(x=>x.classList.add('mk'));/* 苦手な3つを枠で示す */
-  await at(5);bad.forEach(x=>set(x,DBAD[x.dataset.n]?4:2));await at(6.6);bad.forEach(x=>set(x,4));await at(8.4)},
+ async sec=>{dLit(1);const demoDone=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));const demoMsg=`<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div><div style="font-size:21px;font-weight:800;line-height:1.7"><span class="dg">○ 正解 14</span><br><span class="dr">× まちがい 2</span><br><span class="dy">△ わからない 1</span></div>`;const b=dShow(sec,2,'まとめの表','テストの結果は、まとめの表で確認できます',`<div class="dq1">${resTbl(demoDone,demoMsg)}</div>`);dFitB(b);await at(3.6)},
  async sec=>{dLit(2);const kc=(a,z)=>`<div class="kc"><div class="ki"><div class="kf">${a}</div><div class="kb">${z}</div></div></div>`,ns=['short a','short u','Schwa'].map(vn);
   const b=dShow(sec,3,'練習する','カルタ ＝ カードをめくって答えを確かめるクイズ',`<div class="d4m">このサイトの最大の特徴　<span>めくって、すぐ答えがわかる</span></div><div class="d4"><div class="d4c"><b>記号 → 名前</b>${ns.map(v=>kc('/'+esc(v.s)+'/',esc(v.n))).join('')}</div><div class="d4c"><b>名前 → 記号</b>${ns.map(v=>kc(esc(v.n),'/'+esc(v.s)+'/')).join('')}</div></div>`);
   const m=b.querySelector('.d4m'),[x,y]=b.querySelectorAll('.d4c'),k=c=>c.querySelectorAll('.kc'),flip=async e=>{await dTap(e);e.classList.add('fl')};m.classList.add('dhid');
   await at(1.4);await flip(k(x)[0]);await at(4.1);m.classList.remove('dhid');
   await at(7.8);y.classList.add('dhid');await flip(k(x)[1]);await at(9.6);await flip(k(x)[2]);
   await at(11);y.classList.remove('dhid');x.classList.add('dhid');for(const[i,s]of[[0,11],[1,12.4],[2,13.6]]){await at(s);await flip(k(y)[i])}x.classList.remove('dhid');await wait(500)},/* 声「名前を」で左、「名称から記号を」で右 */
+ async sec=>{dLit(3);const draw=(n,ok,m)=>{const keep=st,v=vn(n),q={};if(ok!=null)FACES.forEach(([f])=>q[f]={ok,all:4});st={rec:{[v.id]:q},runs:0};const s=tri(v,m?120:90,m);st=keep;return s};
+  const O={O:[['short o','short oo'],['long o','long oo','ow sound','oi sound','or sound'],[]]};
+  const b=dShow(sec,2,'表で苦手を見る','17個の母音のうち、どれが苦手かひと目でわかる',`<div class="d3"><div class="d3t"><div></div><div class="d3h">短母音</div><div class="d3h">二重母音</div><div class="d3h">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="d3l">${L}</div>`+(O[L]||cs).map(c=>`<div class="d3c">${c.map(n=>`<div class="d3i" data-n="${n}"><span class="d3v">${draw(n)}</span><b>${n}<br>/${esc(vn(n).s)}/</b></div>`).join('')}</div>`).join('')).join('')}</div><div class="d3g"><span class="dtt">${draw('short a',4,'m4')}</span><b class="dg">青 ＝ 覚えた</b><b class="dy">黄 ＝ あと少し</b><b class="dr">赤 ＝ 苦手</b></div></div>`);
+  const it=[...b.querySelectorAll('.d3i')],set=(x,ok)=>x.querySelector('.d3v').innerHTML=draw(x.dataset.n,ok),bad=it.filter(x=>x.dataset.n in DBAD);
+  for(let i=0;i<it.length;i++){await at(.6+i*.15);set(it[i],DBAD[it[i].dataset.n]??4)}
+  await at(5.1);bad.forEach(x=>x.classList.add('mk'));/* 苦手な3つを枠で示す */
+  await at(9.9);bad.forEach(x=>set(x,DBAD[x.dataset.n]?4:2));await at(12);bad.forEach(x=>set(x,4));await at(14.6)},
  async sec=>{dLit(3);const b=dShow(sec,4,'ヒントを読む','覚えにくい音は、記事と動画でくわしく',`<div class="d5t"><b>/ə/</b><span>シュワーは、力を抜いた、あいまいな「ア」</span></div><div class="d5"><div class="d5c"><em>記事</em><span class="d5p"><img src="/img/kiji-schwa.jpg" alt="" width="900" height="560"></span><b>シュワー（/ə/）とは</b></div><div class="d5c"><em>動画</em><span class="d5p"><img src="https://i.ytimg.com/vi/oP-0fIqmDnE/mqdefault.jpg" alt="" width="320" height="180"><i>▶</i></span><b>short o と long o、<br>short oo と long oo</b></div></div>`);
   const[p,q]=b.querySelectorAll('.d5c');p.classList.add('dhid');q.classList.add('dhid');await at(4.4);p.classList.remove('dhid');await at(5.6);q.classList.remove('dhid');await at(7.9);await dTap(p.querySelector('.d5p'));await wait(700)},
- async sec=>{dLit(-1);const b=dShow(sec,'','コラム','使える英語を身につけるために',`<div class="dart"><b>必要なことは、音読と多読</b><p>① 中学レベルの短文を、1000回音読する</p><p>② 100万語を多読する（1冊1万語で100冊）</p></div>`);
-  await dIn([...b.querySelectorAll('.dart p')],1200);await wait(2600)},
- async sec=>{dLit(-1);const b=dShow(sec,'','YouTube','動画でも学べます',`<div class="dyt"><img src="https://i.ytimg.com/vi/66nYixslqqU/mqdefault.jpg" alt="" width="320" height="180"><span>▶</span></div><b class="dytt">#1 このチャンネルについて</b>`);
-  await wait(1200);await dTap(b.querySelector('.dyt'));await wait(3200)}
+ async sec=>{dLit(-1);const b=dShow(sec,'','覚える最短コース','クイズカルタをどんどんやることが、覚える最短コースです',`<div class="dart"><b>1日数分でも、早い人なら1週間程度で覚えられます</b><p>発音記号を覚えて、ここを卒業したら</p><p>音読や多読で英語を習得しましょう</p></div>`);await at(14.6)}
 ];
 function dFit(sec){const si=sec.querySelector('.si');si.style.zoom=1;const cs=getComputedStyle(sec),av=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,h=si.scrollHeight;si.style.zoom=h>av?Math.max(.3,av/h).toFixed(3):1}
 function dTri1(){const t=$('#dtri1');if(!t||t.innerHTML)return;const keep=st;st={rec:{},runs:0};t.innerHTML=tri(vn('short a'),110,'m4');st=keep}
