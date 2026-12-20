@@ -263,6 +263,17 @@ body .mpnav{margin:6px 0 2px}
 body .mpnav .btn{min-height:38px}
 }
 </style>
+<style>/* スマホの「進み方」は横1列（番号と名前だけ） */
+@media(max-width:600px){
+body .mp~.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin:0}
+body .mp~.loop .ar,body .mp~.loop small,body .mp~.loop .app{display:none}
+body .mp~.loop .ln{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:5px 1px;min-width:0;margin:0}
+body .mp~.loop .ln b{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;line-height:1.3;text-align:center;margin:0;white-space:nowrap}
+body .mp~.loop .ln .no{display:inline-flex;margin:0;width:20px;height:20px;font-size:12px;align-items:center;justify-content:center}
+body .mp~.loop .redb{padding:0 6px;white-space:nowrap}
+body .mph{margin:8px 0 4px;font-size:15px}
+}
+</style>
 </head>
 <body>
 <header>
