@@ -297,6 +297,30 @@ body .mph{margin:6px 0 3px}
 .mpcap{background:#000;color:#fff;border-radius:8px;margin-top:4px;padding:3px 8px;min-height:28px;box-sizing:border-box;text-align:center;font-weight:700;font-size:14px;line-height:22px}
 @media(max-width:600px){body .mpnav{margin:4px 0 0}body .mpnav .btn{min-height:30px;height:30px;padding:0 14px;font-size:14px;line-height:1}}
 </style>
+<style>/* スマホの判定結果：表を小さくし、点数の箱は表の下へ */
+@media(max-width:600px){
+body .vt{grid-template-columns:22px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:3px}
+body .vt .vl{grid-column:1;min-height:0;font-size:14px}
+body .vt .vh{font-size:11px;padding:2px 0}
+body .vt .vc{padding:2px;gap:2px}
+body .vt .res-c{display:flex;flex-direction:row;align-items:center;gap:3px;padding:2px 3px;min-height:40px;margin:0;box-sizing:border-box;border-width:2px}
+body .vt .res-c .tw{width:16px;flex:none}
+body .vt .res-c .tw text{font-size:80px}
+body .vt .res-c .tt{display:flex;flex-direction:column;min-width:0;text-align:left;flex:1}
+body .vt .res-c .tg{font-size:11px;line-height:1.3;border:0;background:none;padding:0}
+body .vt .res-c .ex{display:none}
+body .vt .vt-msg{grid-column:1/-1;grid-row:8;padding:6px;min-height:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px}
+body .vt .vt-msg>div{font-size:15px!important;line-height:1.4!important}
+body .vt .vt-msg br{display:none}
+body .vt .vt-msg .note{display:none}
+body .vt .vt-msg span{margin:0 5px}
+body .vt .tri.cm:not(.res-c){display:flex;flex-direction:column;align-items:center;min-height:0;margin:0;padding:2px 0;gap:0}
+body .vt .tri.cm:not(.res-c) .tw{width:42px}
+body .vt .tri.cm:not(.res-c) .tt{text-align:center}
+body .vt .tri.cm:not(.res-c) .tg{font-size:11px;line-height:1.25;border:0;background:none;padding:0}
+body .vt .tri.cm:not(.res-c) .ex{font-size:9px;line-height:1.3;padding:0}
+}
+</style>
 </head>
 <body>
 <header>
