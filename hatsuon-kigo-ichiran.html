@@ -286,19 +286,24 @@
     }
     @media (max-width: 600px) { .article-card { padding: 12px 12px 20px !important; } details.fold > :not(summary) { margin-left: 8px; margin-right: 8px; } }
 </style>
+<style>
+/* 上のバーを今のサイトと同じ緑のバーに */
+.gh{position:relative;background:#007a69;color:#fff;text-align:center;padding:6px 8px 8px}
+.gh .gsite{display:block;font-size:18px;font-weight:800;color:#fff;text-decoration:none}
+.gh nav{display:flex;justify-content:center;gap:2px 6px;margin-top:4px}
+.gh nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:4px 9px;border-radius:6px;white-space:nowrap}
+.gh nav a.hantei{background:#d64545;border-radius:20px;padding-left:13px;padding-right:13px}
+.gh nav a.on{background:rgba(255,255,255,.2)}
+.gh .lang-switch-btn{top:5px !important;transform:none !important;height:24px;font-size:12px;right:8px !important}
+h3{border-left:0;padding-left:0}
+.kback{text-align:center;margin:0 0 24px}.kback a{color:#007a69}
+</style>
 </head>
 
 <body class="lang-jp">
 
-    <h1><a class="site-home" href="/">55 English Tools</a><button class="lang-switch-btn" type="button" onclick="toggleLanguage()"><span class="lang-jp-text">English</span><span class="lang-en-text">日本語</span></button></h1>
-    <div class="nav-links">
-        <a href="/"><span class="lang-jp-text">TOP</span><span class="lang-en-text">Home</span></a>
-        <a href="/hatsuon-kigo-ichiran" class="active"><span class="lang-jp-text">発音</span><span class="lang-en-text">Pronunciation</span></a>
-        <a href="/grammar-guide"><span class="lang-jp-text">文法</span><span class="lang-en-text">Grammar</span></a>
-        <a href="/about"><span class="lang-jp-text">使える英語を身につけるために</span><span class="lang-en-text">About</span></a>
-        <a href="/contact"><span class="lang-jp-text">お問い合わせ</span><span class="lang-en-text">Contact</span></a>
-        <a href="/privacy"><span class="lang-jp-text">プライバシーポリシー</span><span class="lang-en-text">Privacy Policy</span></a>
-    </div>
+    <header class="gh"><a class="gsite" href="/">55 English Tools</a><button class="lang-switch-btn" type="button" onclick="toggleLanguage()"><span class="lang-jp-text">English</span><span class="lang-en-text">日本語</span></button>
+<nav><a href="/#top">TOP</a><a class="hantei" href="/#hantei">判定する</a><a href="/#hyou">判定表</a><a href="/#renshu">練習する</a><a class="on" href="/#tips">tips</a></nav></header>
 
     <div class="container">
         <div class="breadcrumb">
@@ -633,6 +638,8 @@
             </div>
         </div>
     </div>
+
+  <p class="kback"><a href="/#kiji">記事の一覧へ戻る</a></p>
 
   <script>
     function setLang(en) {
