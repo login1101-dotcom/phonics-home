@@ -158,6 +158,11 @@ var cards=[].slice.call(document.querySelectorAll('.card')).map(function(c){
  var f=document.createElement('div');f.className='qface';c.appendChild(f);
  return {el:c,face:f,name:nm.textContent.trim(),sym:b.textContent.replace(nm.textContent,'').trim(),words:w.textContent.trim(),html:w.innerHTML}});
 var MODES={s2n:['sym','name','この記号の名前は？','words'],n2s:['name','sym','この名前の記号は？','words'],ex2n:['html','name','この例単語の母音の名前は？','sym'],ex2s:['html','sym','この例単語の母音の記号は？','name'],snd2s:['snd','name','聞こえた母音の名前は？',''],snd2n:['snd','sym','聞こえた母音の記号は？','']};
+/* 結果を「判定詳細」の表に入れる。1問につき最初の答えだけ数える。TOPの実演で開いた分は入れない */
+var FACE={s2n:'s',n2s:'n',ex2n:'w',ex2s:'w',snd2s:'o',snd2n:'o'};
+function record(c,ok){if(/[?&]demo=1/.test(location.search))return;try{var x=JSON.parse(localStorage.getItem('55et-rec')||'null');
+ if(x&&x.v!==2){localStorage.setItem('55et-rec-old',JSON.stringify(x));x=null}x=x&&x.rec?x:{rec:{},runs:0,v:2};
+ var id=c.name.toLowerCase().replace(/ /g,'-'),f=FACE[Q.m],r=x.rec[id]||(x.rec[id]={}),n=r[f]||(r[f]={ok:0,all:0});n.all++;if(ok)n.ok++;localStorage.setItem('55et-rec',JSON.stringify(x))}catch(e){}}
 function mode(){var m=document.body.className.match(/mode-(\w+)/);return m&&m[1]}
 function val(c,k){return k==='both'?c.sym+' '+c.name:c[k]}
 function hintOn(){return pcHint}
@@ -177,9 +182,9 @@ btn.addEventListener('click',function(){if(Q&&Q.i<Q.list.length)stop();else{stop
 document.addEventListener('click',function(e){
  if(e.target.closest('#qsay')){say(Q.cur);return}
  var el=e.target.closest('.card');if(!el||!Q||Q.i>=Q.list.length)return;e.stopPropagation();if(Q.lock||el.classList.contains('qdone'))return;
- if(el===Q.cur.el){Q.lock=true;el.classList.add('qok');if(!Q.miss)Q.ok++;draw('<span class="ok">○ 正解</span>');
+ if(el===Q.cur.el){Q.lock=true;el.classList.add('qok');if(!Q.miss){Q.ok++;record(Q.cur,true)}draw('<span class="ok">○ 正解</span>');
   Q.t=setTimeout(function(){el.classList.remove('qok');el.classList.add('qdone');Q.i++;if(Q.i<Q.list.length)next();else{setBar('<span class="ok">'+Q.ok+' / '+Q.list.length+' 正解<br>（1回で当てた数）</span>');btn.textContent='出題する'}},900)}
- else{Q.miss=true;el.classList.add('qng');draw('<span class="ng">× ちがいます</span>');setTimeout(function(){el.classList.remove('qng')},700)}},true);
+ else{if(!Q.miss)record(Q.cur,false);Q.miss=true;el.classList.add('qng');draw('<span class="ng">× ちがいます</span>');setTimeout(function(){el.classList.remove('qng')},700)}},true);
 [].forEach.call(document.querySelectorAll('h1 a'),function(a){a.addEventListener('click',stop)});
 var vt=document.querySelector('.vt'),tips=document.querySelector('.tips'),mq=matchMedia('(max-width:700px)');
 tips.textContent='問題';tips.appendChild(bar);

@@ -543,6 +543,9 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let st={rec:{},runs:0,v:2};
 try{const x=JSON.parse(localStorage.getItem('55et-rec')||'null');if(x&&x.rec){if(x.v===2)st=x;else localStorage.setItem('55et-rec-old',JSON.stringify(x))/* 2026-12-19以前の記録は記号→名前と名前→記号が同じ数字で保存されていたため、方向別の記録として使えない。退避して作り直す */}}catch(e){}
 const save=()=>{try{localStorage.setItem('55et-rec',JSON.stringify(st))}catch(e){}};
+/* カルタの画面で増えた記録を読み直す（別のタブ・戻るボタン） */
+const reload=()=>{try{const x=JSON.parse(localStorage.getItem('55et-rec')||'null');if(x&&x.rec&&x.v===2)st=x}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='55et-rec')reload()});addEventListener('pageshow',e=>{if(e.persisted)reload()});
 const rc=(id,f)=>((st.rec[id]||={})[f]||={ok:0,all:0});
 const add=(id,f,ok)=>{const r=rc(id,f);r.all++;if(ok)r.ok++};
 const pct=(id,f)=>{const r=st.rec[id]?.[f];return r&&r.all?Math.round(r.ok*100/r.all):null};
@@ -656,7 +659,7 @@ function dTbl(vs){const n=(v,f)=>{const r=st.rec[v.id]?.[f];return r&&r.all?r.ok
  return '<div class="dl"><div class="dlr dlh"><span>母音</span><span>記号</span><span>名前</span><span>音</span><span>単語</span><span>記→名</span><span>名→記</span></div>'+vs.map(v=>`<a class="dlr" data-n="${esc(v.n)}" href="#v-${v.id}"><span class="dln">${esc(v.n)} <b>/${esc(v.s)}/</b></span>${['s','n','o','w'].map(f=>`<span><i style="background:${col(v.id,f)}"></i></span>`).join('')}<span class="dlc">${n(v,'s')}</span><span class="dlc">${n(v,'n')}</span></a>`).join('')+'</div>'}
 function dList(){return dTbl(V)+'<div class="note" style="color:var(--ink)">母音の行を押すと、音と覚え方のページが開きます</div>'}
 function grid17(){return vowelTbl(v=>`<a class="tri cm" href="#v-${v.id}"><span class="tw">${tri(v,90,'mini')}</span><span class="tt"><span class="tg"><span class="nw">${esc(v.n)}</span> <span class="nw">/${esc(v.s)}/</span></span><span class="ex rline">${fmtRec(v,'s','記→名')}<br>${fmtRec(v,'n','名→記')}</span></span></a>`,'<div class="note" style="color:var(--ink)">各母音を押すと<br>音と覚え方のページが開きます</div>')}
-const LEGEND_HTML=`<div class="legend"><span class="lead">これまでの判定テストの結果をまとめた表です。</span><span><i style="background:var(--ok)"></i>OK（4回以上・75%以上）</span><span><i style="background:var(--mid)"></i>あと少し</span><span><i style="background:var(--red)"></i>苦手</span><span><i style="background:#9aa0a6"></i>まだ</span></div>`;
+const LEGEND_HTML=`<div class="legend"><span class="lead">これまでの判定テストと練習の結果をまとめた表です。</span><span><i style="background:var(--ok)"></i>OK（4回以上・75%以上）</span><span><i style="background:var(--mid)"></i>あと少し</span><span><i style="background:var(--red)"></i>苦手</span><span><i style="background:#9aa0a6"></i>まだ</span></div>`;
 
 let H=null,HDIR=(st.hdir||'s2n'),HRES=(st.hres||{}),HYOU_MODE='res';
 addEventListener('hashchange',()=>{if(location.hash==='#hyou')HYOU_MODE='res'},true);
