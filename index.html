@@ -455,6 +455,13 @@ body .hq .dmsg,body .dq1 .dmsg{position:absolute!important;display:block;left:0!
 .prac a.ctr[href="#illuminati"] .pt{position:absolute;left:14px;top:50%;transform:translateY(-50%);background:none;border:0;padding:0;line-height:0}
 }
 </style>
+<style>/* PC：練習するのボタンは、スマホのように背景と白い枠をなくす */
+@media(min-width:601px){
+body .prac a .pv,body .prac a .pv .q,body .prac a .pv .pt{background:none!important;border:0!important;box-shadow:none!important}
+body .prac a[href="#bunsho"] .pv,body .prac a[href="#seisa"] .pv{display:none}
+body .prac a[href="#bunsho"],body .prac a[href="#seisa"]{justify-content:center;min-height:93px}
+}
+</style>
 </head>
 <body>
 <header>
