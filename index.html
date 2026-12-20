@@ -672,7 +672,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]')
 const MQ=matchMedia('(max-width:600px)');let MI=0;
 const PC_TOP=VIEWS.top;
 /* スマホの字幕バー（1枚ごと） */
-const MCAP=['英語の母音は、17個あります。','名前、記号、音、例単語を覚えられます。','まずは、1分間の判定テストです。','テストの結果は、表で確認できます。','苦手がわかったら、練習しましょう。'];
+const MCAP=['英語の母音は、17個あります。','全ての名前、記号、音、例単語を覚えられます。','まずは、1分間の判定テストです。','テストの結果は、表で確認できます。','苦手がわかったら、練習しましょう。'];
 VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
  const t=document.createElement('template');t.innerHTML=html;const c=t.content,sw=c.querySelector('.sw'),hero=sw.querySelector('.hero');
  hero.querySelectorAll('.btw .vbox').forEach(e=>e.classList.add('on'));const chart=hero.querySelector('.btw').outerHTML,text=hero.children[1];
