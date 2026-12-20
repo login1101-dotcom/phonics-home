@@ -19,6 +19,25 @@ h1 a,h1 .cur{display:inline-block;border:2px solid #2f6f6a;border-radius:12px;pa
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XX9Y5EDZ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XX9Y5EDZ5');</script>
+<style>/* スマホなど幅の狭い画面（パソコンの見た目は変えない） */
+@media(max-width:700px){
+h1{width:auto;white-space:normal;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 4px}
+h1 a{margin-right:0;font-size:14px;padding:4px 5px}
+h1 a span{font-size:13px!important}
+h1>a:first-child{height:auto}
+.exsub{width:auto;min-width:66px}
+.vt{grid-template-columns:28px repeat(3,minmax(0,1fr));width:auto;transform:none;margin:0 4px}
+.vh{font-size:13px;padding:5px 0}
+.vl{font-size:18px}
+.vc{min-width:0;padding:2px}
+.vc .card,.vc.single .card,.oshort .card,.odip5 .card{flex:0 0 100%;width:100%;margin-right:0;height:66px}
+.front,.back{padding:2px}
+b{font-size:13px;white-space:normal;line-height:1.25}
+small{font-size:11px;white-space:normal;line-height:1.25}
+body.mode-n2s .front .nm,body.mode-n2s .back .sym,body.mode-ex2s.showname .front .nm,body.mode-ex2s .back .sym,body.mode-snd2s .back .sym{font-size:13px}
+.tips{visibility:hidden}
+}
+</style>
 </head><body class="all">
 <div class="bar"><a href="/#renshu">55 English Tools ＞ 練習するへ戻る</a></div>
 <h1><a href="#" class="cur" onclick="document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.body.className='all';document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">全表示</a><a href="#" onclick="document.body.className='mode-s2n';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">記号→名前<br><span class="exsub" data-mode="s2n" onclick="event.stopPropagation();toggleSub(this)">例単語on</span></a><a href="#" onclick="document.body.className='mode-n2s';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">名前→記号<br><span class="exsub" data-mode="n2s" onclick="event.stopPropagation();toggleSub(this)">例単語on</span></a><a href="#" onclick="document.body.className='mode-ex2n';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">例単語→名前<br><span class="exsub" data-mode="ex2n" onclick="event.stopPropagation();toggleSub(this)">記号off</span></a><a href="#" onclick="document.body.className='mode-ex2s';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">例単語→記号<br><span class="exsub" data-mode="ex2s" onclick="event.stopPropagation();toggleSub(this)">名称off</span></a><a href="#" onclick="document.body.className='mode-snd2s';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false"><span style="font-size:18px">例単語音<br>→名称</span></a><a href="#" onclick="document.body.className='mode-snd2n';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false"><span style="font-size:18px">例単語音<br>→記号名称</span></a></h1>
