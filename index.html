@@ -780,8 +780,8 @@ const PRE={
   V.forEach(v=>{const q={};FACES.forEach(([f])=>q[f]={ok:4,all:4});full[v.id]=q});w.innerHTML=dGrid(full);/* 一番長くなる中身で、高さに入るまで縮める */
   for(let z=1;z>.5&&w.getBoundingClientRect().height>b.clientHeight-14;z-=.03)w.style.zoom=(z-.03).toFixed(2);
   w.innerHTML=dGrid({});return dStill(sec,b)},
- 5:sec=>{const b=dShow(sec,4,'ヒントを読む','覚えにくい音は、記事と動画でくわしく',`<div class="d5t"><b>/ə/</b><span>シュワーは、力を抜いた、あいまいな「ア」</span></div><div class="d5"><div class="d5c"><em>記事</em><span class="d5p"><img src="/img/kiji-schwa.jpg" alt="" width="900" height="560"></span><b>シュワー（/ə/）とは</b></div><div class="d5c"><em>動画</em><span class="d5p"><img src="https://i.ytimg.com/vi/oP-0fIqmDnE/mqdefault.jpg" alt="" width="320" height="180"><i>▶</i></span><b>short o と long o、<br>short oo と long oo</b></div></div>`);b.querySelectorAll('.d5c').forEach(x=>x.classList.add('dhid'));return dStill(sec,b)},
- 6:sec=>dStill(sec,dShow(sec,'','覚える最短コース','クイズカルタをどんどんやることが、覚える最短コースです',`<div class="dart"><b>1日数分でも、早い人なら1週間程度で覚えられます</b><p>発音記号を覚えて、ここを卒業したら</p><p>音読や多読で英語を習得しましょう</p></div>`))
+ 5:sec=>{const b=dShow(sec,4,'tips（ヒントを読む）','覚えにくい音は、記事と動画でくわしく',`<div class="d5t"><b>/ə/</b><span>シュワーは、力を抜いた、あいまいな「ア」</span></div><div class="d5"><div class="d5c"><em>記事</em><span class="d5p"><img src="/img/kiji-schwa.jpg" alt="" width="900" height="560"></span><b>シュワー（/ə/）とは</b></div><div class="d5c"><em>動画</em><span class="d5p"><img src="https://i.ytimg.com/vi/oP-0fIqmDnE/mqdefault.jpg" alt="" width="320" height="180"><i>▶</i></span><b>short o と long o、<br>short oo と long oo</b></div></div>`);b.querySelectorAll('.d5c').forEach(x=>x.classList.add('dhid'));return dStill(sec,b)},
+ 6:sec=>dStill(sec,dShow(sec,'','覚える最短コース','クイズカルタをどんどんやることが、覚える最短コースです',`<div class="dart"><b>1日数分でも、<br>早い人なら1週間程度で覚えられます</b><p>発音記号を覚えて、ここを卒業したら</p><p>音読や多読で英語を習得しましょう</p></div>`))
 };
 const SCN=[
  async sec=>{dLit(-1);const q=x=>[...sec.querySelectorAll(x)],show=n=>q(`[data-s="${n}"]`).forEach(e=>e.classList.add('on')),cw=sec.querySelector('#chartwrap');
