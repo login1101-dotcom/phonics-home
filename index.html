@@ -347,6 +347,7 @@ body .mp .mpg:nth-child(2) h3{font-size:15px;margin:2px 0}
 body .mp .mpg:nth-child(2) .fcs{font-size:13px;margin:2px 0}
 body .mp .mpg:nth-child(2) .fc{padding:2px 6px}
 </style>
+<style>body .mp .mpg:nth-child(2) h3.mgap{margin-bottom:22px}</style>
 </head>
 <body>
 <header>
@@ -671,7 +672,7 @@ VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
  const btn=(h,label)=>`<p><a class="btn big" href="${h}">${label}</a></p>`;
  const zoomA='<div class="mzm"><b>short a</b><b>/æ/</b><b>♪</b><span>- c<i>a</i>mp, b<i>a</i>th, c<i>a</i>t</span></div>';
  text.querySelector('.fcs').insertAdjacentHTML('afterend',zoomA);
- {const h=[...text.querySelectorAll('h3')];h.find(e=>e.textContent==='このサイトでは').textContent='このサイトでは1個ずつ';h.find(e=>e.textContent.includes('週間')).textContent='を1週間で覚えられます';}
+ {const h=[...text.querySelectorAll('h3')];h.find(e=>e.textContent==='このサイトでは').textContent='このサイトでは1個ずつ';const w=h.find(e=>e.textContent.includes('週間'));w.textContent='を1週間で覚えられます';w.classList.add('mgap');}
  const pages=[chart,text.innerHTML,
   `<h3>判定テスト（1分）</h3><p>17個の母音のうち、今どれがわからないのかを確認します。</p>`+btn('#hantei','判定する'),
   `<h3>判定の結果</h3>${miniTbl()}`+btn('#hyou','判定表を見る'),
