@@ -393,8 +393,7 @@ body .hq .dmsg,body .dq1 .dmsg{position:absolute;display:block;left:calc(50% + 9
 @media(max-width:600px){
 body .hq .dmsg,body .dq1 .dmsg{left:auto;right:-12px;font-size:14px;white-space:nowrap}
 }
-@media(max-width:600px){body .q.hq .big.nmq{font-size:26px;white-space:nowrap;line-height:2}}
-@media(max-width:350px){body .hq .dmsg,body .dq1 .dmsg{font-size:12px;right:-14px}body .q.hq .big{font-size:42px}body .q.hq .big.nmq{font-size:24px;line-height:2.1}
+@media(max-width:350px){body .hq .dmsg,body .dq1 .dmsg{font-size:12px;right:-14px}
 }
 </style>
 <style>/* スマホの詳細判定：三角を左、字を右にして小さくまとめる */
@@ -444,6 +443,10 @@ body .hhint .hhint-r2{grid-column:3;grid-row:2}
 </style>
 <style>/* PC判定：○×は右寄せ */
 @media(min-width:601px){body .hq .dmsg,body .dq1 .dmsg{left:auto;right:0}}
+</style>
+<style>/* 判定：○×は題名の下の空いた行に出す（PC・スマホ） */
+body .hq .big,body .dq1 .big{position:relative;padding-top:32px;margin-top:2px}
+body .hq .dmsg,body .dq1 .dmsg{position:absolute!important;display:block;left:0!important;right:0!important;top:0!important;width:auto!important;transform:none!important;margin:0;padding:0;text-align:center;white-space:nowrap;line-height:28px;font:800 20px/28px "Noto Sans JP",sans-serif!important}
 </style>
 </head>
 <body>
