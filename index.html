@@ -467,6 +467,16 @@ body .prac a[href="#bunsho"],body .prac a[href="#seisa"]{justify-content:center;
 @media(max-width:600px){.pcs{display:none}}
 @media(min-width:601px){body .prac{margin-bottom:8px!important}body .prac a.ctr[href="#illuminati"] .pt{left:6px!important}body .prac a.ctr[href="#illuminati"] small{padding-left:56px}body .prac a{border:1.5px solid var(--g)!important}}
 </style>
+<style>/* スマホの詳細判定の一覧 */
+.dl{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin-top:4px}
+.dlr{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,27px) repeat(2,38px);align-items:center;min-height:25px;padding:0 4px;border-top:1px solid var(--line);color:inherit;text-decoration:none;text-align:center}
+.dlr:first-child{border-top:0}
+.dlh{background:#b9e3e1;font-size:11px;font-weight:700}
+.dlr i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:middle}
+.dln{text-align:left;font-size:12px;font-weight:700;white-space:nowrap}
+.dlc{font-size:11px;color:var(--sub)}
+@media(max-width:350px){.dlr{grid-template-columns:minmax(0,1fr) repeat(4,23px) repeat(2,34px)}.dln{font-size:11px}.dlh{font-size:10px}}
+</style>
 </head>
 <body>
 <header>
@@ -606,6 +616,9 @@ function orig(){return `<h3 class="sub">大もとの表（フォニックス母�
 const VTBL=TBL.map(([L,cs])=>L==='O'?['O',[['short o','short oo'],[['long o'],['long oo'],['ow sound'],['oi sound'],['or sound']],[]]]:[L,cs]);
 function vowelTbl(cardFn,msgHtml){return `<div class="vt"><div></div><div class="vh">短母音</div><div class="vh">二重母音</div><div class="vh">曖昧母音</div>${VTBL.map(([L,cs])=>`<div class="vl">${L}</div>`+cs.map((c,ci)=>{if(msgHtml!=null&&ci===2&&(L==='I'||L==='O'||L==='U'))return L==='I'?`<div class="vc c2 vt-msg">${msgHtml}</div>`:'';return `<div class="vc c${ci}${Array.isArray(c[0])?' rows':''}">${(Array.isArray(c[0])?c:[c]).map(rw=>(Array.isArray(c[0])?'<div class="vr">':'')+rw.map(n=>cardFn(V.find(x=>x.n===n))).join('')+(Array.isArray(c[0])?'</div>':'')).join('')}</div>`}).join('')).join('')}</div>`}
 const fmtRec=(v,f,lb)=>{const r=st.rec[v.id]?.[f];return r&&r.all?`${lb} ${r.ok}/${r.all}回 正解 ${Math.round(r.ok*100/r.all)}%`:`${lb} まだ`};
+/* スマホの詳細判定：1母音1行の一覧 */
+function dList(){const n=(v,f)=>{const r=st.rec[v.id]?.[f];return r&&r.all?r.ok+'/'+r.all:'—'};
+ return '<div class="dl"><div class="dlr dlh"><span>母音</span><span>記号</span><span>名前</span><span>音</span><span>単語</span><span>記→名</span><span>名→記</span></div>'+V.map(v=>`<a class="dlr" href="#v-${v.id}"><span class="dln">${esc(v.n)} <b>/${esc(v.s)}/</b></span>${['s','n','o','w'].map(f=>`<span><i style="background:${col(v.id,f)}"></i></span>`).join('')}<span class="dlc">${n(v,'s')}</span><span class="dlc">${n(v,'n')}</span></a>`).join('')+'</div><div class="note" style="color:var(--ink)">母音の行を押すと、音と覚え方のページが開きます</div>'}
 function grid17(){return vowelTbl(v=>`<a class="tri cm" href="#v-${v.id}"><span class="tw">${tri(v,90,'mini')}</span><span class="tt"><span class="tg"><span class="nw">${esc(v.n)}</span> <span class="nw">/${esc(v.s)}/</span></span><span class="ex rline">${fmtRec(v,'s','記→名')}<br>${fmtRec(v,'n','名→記')}</span></span></a>`,'<div class="note" style="color:var(--ink)">各母音を押すと<br>音と覚え方のページが開きます</div>')}
 const LEGEND_HTML=`<div class="legend"><span class="lead">これまでの判定テストの結果をまとめた表です。</span><span><i style="background:var(--ok)"></i>OK（4回以上・75%以上）</span><span><i style="background:var(--mid)"></i>あと少し</span><span><i style="background:var(--red)"></i>苦手</span><span><i style="background:#9aa0a6"></i>まだ</span></div>`;
 
@@ -618,7 +631,7 @@ function hResHtml(){
  return `<div class="hyh"><h2 style="margin:0">判定結果　<span style="color:var(--ink)">${dn.length?`${r.ok} / ${r.len||17} 正解`:''}</span></h2><span class="rbtn"><button class="btn line${HDIR==='s2n'?' on':''}" data-hdir="s2n">記号 → 名前</button><button class="btn line${HDIR==='n2s'?' on':''}" data-hdir="n2s">名前 → 記号</button></span><button class="btn" id="hdetail">詳細判定確認</button></div>${resTbl(dn,dn.length?msg:`<div style="font-size:18px;font-weight:800;color:var(--g);line-height:1.6">まだ判定テストを<br>していません</div><a class="btn" href="#hantei">判定する</a>`)}`;
 }
 VIEWS.hyou=()=>location.hash==='#hyou'&&HYOU_MODE==='res'?hResHtml():`<div class="hyh"><h2 style="margin:0">判定詳細</h2><span></span><span class="flex" style="margin:0;gap:8px"><button class="btn line" id="clear">記録を消す</button><button class="btn line" id="hback">判定結果へ戻る</button></span></div>
-${grid17()}
+${matchMedia('(max-width:600px)').matches?dList():grid17()}
 ${LEGEND_HTML}
 `;
 
