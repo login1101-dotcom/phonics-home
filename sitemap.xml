@@ -106,4 +106,19 @@
   <url><loc>https://55englishtools.com/apps/ipa-sound-quiz/</loc></url>
   <url><loc>https://55englishtools.com/apps/karuta/cards_examples-vs-ipa</loc></url>
   <url><loc>https://55englishtools.com/apps/ipa-name-training/</loc></url>
+  <url>
+    <loc>https://55englishtools.com/hatsuon-kigo-namae</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://55englishtools.com/oto-kikiwake</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://55englishtools.com/tango-yomi</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
