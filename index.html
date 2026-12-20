@@ -293,6 +293,10 @@ body .mph{margin:6px 0 3px}
 .mpp a{grid-column:span 3;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px;border:1.5px solid var(--g);border-radius:10px;color:var(--g);font-weight:700;font-size:13px;line-height:1.3;text-decoration:none}
 .mpp a:nth-child(n+7){grid-column:span 2}
 </style>
+<style>/* スマホのTOP：字幕バーと、低い「前へ・次へ」 */
+.mpcap{background:#000;color:#fff;border-radius:8px;margin-top:4px;padding:3px 8px;min-height:28px;box-sizing:border-box;text-align:center;font-weight:700;font-size:14px;line-height:22px}
+@media(max-width:600px){body .mpnav{margin:4px 0 0}body .mpnav .btn{min-height:30px;height:30px;padding:0 14px;font-size:14px;line-height:1}}
+</style>
 </head>
 <body>
 <header>
@@ -608,6 +612,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]')
 /* スマホのTOP：自動再生も音声もなし。発音表→説明→判定→結果→練習を1枚ずつ見せる（パソコンは今のまま） */
 const MQ=matchMedia('(max-width:600px)');let MI=0;
 const PC_TOP=VIEWS.top;
+/* スマホの字幕バー（1枚ごと） */
+const MCAP=['英語の母音は、17個あります。','4つをセットで覚えます。','まずは、1分間の判定テストです。','テストの結果は、表で確認できます。','苦手がわかったら、練習しましょう。'];
 VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
  const t=document.createElement('template');t.innerHTML=html;const c=t.content,sw=c.querySelector('.sw'),hero=sw.querySelector('.hero');
  const chart=hero.querySelector('.btw').outerHTML,text=hero.children[1];
@@ -619,7 +625,7 @@ VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
   '<h3>練習する</h3>'+mPrac()];
  const box=document.createElement('div');box.className='mp';
  box.innerHTML=pages.map((p,i)=>`<section class="card mpg"${i===MI?'':' hidden'}><div class="mpi">${p}</div></section>`).join('')+
-  `<div class="mpnav"><button class="btn line" data-mp="-1"${MI?'':' disabled'}>‹ 前へ</button><span class="mpn">${MI+1} / ${pages.length}</span><button class="btn" data-mp="1"${MI<pages.length-1?'':' disabled'}>次へ ›</button></div><h2 class="mph">進み方</h2>`;
+  `<div class="mpcap" aria-live="polite">${MCAP[MI]}</div><div class="mpnav"><button class="btn line" data-mp="-1"${MI?'':' disabled'}>‹ 前へ</button><span class="mpn">${MI+1} / ${pages.length}</span><button class="btn" data-mp="1"${MI<pages.length-1?'':' disabled'}>次へ ›</button></div><h2 class="mph">進み方</h2>`;
  sw.replaceWith(box);const d=document.createElement('div');d.append(c);return d.innerHTML};
 /* 練習の一覧を小さなボタンに（行き先は「練習する」と同じ） */
 function mPrac(){const t=document.createElement('template');t.innerHTML=VIEWS.renshu();
@@ -632,7 +638,7 @@ function mFit(){const p=[...document.querySelectorAll('.mpg')];if(!p.length)retu
 new MutationObserver(mFit).observe(document.getElementById('app'),{childList:true});
 addEventListener('load',mFit);document.fonts&&document.fonts.ready.then(mFit);
 function mGo(step){const p=[...document.querySelectorAll('.mpg')];if(!p.length)return;const k=Math.min(p.length-1,Math.max(0,MI+step));if(k===MI)return;MI=k;p.forEach((e,i)=>e.hidden=i!==MI);
- $('.mpn').textContent=(MI+1)+' / '+p.length;$('[data-mp="-1"]').disabled=!MI;$('[data-mp="1"]').disabled=MI===p.length-1;scrollTo(0,0)}
+ $('.mpn').textContent=(MI+1)+' / '+p.length;$('.mpcap').textContent=MCAP[MI];$('[data-mp="-1"]').disabled=!MI;$('[data-mp="1"]').disabled=MI===p.length-1;scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b)mGo(+b.dataset.mp)});
 {let x0=null,y0=0;document.addEventListener('touchstart',e=>{const m=e.target.closest('.mpg');x0=m?e.touches[0].clientX:null;y0=m?e.touches[0].clientY:0},{passive:true});
  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)mGo(dx<0?1:-1)},{passive:true})}
