@@ -540,12 +540,13 @@ const fmtRec=(v,f,lb)=>{const r=st.rec[v.id]?.[f];return r&&r.all?`${lb} ${r.ok}
 function grid17(){return vowelTbl(v=>`<a class="tri cm" href="#v-${v.id}"><span class="tw">${tri(v,90,'mini')}</span><span class="tt"><span class="tg"><span class="nw">${esc(v.n)}</span> <span class="nw">/${esc(v.s)}/</span></span><span class="ex rline">${fmtRec(v,'s','記→名')}<br>${fmtRec(v,'n','名→記')}</span></span></a>`,'<div class="note" style="color:var(--ink)">各母音を押すと<br>音と覚え方のページが開きます</div>')}
 const LEGEND_HTML=`<div class="legend"><span class="lead">これまでの判定テストの結果をまとめた表です。</span><span><i style="background:var(--ok)"></i>OK（4回以上・75%以上）</span><span><i style="background:var(--mid)"></i>あと少し</span><span><i style="background:var(--red)"></i>苦手</span><span><i style="background:#9aa0a6"></i>まだ</span></div>`;
 
-let H=null,HDIR=(st.hdir||'s2n'),HRES=(st.hres||{}),HYOU_MODE=(HRES[HDIR]||HRES.s2n||HRES.n2s)?'res':'detail';
+let H=null,HDIR=(st.hdir||'s2n'),HRES=(st.hres||{}),HYOU_MODE='res';
+addEventListener('hashchange',()=>{if(location.hash==='#hyou')HYOU_MODE='res'},true);
 function hResHtml(){
  const r=HRES[HDIR]||HRES.s2n||HRES.n2s||{len:17,ok:0,done:[]};
  const dn=r.done||[],okc=dn.filter(d=>d.ok).length,idkc=dn.filter(d=>d.idk).length,ngc=dn.length-okc-idkc;
  const msg=`<div style="font-size:26px;font-weight:800;color:var(--g)">${r.ok} / ${r.len||17} 正解</div><div style="font-size:21px;font-weight:800;line-height:1.7"><span class="dg">○ 正解 ${okc}</span><br><span class="dr">× まちがい ${ngc}</span><br><span class="dy">△ わからない ${idkc}</span></div><div class="note" style="color:var(--ink)">右上の「詳細判定確認」で<br>これまでの記録を確認できます</div>`;
- return `<div class="hyh"><h2 style="margin:0">判定結果　<span style="color:var(--ink)">${r.ok} / ${r.len||17} 正解</span></h2><span class="rbtn"><button class="btn line${HDIR==='s2n'?' on':''}" data-hdir="s2n">記号 → 名前</button><button class="btn line${HDIR==='n2s'?' on':''}" data-hdir="n2s">名前 → 記号</button></span><button class="btn" id="hdetail">詳細判定確認</button></div>${resTbl(dn,msg)}`;
+ return `<div class="hyh"><h2 style="margin:0">判定結果　<span style="color:var(--ink)">${dn.length?`${r.ok} / ${r.len||17} 正解`:''}</span></h2><span class="rbtn"><button class="btn line${HDIR==='s2n'?' on':''}" data-hdir="s2n">記号 → 名前</button><button class="btn line${HDIR==='n2s'?' on':''}" data-hdir="n2s">名前 → 記号</button></span><button class="btn" id="hdetail">詳細判定確認</button></div>${resTbl(dn,dn.length?msg:`<div style="font-size:18px;font-weight:800;color:var(--g);line-height:1.6">まだ判定テストを<br>していません</div><a class="btn" href="#hantei">判定する</a>`)}`;
 }
 VIEWS.hyou=()=>location.hash==='#hyou'&&HYOU_MODE==='res'?hResHtml():`<div class="hyh"><h2 style="margin:0">判定詳細</h2><span></span><span class="flex" style="margin:0;gap:8px"><button class="btn line" id="clear">記録を消す</button><button class="btn line" id="hback">判定結果へ戻る</button></span></div>
 ${grid17()}
