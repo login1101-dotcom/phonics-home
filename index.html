@@ -368,6 +368,11 @@ body .hyh:has(.rbtn){margin-top:4px}
 }
 </style>
 <style>#app>.hdir:first-child,#app>.dq1 .hdir{margin-top:6px}</style>
+<style>/* スマホ：練習するのボタンにも記号・名前を出す */
+.mpp a .mpv{display:flex;flex-basis:100%;width:100%;align-items:center;justify-content:center;gap:5px;font-size:15px;line-height:1.4;color:#222;white-space:nowrap}
+.mpp a:has(.mpv){flex-direction:column;height:auto;min-height:52px;padding-top:4px;padding-bottom:4px}
+.mpp a .mpv .ar{color:#888;font-size:12px}
+</style>
 </head>
 <body>
 <header>
@@ -706,7 +711,7 @@ VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
 const PC_RENSHU=VIEWS.renshu;
 VIEWS.renshu=()=>MQ.matches?'<div class="card mren"><h3>練習する</h3><p class="mps">クイズカルタを選ぶ</p>'+mPrac()+'</div>':PC_RENSHU();
 function mPrac(){const t=document.createElement('template');t.innerHTML=PC_RENSHU();
- return '<div class="mpp">'+[...t.content.querySelectorAll('a')].map(a=>`<a href="${a.getAttribute('href')}">${a.querySelector('small').textContent.replace('記号を見て、名前を選ぶ','記号→名前').replace('名前を見て、記号を選ぶ','名前→記号')}</a>`).join('')+'</div>'}
+ return '<div class="mpp">'+[...t.content.querySelectorAll('a')].map(a=>`<a href="${a.getAttribute('href')}">${/\?m=/.test(a.getAttribute('href'))?'<span class="mpv">'+a.querySelector('.pv').innerHTML+'</span>':''}${a.querySelector('small').textContent.replace('記号を見て、名前を選ぶ','記号→名前').replace('名前を見て、記号を選ぶ','名前→記号')}</a>`).join('')+'</div>'}
 /* 5枚とも1枚目（母音表）と同じ高さにする。入りきらない中身は縮める */
 function mFit(){const p=[...document.querySelectorAll('.mpg')];if(!p.length)return;const was=p.map(e=>e.hidden);
  p.forEach((e,i)=>{e.hidden=i!==0;e.style.height='';e.firstElementChild.style.zoom=1});const H=p[0].offsetHeight;
