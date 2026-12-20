@@ -360,6 +360,13 @@ body .mp .mpg .mps{margin:0 0 8px;font-weight:700;font-size:14px}
 .mren h3{font-size:18px;margin:0 0 8px}
 .mren .mps{margin:0 0 8px;font-weight:700;font-size:14px}
 </style>
+<style>/* スマホの判定表：いちばん上の「判定結果」の行をなくし、ボタンを低く */
+@media(max-width:600px){
+body .hyh:has(.rbtn) h2{display:none}
+body .hyh:has(.rbtn) .btn{height:28px;min-height:28px;line-height:1}
+body .hyh:has(.rbtn){margin-top:4px}
+}
+</style>
 </head>
 <body>
 <header>
