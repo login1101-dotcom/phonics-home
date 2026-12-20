@@ -209,7 +209,7 @@ circle.dhi{fill:#3b6fd8!important;transition:fill .2s}
 @media(min-width:601px) and (max-width:1060px){.sls>.hero>div:last-child{padding-right:42px}}
 @media(min-width:1020px){.sls>.hero h3,.sls>.hero h3.h3b{font-size:clamp(19px,1.65vw,24px);white-space:nowrap}.hero .fcs{flex-wrap:nowrap;gap:8px}}
 .hhint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:8px 10px;max-width:520px;margin:0 auto}.hhint-l{grid-column:1;grid-row:1/3;position:relative;justify-self:end}.hhint-l>span{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);font-weight:700;color:var(--sub);font-size:15px;white-space:nowrap}.hhint-r{grid-column:2;grid-row:1;position:relative;justify-self:start}.hhint-r2{grid-column:2;grid-row:2;justify-self:start}.hhint .btn{min-height:36px;padding:4px 14px;font-size:15px;white-space:nowrap}.hhint-r .btn,.hhint-r2 .btn{min-width:152px}.dq1 .hhint{max-width:640px;gap:8px}.hexw{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);font-weight:700;font-size:18px;white-space:nowrap}.hexw[hidden]{display:none}@media(max-width:600px){.hhint .btn{padding:4px 10px;font-size:13.5px}.hhint-r .btn,.hhint-r2 .btn{min-width:136px}.hhint-l>span{right:calc(100% + 6px);font-size:13.5px}.hexw{position:static;transform:none;display:block;margin-top:6px;white-space:normal;font-size:16px}}
-.drn{width:100%}.dapp{position:absolute;opacity:0;border:0;background:#f7f7f2;transform-origin:0 0;pointer-events:none}.dbd:has(.dq1){padding:6px 16px}.dq1{width:100%}.dq1 .hdir{margin:0 0 6px}.dq1 .card{padding:6px 14px;margin:0}.dq1 .big{margin:4px 0 8px;position:relative;font-size:54px;line-height:1.1}.dq1 .bar,.dq1 .chs{max-width:640px}.dq1 .chs{margin:8px auto 2px;gap:8px}.dq1 .ch{min-height:48px;font-size:24px}.dq1 .ch.idk{font-size:18px;min-height:40px}.dq1 .dmsg,.hq .dmsg{position:absolute;left:calc(50% + 90px);top:50%;transform:translateY(-50%);font:800 24px "Noto Sans JP",sans-serif;min-height:0;white-space:nowrap}.hq .big{position:relative}.hq .dmsg{left:calc(50% + 125px)}
+.drn{width:100%}.dg17{flex:none;width:100%;max-width:944px;text-align:left}body .dg17 .vt{width:100%;grid-template-columns:36px minmax(0,2fr) minmax(0,3fr) minmax(0,1.15fr)}body .dg17 .vt .vc{display:flex!important;flex-flow:row wrap!important;align-items:center;align-content:center}body .dg17 .vt .vr{display:contents}body .dg17 .vt .vc .tri.cm{width:auto!important;flex:0 0 auto!important;padding:3px 6px 3px 2px!important}body .dg17 .vt .vc .tri.cm .tw{width:40px!important}body .dg17 .vt-msg{display:none!important}body .dg17 .vt .vc .tri.cm .tt{min-width:124px}.dg17 .tri.mk{outline:3px solid var(--ink);border-radius:8px}.dapp{position:absolute;opacity:0;border:0;background:#f7f7f2;transform-origin:0 0;pointer-events:none}.dbd:has(.dq1){padding:6px 16px}.dq1{width:100%}.dq1 .hdir{margin:0 0 6px}.dq1 .card{padding:6px 14px;margin:0}.dq1 .big{margin:4px 0 8px;position:relative;font-size:54px;line-height:1.1}.dq1 .bar,.dq1 .chs{max-width:640px}.dq1 .chs{margin:8px auto 2px;gap:8px}.dq1 .ch{min-height:48px;font-size:24px}.dq1 .ch.idk{font-size:18px;min-height:40px}.dq1 .dmsg,.hq .dmsg{position:absolute;left:calc(50% + 90px);top:50%;transform:translateY(-50%);font:800 24px "Noto Sans JP",sans-serif;min-height:0;white-space:nowrap}.hq .big{position:relative}.hq .dmsg{left:calc(50% + 125px)}
 @media(max-width:600px){.tophd .dots{position:static;transform:none;order:3;width:100%;justify-content:center}.dbd:has(.dq1){justify-content:flex-start;padding:12px 10px}.dq1 .dmsg,.hq .dmsg{position:static;display:block;font-size:17px;min-height:1.4em;margin-top:4px;background:none;padding:0;transform:none;white-space:normal}}
 </style>
 <style>.susumi{position:absolute;left:0;font:800 20px/1.3 "M PLUS Rounded 1c",sans-serif;color:var(--g);white-space:nowrap}@media(max-width:700px){.susumi{position:static;font-size:15px}}.sw+.loop,.loop{margin-top:4px}</style>
@@ -771,6 +771,18 @@ const dLit=i=>document.querySelectorAll('.loop .ln').forEach((x,k)=>x.classList.
 const dFitB=b=>{const c=[...b.children],cs=getComputedStyle(b),av=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),n=c.reduce((s,x)=>s+x.offsetHeight,0)+12*(c.length-1);if(n>av)c.forEach(x=>x.style.zoom=Math.max(.4,av/n).toFixed(3));return b};
 const dShow=(sec,no,t,sub,body)=>dFitB(dPan(sec,`<div class="dhd">${no?`<span class="dno">${no}</span>`:''}<span>${t}</span><small>${sub}</small></div><div class="dbd">${body}</div>`).querySelector('.dbd'));
 const dIn=async(els,ms)=>{els.forEach(x=>x.classList.add('dhid'));for(const x of els){await wait(ms);x.classList.remove('dhid')}};
+/* 実演の各場面の最初の絵。横に動く前に用意して、下の画面が一瞬見えないようにする */
+const dGrid=rec=>{const keep=st;st={rec,runs:0};const h=grid17();st=keep;return h};
+const dStill=(sec,b)=>{const p=sec.querySelector('.dpan');p.style.animation='none';return b};
+const PRE={
+ 3:sec=>{const b=dShow(sec,3,'練習する','クイズカルタを選んで、すぐ始められます',`<div class="drn">${PC_RENSHU()}</div>`);b.querySelector('.drn h2')?.remove();return dStill(sec,dFitB(b))},
+ 4:sec=>{const b=dShow(sec,2,'表で苦手を見る','青 ＝ 覚えた　黄 ＝ あと少し　赤 ＝ 苦手',`<div class="dg17"></div>`),w=b.querySelector('.dg17'),full={};
+  V.forEach(v=>{const q={};FACES.forEach(([f])=>q[f]={ok:4,all:4});full[v.id]=q});w.innerHTML=dGrid(full);/* 一番長くなる中身で、高さに入るまで縮める */
+  for(let z=1;z>.5&&w.getBoundingClientRect().height>b.clientHeight-14;z-=.03)w.style.zoom=(z-.03).toFixed(2);
+  w.innerHTML=dGrid({});return dStill(sec,b)},
+ 5:sec=>{const b=dShow(sec,4,'ヒントを読む','覚えにくい音は、記事と動画でくわしく',`<div class="d5t"><b>/ə/</b><span>シュワーは、力を抜いた、あいまいな「ア」</span></div><div class="d5"><div class="d5c"><em>記事</em><span class="d5p"><img src="/img/kiji-schwa.jpg" alt="" width="900" height="560"></span><b>シュワー（/ə/）とは</b></div><div class="d5c"><em>動画</em><span class="d5p"><img src="https://i.ytimg.com/vi/oP-0fIqmDnE/mqdefault.jpg" alt="" width="320" height="180"><i>▶</i></span><b>short o と long o、<br>short oo と long oo</b></div></div>`);b.querySelectorAll('.d5c').forEach(x=>x.classList.add('dhid'));return dStill(sec,b)},
+ 6:sec=>dStill(sec,dShow(sec,'','覚える最短コース','クイズカルタをどんどんやることが、覚える最短コースです',`<div class="dart"><b>1日数分でも、早い人なら1週間程度で覚えられます</b><p>発音記号を覚えて、ここを卒業したら</p><p>音読や多読で英語を習得しましょう</p></div>`))
+};
 const SCN=[
  async sec=>{dLit(-1);const q=x=>[...sec.querySelectorAll(x)],show=n=>q(`[data-s="${n}"]`).forEach(e=>e.classList.add('on')),cw=sec.querySelector('#chartwrap');
   q('.stg').forEach(e=>e.classList.toggle('on',e.id!=='shortaup'));q('.vbox').forEach(e=>e.classList.remove('on'));cw?.classList.remove('dim');const off=()=>{q('.abox.on').forEach(e=>e.classList.remove('on'));q('.fcr').forEach(e=>e.classList.remove('fcr'));q('.dhi').forEach(e=>e.classList.remove('dhi'))};off();dTri1();
@@ -791,7 +803,7 @@ const SCN=[
   await wait(600)},
  async sec=>{dLit(1);const demoDone=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));const demoMsg=`<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div><div style="font-size:21px;font-weight:800;line-height:1.7"><span class="dg">○ 正解 14</span><br><span class="dr">× まちがい 2</span><br><span class="dy">△ わからない 1</span></div>`;const b=sec.querySelector('.dpan .dbd')||dShow(sec,2,'まとめの表','テストの結果は、まとめの表で確認できます',`<div class="dq1">${resTbl(demoDone,demoMsg)}</div>`);await at(3.6)},
  async sec=>{dLit(2);/* 本物の「練習する」→「記号→名前」に進んで見せる */
-  const b=dShow(sec,3,'練習する','クイズカルタを選んで、すぐ始められます',`<div class="drn">${PC_RENSHU()}</div>`);b.querySelector('.drn h2')?.remove();dFitB(b);
+  const b=PRE[3](sec);
   const f=document.createElement('iframe');f.className='dapp';f.src='/apps/karuta/cards_ipa-vs-name?m=s2n&demo=1';f.title='練習の実演';f.tabIndex=-1;f.scrolling='no';f.style.cssText='width:900px;height:900px';/* 先に大きさを決めてパソコンの形で開く */b.parentNode.appendChild(f);
   await at(2.2);await dTap(b.querySelector('a[href*="m=s2n"]'));await wait(200);
   const doc=()=>f.contentDocument,q=x=>doc()?.querySelector(x);for(let i=0;i<50&&!(q('#qbtn')&&doc().readyState==='complete');i++)await wait(100);
@@ -806,16 +818,14 @@ const SCN=[
   await at(8.8);await tap(card(false));
   await at(10.8);await tap(card(true));
   await at(13);await tap(card(true));await at(14.3)},
- async sec=>{dLit(3);const draw=(n,ok,m)=>{const keep=st,v=vn(n),q={};if(ok!=null)FACES.forEach(([f])=>q[f]={ok,all:4});st={rec:{[v.id]:q},runs:0};const s=tri(v,m?120:90,m);st=keep;return s};
-  const O={O:[['short o','short oo'],['long o','long oo','ow sound','oi sound','or sound'],[]]};
-  const b=dShow(sec,2,'表で苦手を見る','17個の母音のうち、どれが苦手かひと目でわかる',`<div class="d3"><div class="d3t"><div></div><div class="d3h">短母音</div><div class="d3h">二重母音</div><div class="d3h">曖昧母音</div>${TBL.map(([L,cs])=>`<div class="d3l">${L}</div>`+(O[L]||cs).map(c=>`<div class="d3c">${c.map(n=>`<div class="d3i" data-n="${n}"><span class="d3v">${draw(n)}</span><b>${n}<br>/${esc(vn(n).s)}/</b></div>`).join('')}</div>`).join('')).join('')}</div><div class="d3g"><span class="dtt">${draw('short a',4,'m4')}</span><b class="dg">青 ＝ 覚えた</b><b class="dy">黄 ＝ あと少し</b><b class="dr">赤 ＝ 苦手</b></div></div>`);
-  const it=[...b.querySelectorAll('.d3i')],set=(x,ok)=>x.querySelector('.d3v').innerHTML=draw(x.dataset.n,ok),bad=it.filter(x=>x.dataset.n in DBAD);
-  for(let i=0;i<it.length;i++){await at(.6+i*.15);set(it[i],DBAD[it[i].dataset.n]??4)}
-  await at(5.1);bad.forEach(x=>x.classList.add('mk'));/* 苦手な3つを枠で示す */
-  await at(9.9);bad.forEach(x=>set(x,DBAD[x.dataset.n]?4:2));await at(12);bad.forEach(x=>set(x,4));await at(14.6)},
- async sec=>{dLit(3);const b=dShow(sec,4,'ヒントを読む','覚えにくい音は、記事と動画でくわしく',`<div class="d5t"><b>/ə/</b><span>シュワーは、力を抜いた、あいまいな「ア」</span></div><div class="d5"><div class="d5c"><em>記事</em><span class="d5p"><img src="/img/kiji-schwa.jpg" alt="" width="900" height="560"></span><b>シュワー（/ə/）とは</b></div><div class="d5c"><em>動画</em><span class="d5p"><img src="https://i.ytimg.com/vi/oP-0fIqmDnE/mqdefault.jpg" alt="" width="320" height="180"><i>▶</i></span><b>short o と long o、<br>short oo と long oo</b></div></div>`);
-  const[p,q]=b.querySelectorAll('.d5c');p.classList.add('dhid');q.classList.add('dhid');await at(4.4);p.classList.remove('dhid');await at(5.6);q.classList.remove('dhid');await at(7.9);await dTap(p.querySelector('.d5p'));await wait(700)},
- async sec=>{dLit(-1);const b=dShow(sec,'','覚える最短コース','クイズカルタをどんどんやることが、覚える最短コースです',`<div class="dart"><b>1日数分でも、早い人なら1週間程度で覚えられます</b><p>発音記号を覚えて、ここを卒業したら</p><p>音読や多読で英語を習得しましょう</p></div>`);await at(14.6)}
+ async sec=>{dLit(3);const b=PRE[4](sec),w=b.querySelector('.dg17'),rec={},set=(n,ok)=>{const q={};FACES.forEach(([f])=>q[f]={ok,all:4});rec[vn(n).id]=q},
+   draw=mark=>{w.innerHTML=dGrid(rec);if(mark)w.querySelectorAll('.tri.cm').forEach(a=>{if(a.querySelector('.nw').textContent in DBAD)a.classList.add('mk')})},ns=V.map(v=>v.n);
+  for(let i=0;i<ns.length;i++){await at(.6+i*.15);set(ns[i],DBAD[ns[i]]??4);draw()}
+  await at(5.1);draw(true);/* 苦手な3つを枠で示す */
+  await at(9.9);for(const n in DBAD)set(n,DBAD[n]?4:2);draw(true);await at(12);for(const n in DBAD)set(n,4);draw(true);await at(14.6)},
+ async sec=>{dLit(3);const b=PRE[5](sec);
+  const[p,q]=b.querySelectorAll('.d5c');await at(4.4);p.classList.remove('dhid');await at(5.6);q.classList.remove('dhid');await at(7.9);await dTap(p.querySelector('.d5p'));await wait(700)},
+ async sec=>{dLit(-1);PRE[6](sec);await at(14.6)}
 ];
 function dFit(sec){const si=sec.querySelector('.si');si.style.zoom=1;const cs=getComputedStyle(sec),av=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,h=si.scrollHeight;si.style.zoom=h>av?Math.max(.3,av/h).toFixed(3):1}
 function dTri1(){const t=$('#dtri1');if(!t||t.innerHTML)return;const keep=st;st={rec:{},runs:0};t.innerHTML=tri(vn('short a'),110,'m4');st=keep}
@@ -824,7 +834,7 @@ function dRestore(){blk(false);document.querySelectorAll('.stg').forEach(e=>e.cl
 function dBtn(){dVBtn();const b=$('#dbtn');if(b){b.innerHTML=dSeg('自動再生',D.on);b.setAttribute('aria-label',D.on?'自動の実演を止める':'使い方を自動で見る')}}
 const s2Init=sec=>{const b=dShow(sec,1,'判定する','段1 判定：記号 ⇄ 名前',dQ(vn('short oo'),0,['short oo','long i','short e','or sound'].map(vn)));const p=sec.querySelector('.dpan');if(p)p.style.animation='none';return b};
 async function dRun(){dHush();D.tm.forEach(clearTimeout);D.tm=[];const tk=++D.tk;dBtn();if(!D.on||!slEl())return;await wait(900);
- for(let k=0;;k=(k+1)%SCN.length){if(tk!==D.tk||!slEl())return;if(k===0){const dd=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));dShow(slEl().children[2],2,'まとめの表','テストの結果は、まとめの表で確認できます',`<div class="dq1">${resTbl(dd,'<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div>')}</div>`)}if(k===1)s2Init(slEl().children[1]);await dGo(k);if(tk!==D.tk)return;D.k=k;const sec=slEl().children[k];dSay(k);await SCN[k](sec);let p;do{p=D.sp;await p}while(p!==D.sp&&tk===D.tk);if(tk!==D.tk)return;const c=$('#dcur');if(c)c.style.opacity=0}}
+ for(let k=0;;k=(k+1)%SCN.length){if(tk!==D.tk||!slEl())return;if(k===0){const dd=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));dShow(slEl().children[2],2,'まとめの表','テストの結果は、まとめの表で確認できます',`<div class="dq1">${resTbl(dd,'<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div>')}</div>`)}if(k===1)s2Init(slEl().children[1]);if(PRE[k])PRE[k](slEl().children[k]);await dGo(k);if(tk!==D.tk)return;D.k=k;const sec=slEl().children[k];dSay(k);await SCN[k](sec);let p;do{p=D.sp;await p}while(p!==D.sp&&tk===D.tk);if(tk!==D.tk)return;const c=$('#dcur');if(c)c.style.opacity=0}}
 function dStop(){if(!D.on)return;D.on=false;D.tk++;dHush();D.tm.forEach(clearTimeout);D.tm=[];dRestore();dBtn()}
 for(const ev of['pointerdown','wheel','keydown'])document.addEventListener(ev,e=>{if(D.on&&e.isTrusted&&e.target.closest&&e.target.closest('.sw')&&!e.target.closest('#dbtn,#dvoice'))dStop()},{capture:true,passive:true});
 document.addEventListener('click',e=>{if(!e.target.closest('#dvoice'))return;const v=e.target.closest('[data-v]');if(v&&(v.dataset.v==='1')===!!D.voice)return;D.voice=!D.voice;dVBtn();if(D.on)dSay(D.k);else dHush();});
