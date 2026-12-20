@@ -227,6 +227,19 @@ body .sls>.hero h3,body .sls>.hero p{font-size:17px}
 body .hhint .hhint-r .btn,body .hhint .hhint-r2 .btn{min-width:0}
 }
 </style>
+<style>/* スマホのTOP（1枚ずつ） */
+.mpg[hidden]{display:none}
+.mpg{padding:10px;text-align:center}
+.mpg>h3{font-size:19px;margin:10px 0 8px}
+.mpg>h2{margin-top:0}
+.mpg .prac{width:100%!important}
+.mpg .mt{position:static;text-align:left}
+.mpnav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px}
+.mpnav .btn{min-height:44px;min-width:110px}
+.mpnav .btn:disabled{opacity:.3}
+.mpn{font-weight:700;color:var(--sub)}
+.mph{font-size:18px;margin:12px 0 6px}
+</style>
 </head>
 <body>
 <header>
@@ -537,6 +550,28 @@ for(const ev of['pointerdown','wheel','keydown'])document.addEventListener(ev,e=
 document.addEventListener('click',e=>{if(!e.target.closest('#dvoice'))return;D.voice=!D.voice;dVBtn();if(D.on)dSay(D.k);else dHush();});
 document.addEventListener('click',e=>{if(!e.target.closest('#dbtn'))return;if(D.on)dStop();else{D.on=true;dRestore();dRun()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]'),sl=slEl();if(!a||!sl)return;e.preventDefault();sl.scrollTo({left:0,behavior:'auto'});if(D.on){D.tk++;dRestore();dRun()}});
+/* スマホのTOP：自動再生も音声もなし。発音表→説明→判定→結果→練習を1枚ずつ見せる（パソコンは今のまま） */
+const MQ=matchMedia('(max-width:600px)');let MI=0;
+const PC_TOP=VIEWS.top;
+VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
+ const t=document.createElement('template');t.innerHTML=html;const c=t.content,sw=c.querySelector('.sw'),hero=sw.querySelector('.hero');
+ const chart=hero.querySelector('.btw').outerHTML,text=hero.children[1];
+ text.querySelectorAll('.stg').forEach(e=>e.classList.remove('stg'));text.querySelector('a.btn')?.parentElement.remove();
+ const btn=(h,label)=>`<p><a class="btn big" href="${h}">${label}</a></p>`;
+ const pages=[chart,text.innerHTML,
+  `<h3>判定テスト（1分）</h3><p>17個の母音のうち、今どれがわからないのかを確認します。</p>`+btn('#hantei','判定する'),
+  `<h3>判定の結果</h3>${miniTbl()}`+btn('#hyou','判定表を見る'),
+  VIEWS.renshu()];
+ const box=document.createElement('div');box.className='mp';
+ box.innerHTML=pages.map((p,i)=>`<section class="card mpg"${i===MI?'':' hidden'}>${p}</section>`).join('')+
+  `<div class="mpnav"><button class="btn line" data-mp="-1"${MI?'':' disabled'}>‹ 前へ</button><span class="mpn">${MI+1} / ${pages.length}</span><button class="btn" data-mp="1"${MI<pages.length-1?'':' disabled'}>次へ ›</button></div><h2 class="mph">進み方</h2>`;
+ sw.replaceWith(box);const d=document.createElement('div');d.append(c);return d.innerHTML};
+function mGo(step){const p=[...document.querySelectorAll('.mpg')];if(!p.length)return;const k=Math.min(p.length-1,Math.max(0,MI+step));if(k===MI)return;MI=k;p.forEach((e,i)=>e.hidden=i!==MI);
+ $('.mpn').textContent=(MI+1)+' / '+p.length;$('[data-mp="-1"]').disabled=!MI;$('[data-mp="1"]').disabled=MI===p.length-1;scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b)mGo(+b.dataset.mp)});
+{let x0=null,y0=0;document.addEventListener('touchstart',e=>{const m=e.target.closest('.mpg');x0=m?e.touches[0].clientX:null;y0=m?e.touches[0].clientY:0},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)mGo(dx<0?1:-1)},{passive:true})}
+MQ.addEventListener('change',()=>{dHush();render()});
 function render(){const h=(location.hash||'#top').slice(1);navDraw(h.startsWith('v-')?'hyou':h);
  const o=$('#sls'),si=o?Math.round(o.scrollLeft/(o.clientWidth+12)):0;
  app.innerHTML=h.startsWith('v-')?VIEWS.vowel(h.slice(2)):(VIEWS[h]||VIEWS.top)();
