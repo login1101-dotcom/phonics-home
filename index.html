@@ -496,6 +496,11 @@ body .dctl .dbtn{display:inline-flex;align-items:center;gap:2px;height:30px;padd
 .dbtn i.sel{background:var(--g);color:#fff}
 .onemin{display:block;margin:2px 0 0}
 </style>
+<style>/* スマホの進み方2は長い言い方 */
+.sp2{display:none}
+@media(max-width:600px){.pc2{display:none}.sp2{display:inline;white-space:nowrap}}
+@media(max-width:350px){.sp2{font-size:12px}}
+</style>
 </head>
 <body>
 <header>
@@ -593,7 +598,7 @@ VIEWS.top=()=>`
 
 <div class="loop">
  <a class="ln" href="#hantei"><b><span class="no">1</span><span class="redb">判定する</span></b><small>17母音のテストです</small><span class="app">テスト結果が表に反映されます</span></a><span class="ar">→</span>
- <a class="ln" href="#hyou"><b><span class="no">2</span>表で苦手を見る</b><small>わからないところが<br>ひと目でわかります</small></a><span class="ar">→</span>
+ <a class="ln" href="#hyou"><b><span class="no">2</span><span class="pc2">表で苦手を見る</span><span class="sp2">表で苦手を確認する（判定結果をみる）</span></b><small>わからないところが<br>ひと目でわかります</small></a><span class="ar">→</span>
  <a class="ln" href="#renshu"><b><span class="no">3</span>練習する</b><small>クイズで練習して<br>覚えましょう</small></a><span class="ar">→</span>
  <a class="ln" href="#tips"><b><span class="no">4</span>tips（ヒントを読む）</b><small>覚えやすくなるヒントを<br>のぞいてみましょう</small></a>
 </div>
