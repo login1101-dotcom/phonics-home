@@ -391,7 +391,11 @@ body .chs+.hhint{margin-top:16px}
 body .hq .big,body .dq1 .big{position:relative}
 body .hq .dmsg,body .dq1 .dmsg{position:absolute;display:block;left:calc(50% + 90px);right:auto;top:50%;transform:translateY(-50%);margin:0;padding:0;background:none;min-height:0;font:800 24px/1.3 "Noto Sans JP",sans-serif;white-space:nowrap}
 @media(max-width:600px){
-body .hq .dmsg,body .dq1 .dmsg{left:auto;right:0;width:min-content;word-break:keep-all;font-size:15px;line-height:1.3;white-space:normal;text-align:center}
+body .hq .big,body .dq1 .big{padding-right:64px}
+body .hq .dmsg,body .dq1 .dmsg{left:auto;right:-4px;font-size:15px;white-space:nowrap}
+}
+@media(max-width:600px){body .q.hq .big.nmq{font-size:32px;white-space:nowrap;line-height:1.6}}
+@media(max-width:350px){body .hq .dmsg,body .dq1 .dmsg{font-size:13.5px}body .q.hq .big.nmq{font-size:28px}
 }
 </style>
 </head>
@@ -573,7 +577,7 @@ function hDraw(){
  <div class="card q hq" style="background:#fff;color:#1c2a27">
  <div class="meta">${H.i+1} / ${H.qs.length}　｜　${dir==='s2n'?'この記号の名前は？':'この名前の記号は？'}</div>
  <div class="bar"><i style="width:${H.i/H.qs.length*100}%"></i></div>
- <div class="big">${esc(show)}<span class="dmsg" id="hmsg"></span></div>
+ <div class="big${String(show).startsWith('/')?'':' nmq'}">${esc(show)}<span class="dmsg" id="hmsg"></span></div>
  <div class="chs" id="chs">${opts.map(o=>`<button class="ch" data-a="${o===v?1:0}">${esc(lab(o))}</button>`).join('')}<button class="ch idk" data-a="idk">わからない</button></div>
  <div class="hhint"><span class="hhint-l"><span>ヒント</span><button class="btn line" data-ipa="${v.id}">母音の音を聞く</button></span><span class="hhint-r"><button class="btn line" id="hexbtn" aria-expanded="false">例単語を見る</button><span id="hexw" class="hexw" hidden>${v.ex.map(hl).join(', ')}</span></span><span class="hhint-r2"><button class="btn line" data-say="${esc(v.ex.join(', '))}">例単語の音を聞く</button></span></div>
  </div>`}
