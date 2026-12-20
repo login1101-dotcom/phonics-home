@@ -384,6 +384,9 @@ body .hhint .btn{width:100%!important;min-width:0!important;height:38px;min-heig
 }
 @media(max-width:350px){body .hhint .btn{font-size:12px}}
 </style>
+<style>/* 判定：ヒントは「わからない」の下 */
+body .chs+.hhint{margin-top:16px}
+</style>
 </head>
 <body>
 <header>
@@ -564,8 +567,8 @@ function hDraw(){
  <div class="meta">${H.i+1} / ${H.qs.length}　｜　${dir==='s2n'?'この記号の名前は？':'この名前の記号は？'}</div>
  <div class="bar"><i style="width:${H.i/H.qs.length*100}%"></i></div>
  <div class="big">${esc(show)}<span class="dmsg" id="hmsg"></span></div>
- <div class="hhint"><span class="hhint-l"><span>ヒント</span><button class="btn line" data-ipa="${v.id}">母音の音を聞く</button></span><span class="hhint-r"><button class="btn line" id="hexbtn" aria-expanded="false">例単語を見る</button><span id="hexw" class="hexw" hidden>${v.ex.map(hl).join(', ')}</span></span><span class="hhint-r2"><button class="btn line" data-say="${esc(v.ex.join(', '))}">例単語の音を聞く</button></span></div>
  <div class="chs" id="chs">${opts.map(o=>`<button class="ch" data-a="${o===v?1:0}">${esc(lab(o))}</button>`).join('')}<button class="ch idk" data-a="idk">わからない</button></div>
+ <div class="hhint"><span class="hhint-l"><span>ヒント</span><button class="btn line" data-ipa="${v.id}">母音の音を聞く</button></span><span class="hhint-r"><button class="btn line" id="hexbtn" aria-expanded="false">例単語を見る</button><span id="hexw" class="hexw" hidden>${v.ex.map(hl).join(', ')}</span></span><span class="hhint-r2"><button class="btn line" data-say="${esc(v.ex.join(', '))}">例単語の音を聞く</button></span></div>
  </div>`}
 function hAnswer(b){const {v}=H.qs[H.i];const idk=b.dataset.a==='idk',ok=b.dataset.a==='1';
  document.querySelectorAll('#chs .ch').forEach(x=>{x.disabled=true;if(x.dataset.a==='1')x.classList.add('ok')});if(!ok&&!idk)b.classList.add('ng');
@@ -640,7 +643,7 @@ function dPan(sec,h){let p=sec.querySelector('.dpan');if(h==null){p?.remove();re
 async function dGo(k){const sl=slEl(),w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w);document.querySelectorAll('#dots button').forEach((d,j)=>d.classList.toggle('on',j===k));if(i===k)return;sl.scrollTo({left:k*w,behavior:k===0?'auto':'smooth'});await wait(k===0?150:750)}
 const DBAD={'short u':0,'short i':0,'Schwa':2};/* 2枚目の結果（正解14・まちがい2・わからない1）と同じ */
 /* 2枚目：本物の判定画面と同じ形 */
-const dQ=(v,i,opts)=>`<div class="dq1"><div class="hdir"><button class="on">記号 → 名前</button><button>名前 → 記号</button></div><div class="card q hq" style="background:#fff;color:#1c2a27"><div class="meta">${i+1} / 17　｜　この記号の名前は？</div><div class="bar"><i style="width:${i/17*100}%"></i></div><div class="big">/${esc(v.s)}/<span class="dmsg"></span></div><div class="hhint"><span class="hhint-l"><span>ヒント</span><button class="btn line">母音の音を聞く</button></span><span class="hhint-r"><button class="btn line">例単語を見る</button></span><span class="hhint-r2"><button class="btn line">例単語の音を聞く</button></span></div><div class="chs">${opts.map(o=>`<button class="ch" data-dm="${o===v?1:0}">${esc(o.n)}</button>`).join('')}<button class="ch idk">わからない</button></div></div></div>`;
+const dQ=(v,i,opts)=>`<div class="dq1"><div class="hdir"><button class="on">記号 → 名前</button><button>名前 → 記号</button></div><div class="card q hq" style="background:#fff;color:#1c2a27"><div class="meta">${i+1} / 17　｜　この記号の名前は？</div><div class="bar"><i style="width:${i/17*100}%"></i></div><div class="big">/${esc(v.s)}/<span class="dmsg"></span></div><div class="chs">${opts.map(o=>`<button class="ch" data-dm="${o===v?1:0}">${esc(o.n)}</button>`).join('')}<button class="ch idk">わからない</button></div><div class="hhint"><span class="hhint-l"><span>ヒント</span><button class="btn line">母音の音を聞く</button></span><span class="hhint-r"><button class="btn line">例単語を見る</button></span><span class="hhint-r2"><button class="btn line">例単語の音を聞く</button></span></div></div></div>`;
 const vn=n=>V.find(x=>x.n===n);
 const dLit=i=>document.querySelectorAll('.loop .ln').forEach((x,k)=>x.classList.toggle('dlit',k===i));
 /* 低い画面では、入りきるまで中身を縮める */
