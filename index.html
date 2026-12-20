@@ -481,6 +481,9 @@ body .prac a[href="#bunsho"],body .prac a[href="#seisa"]{justify-content:center;
 .dlr{box-sizing:border-box;min-height:clamp(18px,calc((100vh - 130px)/18),25px);min-height:clamp(18px,calc((100svh - 130px)/18),25px);line-height:1.15;padding-top:0;padding-bottom:0}
 .dlr i{width:12px;height:12px}
 </style>
+<style>/* 上のバーの「判定する」はいつも赤（点滅しない） */
+body #nav a[href="#hantei"]{background:var(--red)!important;color:#fff!important;opacity:1!important;animation:none!important}
+</style>
 </head>
 <body>
 <header>
@@ -785,7 +788,7 @@ const SCN=[
 ];
 function dFit(sec){const si=sec.querySelector('.si');si.style.zoom=1;const cs=getComputedStyle(sec),av=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,h=si.scrollHeight;si.style.zoom=h>av?Math.max(.3,av/h).toFixed(3):1}
 function dTri1(){const t=$('#dtri1');if(!t||t.innerHTML)return;const keep=st;st={rec:{},runs:0};t.innerHTML=tri(vn('short a'),110,'m4');st=keep}
-function blk(on){document.querySelectorAll('#nav a[href="#hantei"],.loop .redb,.hero a.btn[href="#hantei"]').forEach(e=>e.classList.toggle('blk',on))}
+function blk(on){document.querySelectorAll('.loop .redb,.hero a.btn[href="#hantei"]').forEach(e=>e.classList.toggle('blk',on))}
 function dRestore(){blk(false);document.querySelectorAll('.stg').forEach(e=>e.classList.toggle('on',e.id!=='shortaup'));document.querySelectorAll('.vbox').forEach(e=>e.classList.remove('on'));const cw=$('#chartwrap');cw?.classList.remove('dim');dSub('');dTri1();document.querySelectorAll('.abox.on').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.fcr').forEach(e=>e.classList.remove('fcr'));const sl=slEl();if(!sl)return;sl.querySelectorAll('.dhi').forEach(c=>c.classList.remove('dhi'));document.querySelectorAll('.dlit,.dfc').forEach(x=>x.classList.remove('dlit','dfc'));sl.querySelectorAll('.dcap,.dpan').forEach(x=>x.remove());$('#dcur')?.remove();const R=[null,VIEWS.hantei,VIEWS.hyou,VIEWS.renshu,VIEWS.hint,VIEWS.column,VIEWS.youtube];[...sl.children].forEach((c,k)=>{if(R[k])c.querySelector('.si').innerHTML=R[k]()});fitS()}
 function dBtn(){dVBtn();const b=$('#dbtn');if(b){b.innerHTML=D.on?'自動再生がオンです':'自動再生がオフです';b.setAttribute('aria-label',D.on?'自動の実演を止める':'使い方を自動で見る')}}
 const s2Init=sec=>{const b=dShow(sec,1,'判定する','段1 判定：記号 ⇄ 名前',dQ(vn('short oo'),0,['short oo','long i','short e','or sound'].map(vn)));const p=sec.querySelector('.dpan');if(p)p.style.animation='none';return b};
