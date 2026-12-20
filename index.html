@@ -484,6 +484,11 @@ body .prac a[href="#bunsho"],body .prac a[href="#seisa"]{justify-content:center;
 <style>/* 上のバーの「判定する」はいつも赤（点滅しない） */
 body #nav a[href="#hantei"]{background:var(--red)!important;color:#fff!important;opacity:1!important;animation:none!important}
 </style>
+<style>/* 「判定する」は進み方と同じ丸い形。（1分）はボタンの外 */
+body #nav a[href="#hantei"]{border-radius:20px!important;padding-left:14px!important;padding-right:14px!important}
+body .hero a.btn[href="#hantei"]{border-radius:40px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.onemin{font-weight:700;margin-left:4px;vertical-align:middle;white-space:nowrap}
+</style>
 </head>
 <body>
 <header>
@@ -566,7 +571,7 @@ VIEWS.top=()=>`
   ${SHOW_TRI1?'<div class="stg" data-s="5" id="dtri1"></div>':''}
   <h3 class="h3b stg" data-s="6">１週間以内に覚えられます</h3>
   <h3 class="h3c stg" data-s="7">まず最初は<br>今どれがわからないのか<br>判定テストで確認しましょう</h3>
-  <p class="stg" data-s="7" style="margin-top:2px"><a class="btn big" href="#hantei" style="line-height:1.25;flex-direction:column">判定する<br>（1分）</a></p>
+  <p class="stg" data-s="7" style="margin-top:2px"><a class="btn big" href="#hantei" style="line-height:1.25">判定する</a><span class="onemin">（1分）</span></p>
  </div>
 </section>
 <section class="card sl"><div class="si">${VIEWS.hantei()}</div></section>
