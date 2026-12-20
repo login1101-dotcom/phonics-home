@@ -367,6 +367,7 @@ body .hyh:has(.rbtn) .btn{height:28px;min-height:28px;line-height:1}
 body .hyh:has(.rbtn){margin-top:4px}
 }
 </style>
+<style>#app>.hdir:first-child,#app>.dq1 .hdir{margin-top:6px}</style>
 </head>
 <body>
 <header>
@@ -541,7 +542,7 @@ VIEWS.hantei=()=>{if(!H||H.i>=H.qs.length)hNew();return hDraw()};
 function hDraw(){
  const {v,dir}=H.qs[H.i];const opts=sh([v,...sh(V.filter(x=>x!==v)).slice(0,3)]);
  const show=dir==='s2n'?'/'+v.s+'/':v.n,lab=o=>dir==='s2n'?o.n:'/'+o.s+'/';
- return `<h2 style="margin:0 0 8px">段1 判定：記号 ⇄ 名前</h2>
+ return `
  <div class="hdir"><button class="${HDIR==='s2n'?'on':''}" data-hdir="s2n">記号 → 名前</button><button class="${HDIR==='n2s'?'on':''}" data-hdir="n2s">名前 → 記号</button></div>
  <div class="card q hq" style="background:#fff;color:#1c2a27">
  <div class="meta">${H.i+1} / ${H.qs.length}　｜　${dir==='s2n'?'この記号の名前は？':'この名前の記号は？'}</div>
