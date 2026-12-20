@@ -240,12 +240,16 @@ body .hhint .hhint-r .btn,body .hhint .hhint-r2 .btn{min-width:0}
 .mpn{font-weight:700;color:var(--sub)}
 .mph{font-size:18px;margin:12px 0 6px}
 </style>
+<style>header{padding-bottom:6px}
+.tipsmenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px;margin:0 auto}
+.tipsmenu .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 10px}
+@media(max-width:600px){#nav{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px}#nav a{white-space:nowrap;padding-left:9px;padding-right:9px;margin:0}}
+</style>
 </head>
 <body>
 <header>
   <h1><a href="/" style="color:#fff;text-decoration:none">55 English Tools</a></h1>
   <nav id="nav"></nav>
-  <div class="topfoot"><a href="/hatsuon-kigo-ichiran">発音記号一覧・アプリ</a>　<a href="/grammar-guide">文法</a>　<a href="/about">使える英語を身につけるために</a>　<a href="/contact">お問い合わせ</a>　<a href="/privacy">プライバシーポリシー</a>　© 55 English Tools</div>
 </header>
 
 <main id="app"></main>
@@ -267,7 +271,7 @@ const HINT={"short a":"口を横に広げて「エ」の口で「ア」。cat �
 const TBL=[['A',[['short a'],['long a','ar sound'],['Schwa']]],['E',[['short e'],['long e','er sound'],[]]],['I',[['short i'],['long i'],[]]],['O',[['short o','short oo'],[['long o'],['long oo'],['ow sound','oi sound'],['or sound']],[]]],['U',[['short u'],[],[]]]];
 const HL={"cat": "c[a]t", "camp": "c[a]mp", "bath": "b[a]th", "fan": "f[a]n", "fate": "f[a]te", "they": "th[ey]", "great": "gr[ea]t", "car": "c[ar]", "art": "[ar]t", "mark": "m[ar]k", "about": "[a]bout", "support": "s[u]pport", "pencil": "penc[i]l", "let": "l[e]t", "get": "g[e]t", "egg": "[e]gg", "fee": "f[ee]", "she": "sh[e]", "believe": "bel[ie]ve", "bird": "b[ir]d", "term": "t[er]m", "hurt": "h[ur]t", "fit": "f[i]t", "income": "[i]ncome", "it": "[i]t", "eye": "[eye]", "iron": "[ir]on", "idea": "[i]dea", "hot": "h[o]t", "not": "n[o]t", "lock": "l[o]ck", "book": "b[oo]k", "should": "sh[ou]ld", "put": "p[u]t", "note": "n[o]te", "no": "n[o]", "slow": "sl[ow]", "too": "t[oo]", "loose": "l[oo]se", "through": "thr[ou]gh", "house": "h[ou]se", "out": "[ou]t", "count": "c[ou]nt", "boy": "b[oy]", "joy": "j[oy]", "join": "j[oi]n", "for": "f[or]", "sort": "s[or]t", "storm": "st[or]m", "but": "b[u]t", "fun": "f[u]n", "come": "c[o]me"};
 const hl=w=>esc(HL[w]||w).replace(/\[([a-z]+)\]/g,'<span class="rv">$1</span>');
-const NAV=[["top","TOP"],["hantei","判定する"],["hyou","判定表"],["renshu","練習する"],["kiji","記事"],["youtube","YouTube"],["bunpo","文法"],["column","コラム"],["news","新着"]];
+const NAV=[["top","TOP"],["hantei","判定する"],["hyou","判定表"],["renshu","練習する"],["tips","tips"]];
 const $=s=>document.querySelector(s),app=$('#app');
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -301,11 +305,14 @@ document.addEventListener('click',e=>{const sl=$('#sls');if(!sl)return;const b=e
 document.addEventListener('keydown',e=>{const sl=$('#sls');if(!sl||!sl.contains(document.activeElement)&&document.activeElement!==sl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const w=sl.clientWidth+12,i=Math.round(sl.scrollLeft/w)+(e.key==='ArrowRight'?1:-1);sl.scrollTo({left:(i>sl.children.length-1?0:Math.max(0,i))*w,behavior:i>sl.children.length-1?'auto':'smooth'})}});
 const fitS=()=>{const sl=$('#sls');if(!sl)return;const c=[...sl.children];c.forEach(x=>x.style.height='');c.slice(1).forEach(x=>{x.querySelector('.si').style.zoom=1;x.style.height='0px'});const H=c[0].offsetHeight;c.slice(1).forEach(x=>{x.style.height=H+'px';const si=x.querySelector('.si'),cs=getComputedStyle(x),av=H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,h=si.scrollHeight;if(h>av)si.style.zoom=Math.max(.3,av/h).toFixed(3)})};addEventListener('resize',fitS);addEventListener('load',fitS);
 document.addEventListener('scroll',e=>{const sl=e.target;if(!sl.id||sl.id!=='sls')return;const i=Math.round(sl.scrollLeft/(sl.clientWidth+12));document.querySelectorAll('#dots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('.swb.prv').disabled=i===0},true);
-function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${h===k?'on':''}">${t}</a>`).join('')}
+function navDraw(h){if(['kiji','hint','youtube','bunpo','column','news'].includes(h))h='tips';$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${h===k?'on':''}">${t}</a>`).join('')}
 
 /* TOP1枚目の右の三角形。また出すときは true にする（2026-12-19 いったん非表示） */
 const SHOW_TRI1=false;
 const VIEWS={};
+/* 記事・YouTube などは tips の中にまとめる（2026-12-20） */
+VIEWS.tips=()=>{const a=(h,l)=>`<a class="btn line" href="${h}">${l}</a>`;
+ return `<h2 style="margin-top:0">tips</h2><div class="tipsmenu">${a('#kiji','記事')}${a('#youtube','YouTube')}${a('#bunpo','文法')}${a('#column','コラム')}${a('#news','新着')}${a('/hatsuon-kigo-ichiran','発音記号一覧・アプリ')}${a('/grammar-guide','文法アプリについて')}${a('/about','使える英語を身につけるために')}${a('/contact','お問い合わせ')}${a('/privacy','プライバシーポリシー')}</div><p class="note" style="text-align:center">© 55 English Tools</p>`};
 VIEWS.top=()=>`
 <h2 class="tophd" style="margin:-1px 0 6px;padding:0;height:0;position:relative;top:4px"></h2>
 <div class="sw">
