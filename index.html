@@ -487,6 +487,12 @@ main .dl,main .dl~.note,main .dl~.legend{max-width:680px;margin-inline:auto}
 main .dl .dlr{grid-template-columns:minmax(0,1fr) repeat(4,56px) repeat(2,70px);padding:0 12px;min-height:clamp(22px,calc((100vh - 200px)/18),32px)}
 main .dl .dln{font-size:14px}main .dl .dlh,main .dl .dlc{font-size:12px}}
 </style>
+<style>/* 文法の表 */
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:start}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 28px 44px;align-items:center;min-height:28px;padding:0 10px;border-top:1px solid var(--line);text-align:center;font-size:14px}
+.br:first-child{border-top:0}.br>*:first-child{text-align:left}
+.br i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:middle}
+</style>
 <style>/* 上のバーの「判定する」はいつも赤（点滅しない） */
 body #nav a[href="#hantei"]{background:var(--red)!important;color:#fff!important;opacity:1!important;animation:none!important}
 </style>
@@ -673,6 +679,16 @@ VIEWS.hyou=()=>location.hash==='#hyou'&&HYOU_MODE==='res'?hResHtml():`<div class
 ${dList()}
 ${LEGEND_HTML}
 `;
+
+/* 文法の練習（ing か to）の表。記録は /ing-to-drill が '55et-ing' に入れる */
+const ING_GROUPS=[["ingだけ",["advise","deny","mind","practice","admit","imagine","enjoy","avoid","escape","postpone","finish","suggest","consider","give up","miss"]],["toだけ",["hope","want","plan","decide","promise","manage","fail"]],["両方OK",["love","like","hate","start","begin","continue"]],["意味が変わる",["remember","forget","regret","try","stop"]]];
+const ingRec=()=>{try{return JSON.parse(localStorage.getItem('55et-ing'))||{}}catch(e){return{}}};
+VIEWS.bunpohyou=()=>{const R=ingRec(),dot=r=>{if(!r||!r.all)return'#9aa0a6';const p=r.ok/r.all;return r.all>=4&&p>=.75?'var(--ok)':p>=.5?'var(--mid)':'var(--red)'};
+ return `<div class="bh"><h2 style="margin:0">文法の表（ing か to）</h2><p style="margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><a class="btn" href="/ing-to-drill">文法の練習をする</a><a class="btn line" href="#hyou">判定表へ戻る</a><button class="btn line" id="ingclear">記録を消す</button></p></div>
+ <div class="bg">${ING_GROUPS.map(([g,vs])=>`<div class="dl"><div class="br dlh"><span>${g}</span><span></span><span>正解</span></div>${vs.map(v=>{const r=R[v];return `<div class="br"><b>${v}</b><span><i style="background:${dot(r)}"></i></span><span>${r&&r.all?r.ok+'/'+r.all:'—'}</span></div>`}).join('')}</div>`).join('')}</div>
+ <p class="note" style="text-align:center">青 ＝ 4回以上で75%以上　黄 ＝ あと少し　赤 ＝ 苦手　灰 ＝ まだ</p>`};
+/* 判定表の画面の下に、文法の表への入り口 */
+const HYOU0=VIEWS.hyou; VIEWS.hyou=()=>HYOU0()+(location.hash==='#hyou'?'<p style="text-align:center;margin:10px 0"><a class="btn line" href="#bunpohyou">文法の表を見る</a></p>':'');
 
 VIEWS.vowel=id=>{const v=V.find(x=>x.id===id);if(!v)return VIEWS.top();const a=ART[v.n];return `
 <p class="note"><a href="#hyou">判定表</a> ＞ /${esc(v.s)}/ ${esc(v.n)}</p>
@@ -893,7 +909,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b
 {let x0=null,y0=0;document.addEventListener('touchstart',e=>{const m=e.target.closest('.mpg');x0=m?e.touches[0].clientX:null;y0=m?e.touches[0].clientY:0},{passive:true});
  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)mGo(dx<0?1:-1)},{passive:true})}
 MQ.addEventListener('change',()=>{dHush();render()});
-function render(){const h=(location.hash||'#top').slice(1);navDraw(h.startsWith('v-')?'hyou':h);
+function render(){const h=(location.hash||'#top').slice(1);navDraw(h.startsWith('v-')||h==='bunpohyou'?'hyou':h);
  const o=$('#sls'),si=o?Math.round(o.scrollLeft/(o.clientWidth+12)):0;
  app.innerHTML=h.startsWith('v-')?VIEWS.vowel(h.slice(2)):(VIEWS[h]||VIEWS.top)();
  const n=$('#sls');if(n&&si)n.scrollLeft=si*(n.clientWidth+12);fitS();if(n){dRestore();dRun()}
@@ -906,11 +922,13 @@ app.addEventListener('click',e=>{const t=e.target;
  const hd=t.closest&&t.closest('[data-hdir]');if(hd){HDIR=hd.dataset.hdir;st.hdir=HDIR;save();if(location.hash==='#hyou'){HYOU_MODE='res'}else{hNew()}render();return}
  if(t.id==='sample'){V.forEach((v,i)=>{for(const[f]of FACES){const all=4+(i%3),ok=Math.round(all*[.95,.6,.3,.8][(i+f.charCodeAt(0))%4]);st.rec[v.id]??={};st.rec[v.id][f]={ok,all}}});st.runs=4;save();render();return}
  if(t.id==='clear'){if(!confirm('本当に記録をリセットしますか？'))return;st={rec:{},runs:0,v:2};H=null;HRES={};save();render();return}
+ if(t.id==='ingclear'){if(confirm('本当に記録をリセットしますか？')){localStorage.removeItem('55et-ing');render()}return}
  if(t.id==='spin'){let k=0;const order=['s','n','o','w'],end=order[Math.random()*4|0],steps=10+order.indexOf(end);const tick=()=>{I.spinF=order[k%4];render();if(k++<steps)setTimeout(tick,80+k*12);else{I.given=end;I.spinF=null;render()}};tick();return}
  const ob=t.closest('.opts button');if(ob&&I&&!I.checked){I.sel[ob.dataset.f]=+ob.dataset.k;render();return}
  if(t.id==='icheck'){const v=I.v;let all=true;for(const f in I.sel){const ok=I.opts[f][I.sel[f]].o===v;add(v.id,f,ok);if(!ok)all=false}I.res=all;I.checked=true;save();render();return}
  if(t.id==='inext'){iNew();render();return}
- if(t.id==='bcheck'){B.checked=true;render();return}
+ if(t.id==='bcheck'){/* 文章クイズの結果も判定詳細の表へ（「単語」の欄） */
+ if(!B.checked)SENT[B.i].w.forEach(([wd,vs],i)=>vs.forEach((s,j)=>{const a=B.ans[i+'-'+j],v=V.find(x=>x.s===s);if(a&&v)add(v.id,'w',a===s||a==='ə'&&['and','the','relax'].includes(wd.toLowerCase()))}));save();B.checked=true;render();return}
  if(t.id==='bnext'){B={i:(B.i+1)%SENT.length,ans:{},checked:false};render();return}
 });
 app.addEventListener('change',e=>{const s=e.target.closest('select[data-k]');if(s)B.ans[s.dataset.k]=s.value});

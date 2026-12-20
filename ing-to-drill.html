@@ -183,7 +183,7 @@ html{scrollbar-gutter:stable}
 </head>
 <body>
 <div class="wrap">
-  <a class="homelink" href="/">← 55 English Tools（トップ）</a>
+  <a class="homelink" href="/">← 55 English Tools（トップ）</a>　<a href="/#bunpohyou">文法の表を見る</a>
   <main class="card" id="app"></main>
 </div>
 
@@ -502,6 +502,8 @@ document.addEventListener("click",e=>{ const t=e.target.closest(".tab"); if(!t) 
 function answer(btn){
   const q=deck[idx], ok = btn.dataset.v===q.ans;
   if(ok) score++; else misses.push(q);
+  /* 文法の表に記録する */
+  try{const R=JSON.parse(localStorage.getItem('55et-ing')||'{}'),r=R[q.verb]||(R[q.verb]={ok:0,all:0});r.all++;if(ok)r.ok++;localStorage.setItem('55et-ing',JSON.stringify(R))}catch(e){}
   app.querySelectorAll(".opt").forEach(b=>{
     b.disabled=true;
     if(b.dataset.v===q.ans) b.classList.add("right");
