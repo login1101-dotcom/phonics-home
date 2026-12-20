@@ -568,7 +568,7 @@ const SHOW_TRI1=false;
 const VIEWS={};
 /* 記事・YouTube などは tips の中にまとめる（2026-12-20） */
 VIEWS.tips=()=>{const a=(h,l)=>`<a class="btn line" href="${h}">${l}</a>`;
- return `<h2 style="margin-top:0">tips</h2><div class="tipsmenu">${a('#kiji','記事')}${a('#youtube','YouTube')}${a('#news','新着')}${a('/grammar-guide','文法アプリについて')}${a('/contact','お問い合わせ')}${a('/privacy','プライバシーポリシー')}</div><p class="note" style="text-align:center">© 55 English Tools</p>`};
+ return `<h2 style="margin-top:0">tips</h2><div class="tipsmenu">${a('#kiji','記事')}${a('#youtube','YouTube')}${a('#news','新着')}${a('/contact','お問い合わせ')}${a('/privacy','プライバシーポリシー')}</div><p class="note" style="text-align:center">© 55 English Tools</p>`};
 VIEWS.top=()=>`
 <h2 class="tophd" style="margin:-1px 0 6px;padding:0;height:0;position:relative;top:4px"></h2>
 <div class="sw">
@@ -845,6 +845,9 @@ VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
 /* 上のバーの「練習する」も、スマホはTOPの5枚目と同じ形にする */
 const PC_RENSHU=VIEWS.renshu;
 VIEWS.renshu=()=>MQ.matches?'<div class="card mren"><h3>練習する</h3><p class="mps">クイズカルタを選ぶ</p>'+mPrac()+'</div>':PC_RENSHU();
+/* いちばん下に文法の練習 */
+const RENSHU0=VIEWS.renshu; VIEWS.renshu=()=>RENSHU0()+'<p style="text-align:center;margin:14px 0"><a href="/ing-to-drill" style="display:inline-block;border:1.5px solid var(--g);border-radius:10px;padding:12px 24px;color:var(--g);font-weight:700;text-decoration:none">文法の練習（ing か to）</a></p>';
+
 function mPrac(){const t=document.createElement('template');t.innerHTML=PC_RENSHU();
  return '<div class="mpp">'+[...t.content.querySelectorAll('a')].map(a=>`<a href="${a.getAttribute('href')}">${/\?m=/.test(a.getAttribute('href'))?'<span class="mpv">'+a.querySelector('.pv').innerHTML+'</span>':''}${a.querySelector('small').textContent.replace('記号を見て、名前を選ぶ','記号→名前').replace('名前を見て、記号を選ぶ','名前→記号')}</a>`).join('')+'</div>'}
 /* 5枚とも1枚目（母音表）と同じ高さにする。入りきらない中身は縮める */
