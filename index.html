@@ -477,6 +477,10 @@ body .prac a[href="#bunsho"],body .prac a[href="#seisa"]{justify-content:center;
 .dlc{font-size:11px;color:var(--sub)}
 @media(max-width:350px){.dlr{grid-template-columns:minmax(0,1fr) repeat(4,23px) repeat(2,34px)}.dln{font-size:11px}.dlh{font-size:10px}}
 </style>
+<style>/* スマホの詳細判定：画面の高さに合わせて行を低くし、下が切れないように */
+.dlr{box-sizing:border-box;min-height:clamp(18px,calc((100vh - 130px)/18),25px);min-height:clamp(18px,calc((100svh - 130px)/18),25px);line-height:1.15;padding-top:0;padding-bottom:0}
+.dlr i{width:12px;height:12px}
+</style>
 </head>
 <body>
 <header>
