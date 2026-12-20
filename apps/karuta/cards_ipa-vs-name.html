@@ -101,6 +101,19 @@ body .tips #qbar .qq{font-size:22px;line-height:1.4}
 body .tips #qbar .qs{font-size:14px;line-height:1.5}
 @media(max-width:700px){body #qbar{margin:6px 3px;min-height:64px;padding:6px}}
 </style>
+<style>/* スマホも右の枠に問題。ヒントのボタンは問題の下 */
+@media(max-width:700px){
+body #qbar #hintbtn{display:block;flex:none;width:100%;height:38px;box-sizing:border-box;margin:0;padding:0;border:1.5px solid #2f6f6a;border-radius:7px;background:#fff;color:#2f6f6a;font:700 11px/1.25 -apple-system,"Hiragino Sans",sans-serif;cursor:pointer}
+body #qbar #hintbtn.on{background:#2563eb;border-color:#2563eb;color:#fff}
+body #qbar #hintbtn:disabled{opacity:.35}
+body .tips #qbar{gap:8px;padding:2px 4px;min-height:0}
+body .tips #qbar .qs{font-size:11px;line-height:1.5}
+body .tips #qbar .qq{font-size:17px;line-height:1.5}
+body .tips #qbar .qh{font-size:13px}
+body .tips #qbar .ok,body .tips #qbar .ng{font-size:15px}
+body .tips #qbar #qsay{padding:4px 6px;font-size:12px}
+}
+</style>
 </head><body class="all">
 <div class="bar"><a href="/#renshu">55 English Tools ＞ 練習するへ戻る</a></div>
 <h1><a href="#" class="cur" onclick="document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.body.className='all';document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">全表示</a><a href="#" onclick="document.body.className='mode-s2n';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">記号→名前<br><span class="exsub" data-mode="s2n" onclick="event.stopPropagation();toggleSub(this)">例単語on</span></a><a href="#" onclick="document.body.className='mode-n2s';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">名前→記号<br><span class="exsub" data-mode="n2s" onclick="event.stopPropagation();toggleSub(this)">例単語on</span></a><a href="#" onclick="document.body.className='mode-ex2n';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">例単語→名前<br><span class="exsub" data-mode="ex2n" onclick="event.stopPropagation();toggleSub(this)">記号on</span></a><a href="#" onclick="document.body.className='mode-ex2s';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false">例単語→記号<br><span class="exsub" data-mode="ex2s" onclick="event.stopPropagation();toggleSub(this)">名称on</span></a><a href="#" onclick="document.body.className='mode-snd2s';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false"><span style="font-size:18px">例単語音<br>→名称</span></a><a href="#" onclick="document.body.className='mode-snd2n';document.querySelectorAll('h1 a').forEach(e=>e.classList.remove('cur'));this.classList.add('cur');document.querySelectorAll('.card').forEach(c=>c.classList.remove('flipped'));applySub();return false"><span style="font-size:18px">例単語音<br>→記号名称</span></a><button id="hintbtn" type="button">ヒント<br>off</button></h1>
@@ -129,11 +142,11 @@ function val(c,k){return k==='both'?c.sym+' '+c.name:c[k]}
 function hintOn(){var e=document.querySelector('h1 .cur .exsub');return !!e&&!e.dataset.off}
 function say(c){var w=c.words.split(',')[0].trim(),a=new Audio('/apps/ipa-sound-quiz/assets/audio/words/'+w+'.mp3'),tts=function(){var u=new SpeechSynthesisUtterance(w);u.lang='en-US';speechSynthesis.speak(u)};var done=false;a.onerror=function(){if(!done){done=true;tts()}};var p=a.play();if(p)p.catch(function(){if(!done){done=true;tts()}})}
 function draw(mark){var M=MODES[Q.m],c=Q.cur,q=M[0]==='snd'?'<button type="button" id="qsay">♪ もう一度聞く</button>':'<span class="qq">'+c[M[0]]+'</span>';
- bar.innerHTML='<span class="qs">'+(Q.i+1)+'/'+Q.list.length+'　'+M[2]+'</span>'+q+(hintOn()&&M[3]?'<span class="qh">ヒント：'+c[M[3]]+'</span>':'')+(mark||'');bar.hidden=false}
+ setBar('<span class="qs">'+(Q.i+1)+'/'+Q.list.length+'<br>'+M[2]+'</span>'+q+(hintOn()&&M[3]?'<span class="qh">ヒント：<br>'+c[M[3]]+'</span>':'')+(mark||''))}
 function next(){Q.cur=Q.list[Q.i];Q.miss=false;Q.lock=false;cards.forEach(function(c){c.el.classList.remove('qng','qok')});draw();if(MODES[Q.m][0]==='snd')say(Q.cur)}
-function idle(){bar.innerHTML='<span class="qs">「出題する」を押してください</span>';bar.hidden=false}
+function idle(){setBar('<span class="qs">「出題する」を押してください</span>')}
 function stop(){if(Q)clearTimeout(Q.t);Q=null;document.body.classList.remove('quiz');cards.forEach(function(c){c.el.classList.remove('qok','qng','qdone')});idle();btn.textContent='出題する'}
-function start(){var m=mode();if(!m){bar.innerHTML='<span class="qs">上のボタンでモードを選んでから「出題する」を押してください</span>';bar.hidden=false;return}
+function start(){var m=mode();if(!m){setBar('<span class="qs">上のボタンでモードを選んでから「出題する」を押してください</span>');return}
  var list=cards.slice();for(var i=list.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=list[i];list[i]=list[j];list[j]=t}
  Q={m:m,list:list,i:0,ok:0};cards.forEach(function(c){c.el.classList.remove('flipped','qdone');c.face.textContent=val(c,MODES[m][1])});document.body.classList.add('quiz');btn.textContent='やめる';next()}
 btn.addEventListener('click',function(){if(Q&&Q.i<Q.list.length)stop();else{stop();start()}});
@@ -141,12 +154,16 @@ document.addEventListener('click',function(e){
  if(e.target.closest('#qsay')){say(Q.cur);return}
  var el=e.target.closest('.card');if(!el||!Q||Q.i>=Q.list.length)return;e.stopPropagation();if(Q.lock||el.classList.contains('qdone'))return;
  if(el===Q.cur.el){Q.lock=true;el.classList.add('qok');if(!Q.miss)Q.ok++;draw('<span class="ok">○ 正解</span>');
-  Q.t=setTimeout(function(){el.classList.remove('qok');el.classList.add('qdone');Q.i++;if(Q.i<Q.list.length)next();else{bar.innerHTML='<span class="ok">'+Q.ok+' / '+Q.list.length+' 正解（1回で当てた数）</span>';btn.textContent='出題する'}},900)}
+  Q.t=setTimeout(function(){el.classList.remove('qok');el.classList.add('qdone');Q.i++;if(Q.i<Q.list.length)next();else{setBar('<span class="ok">'+Q.ok+' / '+Q.list.length+' 正解<br>（1回で当てた数）</span>');btn.textContent='出題する'}},900)}
  else{Q.miss=true;el.classList.add('qng');draw('<span class="ng">× ちがいます</span>');setTimeout(function(){el.classList.remove('qng')},700)}},true);
 [].forEach.call(document.querySelectorAll('h1 a'),function(a){a.addEventListener('click',stop)});
 var vt=document.querySelector('.vt'),tips=document.querySelector('.tips'),mq=matchMedia('(max-width:700px)');
-function place(){if(mq.matches){vt.after(bar);tips.firstChild.textContent='tips'}else{tips.textContent='問題';tips.appendChild(bar)}}
-mq.addEventListener('change',place);place();idle();
+tips.textContent='問題';tips.appendChild(bar);
+/* スマホ：ヒントのボタンは問題のすぐ下の行 */
+function putHint(){var h=document.getElementById('hintbtn')||hb;var q=bar.querySelector('.qq,#qsay')||bar.querySelector('.qs');if(q)q.after(h);else bar.prepend(h)}
+var hb=document.getElementById('hintbtn');
+function setBar(x){bar.innerHTML=x;bar.hidden=false;putHint()}
+idle();
 var h=document.getElementById('hintbtn');if(h)h.addEventListener('click',function(){if(Q&&Q.i<Q.list.length)draw()});
 [].forEach.call(document.querySelectorAll('.exsub'),function(x){x.addEventListener('click',function(){setTimeout(function(){if(Q&&Q.i<Q.list.length)draw()})})});
 })();</script>
