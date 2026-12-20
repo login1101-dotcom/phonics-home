@@ -397,6 +397,31 @@ body .hq .dmsg,body .dq1 .dmsg{left:auto;right:-12px;font-size:14px;white-space:
 @media(max-width:350px){body .hq .dmsg,body .dq1 .dmsg{font-size:12px;right:-14px}body .q.hq .big{font-size:42px}body .q.hq .big.nmq{font-size:24px;line-height:2.1}
 }
 </style>
+<style>/* スマホの詳細判定：三角を左、字を右にして小さくまとめる */
+@media(max-width:600px){
+body .hyh:has(#clear){display:flex;gap:4px;min-height:0;margin:4px 0!important;border:0;padding:0!important}
+body .hyh:has(#clear) h2,body .hyh:has(#clear)>span:empty{display:none}
+body .hyh:has(#clear) .flex{display:flex;width:100%;gap:4px!important}
+body .hyh:has(#clear) .btn{flex:1;height:28px;min-height:28px;min-width:0!important;padding:0;border-radius:6px;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+body .vt:has(.tri.cm:not(.res-c)){row-gap:2px;column-gap:3px}
+body .vt:has(.tri.cm:not(.res-c)) .vc{padding:1px;gap:1px;min-height:0}
+body .vt .vc .tri.cm:not(.res-c){display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px!important;width:100%!important;height:auto;min-height:0;padding:1px 0!important;margin:0;text-align:left}
+body .vt .vc .tri.cm:not(.res-c) .tw{width:26px!important;flex:none}
+body .vt .vc .tri.cm:not(.res-c) .tt{display:block;text-align:left;min-height:0;min-width:0}
+body .vt .vc .tri.cm:not(.res-c) .tg{display:block;font-size:10px!important;line-height:1.15!important}
+body .vt .vc .tri.cm:not(.res-c) .tg .nw{display:block;white-space:nowrap}
+body .vt .vc .tri.cm:not(.res-c) .ex,body .vt .vc .tri.cm:not(.res-c) .ex.rline{display:block;font-size:9px!important;line-height:1.15!important;padding:0;white-space:nowrap}
+}
+@media(max-width:600px){
+body .vt .vc .tri.cm:not(.res-c){flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:0 2px!important}
+body .vt .vc .tri.cm:not(.res-c) .tt{display:contents}
+body .vt .vc .tri.cm:not(.res-c) .tg{order:0;flex:0 0 100%;text-align:center;white-space:nowrap}
+body .vt .vc .tri.cm:not(.res-c) .tg .nw{display:inline}
+body .vt .vc .tri.cm:not(.res-c) .tw{order:1;width:30px!important}
+body .vt .vc .tri.cm:not(.res-c) .ex.rline{order:2;text-align:left}
+}
+@media(max-width:350px){body .vt .vc .tri.cm:not(.res-c) .tw{width:24px!important}body .vt .vc .tri.cm:not(.res-c) .tg{font-size:9px!important}}
+</style>
 </head>
 <body>
 <header>
