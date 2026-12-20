@@ -377,6 +377,13 @@ body .hyh:has(.rbtn){margin-top:4px}
 .mpp a{white-space:nowrap}
 @media(max-width:350px){.mpp a{font-size:12px;padding-left:1px;padding-right:1px}}
 </style>
+<style>/* スマホ：判定のヒントのボタン3つを同じ大きさに */
+@media(max-width:600px){
+body .hhint .hhint-l,body .hhint .hhint-r,body .hhint .hhint-r2{justify-self:stretch}
+body .hhint .btn{width:100%!important;min-width:0!important;height:38px;min-height:38px;padding:0 2px;font-size:13px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+}
+@media(max-width:350px){body .hhint .btn{font-size:12px}}
+</style>
 </head>
 <body>
 <header>
