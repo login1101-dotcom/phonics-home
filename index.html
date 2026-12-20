@@ -274,6 +274,14 @@ body .mp~.loop .redb{padding:0 6px;white-space:nowrap}
 body .mph{margin:8px 0 4px;font-size:15px}
 }
 </style>
+<style>/* スマホの「進み方」は縦1列の細い行（番号と名前だけ） */
+@media(max-width:600px){
+body .mp~.loop{grid-template-columns:minmax(0,1fr);gap:3px;padding:4px}
+body .mp~.loop .ln{flex-direction:row;justify-content:flex-start;padding:4px 12px;min-height:30px}
+body .mp~.loop .ln b{flex-direction:row;gap:10px;font-size:14px}
+body .mph{margin:6px 0 3px}
+}
+</style>
 </head>
 <body>
 <header>
