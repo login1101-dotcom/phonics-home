@@ -279,7 +279,7 @@ function navDraw(h){$('#nav').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class=
 const SHOW_TRI1=false;
 const VIEWS={};
 VIEWS.top=()=>`
-<h2 class="tophd"><a href="#top" style="color:inherit;text-decoration:none">Top</a></h2>
+<h2 class="tophd" style="margin:-1px 0 6px;padding:0;height:0;position:relative;top:4px"></h2>
 <div class="sw">
 <button class="swb prv" data-sl="-1" aria-label="前へ" disabled>‹</button><button class="swb nxt" data-sl="1" aria-label="次へ">›</button>
 <div class="sls" id="sls" tabindex="0" aria-label="7枚のスライド。左右に動かせます">
