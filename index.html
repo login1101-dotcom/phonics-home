@@ -489,6 +489,13 @@ body #nav a[href="#hantei"]{border-radius:20px!important;padding-left:14px!impor
 body .hero a.btn[href="#hantei"]{border-radius:40px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 .onemin{font-weight:700;margin-left:4px;vertical-align:middle;white-space:nowrap}
 </style>
+<style>/* 音声・自動再生の ON｜OFF。（1分）はボタンの下 */
+body .dctl .dbtn{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 3px 0 10px;background:var(--card);color:var(--ink);border-color:var(--line)}
+.dbtn em{font-style:normal;margin-right:4px}
+.dbtn i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:22px;border-radius:11px;color:var(--sub);font-size:11px}
+.dbtn i.sel{background:var(--g);color:#fff}
+.onemin{display:block;margin:2px 0 0}
+</style>
 </head>
 <body>
 <header>
@@ -738,7 +745,9 @@ function dSay(k){dHush();return D.sp=new Promise(done=>{let fin=false;const r=()
  if(D.voice&&SAY[k]){const a=new Audio('/audio/top/'+SAY[k]+'.mp3?v=5');D.au=a;D.clk=()=>fin?1e9:a.currentTime;a.ontimeupdate=()=>{if(D.ci===id)dSub(capAt(k,a.currentTime))};a.onended=a.onerror=()=>{if(D.au===a)D.au=null;r()};a.play().catch(()=>r());D.tm.push(setTimeout(r,25000))}
  else{for(const c of CAP[k])if(Array.isArray(c))D.tm.push(setTimeout(()=>{if(D.ci===id)dSub(c[1])},c[0]*650));D.tm.push(setTimeout(r,end*650))}})}
 function dHush(){D.ci=(D.ci||0)+1;if(D.au){D.au.pause();D.au=null}D.rs?.()}
-function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=D.voice?'音声がオンです':'音声がオフです';b.classList.toggle('on',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
+/* ON｜OFF を両方見せて、今の方を色で示す */
+function dSeg(n,on){return '<em>'+n+'</em><i data-v="1"'+(on?' class="sel"':'')+'>ON</i><i data-v="0"'+(on?'':' class="sel"')+'>OFF</i>'}
+function dVBtn(){const b=$('#dvoice');if(!b)return;if(!HAS_TTS){b.hidden=true;return}b.innerHTML=dSeg('音声',D.voice);b.setAttribute('aria-pressed',D.voice);b.setAttribute('aria-label',D.voice?'音声の説明を消す':'音声の説明を流す')}
 const wait=ms=>new Promise(r=>D.tm.push(setTimeout(r,ms)));
 const slEl=()=>$('#sls');
 function dCur(){let c=$('#dcur');if(!c){c=document.createElement('div');c.id='dcur';c.innerHTML='<svg viewBox="0 0 24 24" width="36" height="36"><path d="M5 2l14 11-6.5 1 3.8 7.4-2.8 1.4-3.8-7.5L5 20z" fill="#fff" stroke="#1c2a27" stroke-width="1.6" stroke-linejoin="round"/></svg>';$('.sw').appendChild(c)}return c}
@@ -795,14 +804,14 @@ function dFit(sec){const si=sec.querySelector('.si');si.style.zoom=1;const cs=ge
 function dTri1(){const t=$('#dtri1');if(!t||t.innerHTML)return;const keep=st;st={rec:{},runs:0};t.innerHTML=tri(vn('short a'),110,'m4');st=keep}
 function blk(on){document.querySelectorAll('.loop .redb,.hero a.btn[href="#hantei"]').forEach(e=>e.classList.toggle('blk',on))}
 function dRestore(){blk(false);document.querySelectorAll('.stg').forEach(e=>e.classList.toggle('on',e.id!=='shortaup'));document.querySelectorAll('.vbox').forEach(e=>e.classList.remove('on'));const cw=$('#chartwrap');cw?.classList.remove('dim');dSub('');dTri1();document.querySelectorAll('.abox.on').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.fcr').forEach(e=>e.classList.remove('fcr'));const sl=slEl();if(!sl)return;sl.querySelectorAll('.dhi').forEach(c=>c.classList.remove('dhi'));document.querySelectorAll('.dlit,.dfc').forEach(x=>x.classList.remove('dlit','dfc'));sl.querySelectorAll('.dcap,.dpan').forEach(x=>x.remove());$('#dcur')?.remove();const R=[null,VIEWS.hantei,VIEWS.hyou,VIEWS.renshu,VIEWS.hint,VIEWS.column,VIEWS.youtube];[...sl.children].forEach((c,k)=>{if(R[k])c.querySelector('.si').innerHTML=R[k]()});fitS()}
-function dBtn(){dVBtn();const b=$('#dbtn');if(b){b.innerHTML=D.on?'自動再生がオンです':'自動再生がオフです';b.setAttribute('aria-label',D.on?'自動の実演を止める':'使い方を自動で見る')}}
+function dBtn(){dVBtn();const b=$('#dbtn');if(b){b.innerHTML=dSeg('自動再生',D.on);b.setAttribute('aria-label',D.on?'自動の実演を止める':'使い方を自動で見る')}}
 const s2Init=sec=>{const b=dShow(sec,1,'判定する','段1 判定：記号 ⇄ 名前',dQ(vn('short oo'),0,['short oo','long i','short e','or sound'].map(vn)));const p=sec.querySelector('.dpan');if(p)p.style.animation='none';return b};
 async function dRun(){dHush();D.tm.forEach(clearTimeout);D.tm=[];const tk=++D.tk;dBtn();if(!D.on||!slEl())return;await wait(900);
  for(let k=0;;k=(k+1)%SCN.length){if(tk!==D.tk||!slEl())return;if(k===0){const dd=V.map(v=>({v,ok:!(v.n in DBAD),idk:DBAD[v.n]===2}));dShow(slEl().children[2],2,'まとめの表','テストの結果は、まとめの表で確認できます',`<div class="dq1">${resTbl(dd,'<div style="font-size:26px;font-weight:800;color:var(--g)">結果　14 / 17 正解</div>')}</div>`)}if(k===1)s2Init(slEl().children[1]);await dGo(k);if(tk!==D.tk)return;D.k=k;const sec=slEl().children[k];dSay(k);await SCN[k](sec);let p;do{p=D.sp;await p}while(p!==D.sp&&tk===D.tk);if(tk!==D.tk)return;const c=$('#dcur');if(c)c.style.opacity=0}}
 function dStop(){if(!D.on)return;D.on=false;D.tk++;dHush();D.tm.forEach(clearTimeout);D.tm=[];dRestore();dBtn()}
 for(const ev of['pointerdown','wheel','keydown'])document.addEventListener(ev,e=>{if(D.on&&e.isTrusted&&e.target.closest&&e.target.closest('.sw')&&!e.target.closest('#dbtn,#dvoice'))dStop()},{capture:true,passive:true});
-document.addEventListener('click',e=>{if(!e.target.closest('#dvoice'))return;D.voice=!D.voice;dVBtn();if(D.on)dSay(D.k);else dHush();});
-document.addEventListener('click',e=>{if(!e.target.closest('#dbtn'))return;if(D.on)dStop();else{D.on=true;dRestore();dRun()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#dvoice'))return;const v=e.target.closest('[data-v]');if(v&&(v.dataset.v==='1')===!!D.voice)return;D.voice=!D.voice;dVBtn();if(D.on)dSay(D.k);else dHush();});
+document.addEventListener('click',e=>{if(!e.target.closest('#dbtn'))return;const v=e.target.closest('[data-v]');if(v&&(v.dataset.v==='1')===!!D.on)return;if(D.on)dStop();else{D.on=true;dRestore();dRun()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]'),sl=slEl();if(!a||!sl)return;e.preventDefault();sl.scrollTo({left:0,behavior:'auto'});if(D.on){D.tk++;dRestore();dRun()}});
 /* スマホのTOP：自動再生も音声もなし。発音表→説明→判定→結果→練習を1枚ずつ見せる（パソコンは今のまま） */
 const MQ=matchMedia('(max-width:600px)');let MI=0;
