@@ -937,7 +937,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]')
 const MQ=matchMedia('(max-width:600px)');let MI=0;
 const PC_TOP=VIEWS.top;
 /* スマホの字幕バー（1枚ごと） */
-const MCAP=['英語の母音は、17個あります。','全ての名前、記号、音、例単語を覚えられます。','まずは、1分間の判定テストです。','テストの結果は、表で確認できます。','苦手がわかったら、練習しましょう。'];
+const MCAP=['英語の母音は、17個あります。','名前・記号・音・例単語を覚えられます。','まず、判定テストで確認しましょう。','テストの結果は、表で確認できます。','苦手がわかったら、練習しましょう。'];
 VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
  const t=document.createElement('template');t.innerHTML=html;const c=t.content,sw=c.querySelector('.sw'),hero=sw.querySelector('.hero');
  hero.querySelectorAll('.btw .vbox').forEach(e=>e.classList.add('on'));const chart=hero.querySelector('.btw').outerHTML,text=hero.children[1];
@@ -947,7 +947,7 @@ VIEWS.top=()=>{const html=PC_TOP();if(!MQ.matches)return html;
  text.querySelector('.fcs').insertAdjacentHTML('afterend',zoomA);
  {const h=[...text.querySelectorAll('h3')];h.find(e=>e.textContent==='このサイトでは').textContent='17個の母音すべての';h.find(e=>e.textContent.startsWith('英語の母音は')).textContent='このサイトでは';const w=h.find(e=>e.textContent.includes('週間'));w.textContent='を1週間で覚えられます';w.classList.add('mgap');h.find(e=>e.textContent.startsWith('まず最初は'))?.remove();}
  const pages=[chart,text.innerHTML,
-  `<h3>判定テスト（1分）</h3><p>17個の母音のうち、<br>今どれがわからないのかを確認します。</p>`+btn('#hantei','判定する'),
+  `<h3>判定テスト（1分）</h3><p>17個の母音のうち、<br>今どれがわからないのかを<br>確認します。</p>`+btn('#hantei','判定する'),
   `<h3>判定の結果</h3>${resTbl((HRES[HDIR]||HRES.s2n||HRES.n2s||{done:[]}).done||[])}`+btn('#hyou','判定表を見る'),
   '<h3>練習する</h3><p class="mps">クイズカルタを選ぶ</p>'+mPrac()];
  const box=document.createElement('div');box.className='mp';
