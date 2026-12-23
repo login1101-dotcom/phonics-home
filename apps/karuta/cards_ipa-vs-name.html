@@ -220,7 +220,7 @@ function say(c){stopS();var id=SEQ,ws=c.words.split(', '),old=function(){if(id==
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){old();return}
  Promise.all(ws.map(load)).then(function(list){if(id!==SEQ)return;var t=AC.currentTime+0.03;
   list.forEach(function(x){var n=AC.createBufferSource();n.buffer=x.buf;n.connect(AC.destination);n.start(t,x.from,x.len);SRC.push(n);t+=x.len+0.2})}).catch(old)}
-function vow(c){stopS();AU=new Audio('/apps/ipa-sound-quiz/assets/audio/ipa/'+c.name.toLowerCase().replace(/ /g,'_')+'.mp3');AU.play().catch(function(){})}
+function vow(c){stopS();AU=new Audio('/apps/ipa-sound-quiz/assets/audio/ipa/'+c.name.toLowerCase().replace(/ /g,'_')+'.mp3?v=3');AU.play().catch(function(){})}
 function draw(mark){var M=MODES[Q.m],c=Q.cur,q;if(mark)Q.mk=mark;/* ヒントを切り替えても○×は残す */
  /* 音を聞くボタンは、ヒントが on の時だけ見せる。off でも場所は空けておき、位置が動かないようにする */
  var hv=hintOn()?'':' style="visibility:hidden"';
